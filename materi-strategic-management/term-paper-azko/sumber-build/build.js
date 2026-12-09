@@ -11,22 +11,23 @@ const NAVY = '1F3864', CAPCOL = '44546A';
 const used = new Set();
 
 function cite(text) {
-  return text.replace(/\[\[(\w+?)(_n)?\]\]/g, (m, k, n) => {
+  return text.replace(/\[\[(\w+?)(_n)?(?::([^\]]+))?\]\]/g, (m, k, n, pg) => {
     const r = REFS[k]; if (!r) throw new Error('unknown ref ' + k);
     used.add(k);
-    if (!n) return r.c;
-    const i = r.c.lastIndexOf(', ');
-    return r.c.slice(0, i).replace(' & ', ' dan ') + ' (' + r.c.slice(i + 2) + ')';
+    const h = pg ? ', hlm. ' + pg : '';
+    return n ? `${r.c} (${r.y}${h})` : `${r.c}, ${r.y}${h}`;
   });
 }
 function runs(text, o = {}) {
-  text = cite(text);
-  const out = []; const re = /(\*\*[^*]+\*\*|\*[^*]+\*)/g; let last = 0, m;
+  if (!o.noCite) text = cite(text);
+  text = text.replace(/"([^"]*)"/g, '\u201C$1\u201D');
+  const out = []; const re = /(\*\*\*[^*]+\*\*\*|\*\*[^*]+\*\*|\*[^*]+\*)/g; let last = 0, m;
   const push = (t, extra) => { if (t) out.push(new TextRun(Object.assign({ text: t, font: FONT, size: o.size || 22, bold: o.bold, italics: o.italics, color: o.color }, extra))); };
   while ((m = re.exec(text))) {
     push(text.slice(last, m.index));
     const tok = m[0];
-    if (tok.startsWith('**')) push(tok.slice(2, -2), { bold: true }); else push(tok.slice(1, -1), { italics: !o.italics });
+    if (tok.startsWith('***')) push(tok.slice(3, -3), { bold: true, italics: !o.italics });
+    else if (tok.startsWith('**')) push(tok.slice(2, -2), { bold: true }); else push(tok.slice(1, -1), { italics: !o.italics });
     last = m.index + tok.length;
   }
   push(text.slice(last));
@@ -39,7 +40,7 @@ const H1 = (t, first) => new Paragraph({ children: runs(t, { size: 24, bold: tru
 const H2 = t => new Paragraph({ children: runs(t, { bold: true }), alignment: AlignmentType.LEFT, spacing: { before: 60, after: 60, line: LINE }, keepNext: true });
 const H3 = t => new Paragraph({ children: runs(t, { bold: true }), alignment: AlignmentType.LEFT, spacing: { before: 60, after: 60, line: LINE }, keepNext: true });
 const caption = t => new Paragraph({ children: runs(t, { size: 18, color: CAPCOL }), alignment: AlignmentType.CENTER, spacing: { before: 80, after: 60, line: 240 }, keepNext: true });
-const source = t => new Paragraph({ children: runs(t, { size: 18 }), alignment: AlignmentType.CENTER, spacing: { before: 40, after: 140, line: 240 } });
+const source = t => new Paragraph({ children: runs(t, { size: 18 }), alignment: AlignmentType.CENTER, keepLines: true, spacing: { before: 40, after: 140, line: 240 } });
 const border = { style: BorderStyle.SINGLE, size: 4, color: '000000' };
 const borders = { top: border, bottom: border, left: border, right: border };
 function cell(t, w, o = {}) {
@@ -54,8 +55,8 @@ function tableBlock(b) {
   const sum = b.widths.reduce((a, c) => a + c, 0); if (sum !== TW) throw new Error('widths ' + b.caption + ' = ' + sum);
   const cc = i => (b.center && i > 0) || (b.centerCols && b.centerCols.includes(i));
   const rows = [new TableRow({ tableHeader: true, cantSplit: true, children: b.head.map((h, i) => cell(h, b.widths[i], { head: true, keep: true })) })];
-  const whole = b.rows.length <= (b.keepRows || 5);
-  b.rows.forEach((r, ri) => rows.push(new TableRow({ cantSplit: true, children: r.map((c, i) => cell((b.headRows || []).includes(ri) ? String(c).replace(/\*\*/g, '') : c, b.widths[i], { head: (b.headRows || []).includes(ri), center: cc(i), keep: whole ? ri < b.rows.length - 1 : ri < 1 })) })));
+  const whole = b.rows.length <= (b.keepRows == null ? 3 : b.keepRows);
+  b.rows.forEach((r, ri) => rows.push(new TableRow({ cantSplit: true, children: r.map((c, i) => cell((b.headRows || []).includes(ri) ? String(c).replace(/\*\*/g, '') : c, b.widths[i], { head: (b.headRows || []).includes(ri), center: cc(i), keep: whole ? true : (ri < 1 || ri === b.rows.length - 1) })) })));
   return [caption(b.caption), new Table({ width: { size: TW, type: WidthType.DXA }, columnWidths: b.widths, rows }), source(b.source)];
 }
 function figBlock(b) {
@@ -101,8 +102,8 @@ const lot = [FM('DAFTAR TABEL', { pb: false, before: 720, after: 480 })];
 all.filter(b => b.t === 'table').forEach(b => lot.push(tocLine(b.caption, 0, b.caption.match(/^(Tabel [A-Z]?\d+)\./)[1])));
 // ---------- daftar pustaka ----------
 const refsChildren = [FM('DAFTAR PUSTAKA', { size: 28, after: 480 })];
-const keys = [...used].sort((a, b) => REFS[a].e.replace(/\*/g, '').localeCompare(REFS[b].e.replace(/\*/g, ''), 'id', { sensitivity: 'base' }));
-keys.forEach(k => refsChildren.push(new Paragraph({ children: runs(REFS[k].e), alignment: AlignmentType.LEFT, indent: { left: cm(1.0), hanging: cm(1.0) }, spacing: { line: LINE, after: 120 } })));
+const keys = [...used].sort((a, b) => REFS[a].e.replace(/\*/g, '').replace(/^Ö/, 'O').localeCompare(REFS[b].e.replace(/\*/g, '').replace(/^Ö/, 'O'), 'id', { sensitivity: 'base' }));
+keys.forEach(k => refsChildren.push(new Paragraph({ children: runs(REFS[k].e, { noCite: true }), alignment: AlignmentType.LEFT, indent: { left: cm(1.0), hanging: cm(1.0) }, spacing: { line: LINE, after: 120 } })));
 // ---------- sampul ----------
 const c = (t, o = {}) => new Paragraph({ children: runs(t, { size: o.size || 22, bold: true }), alignment: AlignmentType.CENTER, spacing: { before: o.before || 0, after: o.after || 0, line: o.line || 360 } });
 const cover = [
