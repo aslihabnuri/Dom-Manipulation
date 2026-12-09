@@ -44,6 +44,7 @@ function runs(text, o = {}) {
 }
 const LINE = 360; // spasi 1,5
 const HL = !!process.env.HL;
+const HLSET = new Set(HL && fs.existsSync('hl.json') ? JSON.parse(fs.readFileSync('hl.json', 'utf8')) : []);
 const body = (t, o = {}) => new Paragraph({ children: runs(t, { hl: HL && o.hl }), alignment: AlignmentType.JUSTIFIED, indent: o.noIndent ? undefined : { firstLine: cm(1.27) }, spacing: { line: LINE, after: 60 }, pageBreakBefore: o.pb, keepNext: o.keepNext });
 const FM = (t, o = {}) => new Paragraph({ children: runs(t, { size: o.size || 24, bold: true }), alignment: AlignmentType.CENTER, spacing: { before: o.before || 0, after: o.after == null ? 480 : o.after, line: LINE }, pageBreakBefore: o.pb !== false });
 const H1 = (t, first) => new Paragraph({ children: runs(t, { size: 24, bold: true }), alignment: AlignmentType.LEFT, spacing: { before: first ? 0 : 120, after: 60, line: LINE }, keepNext: true, pageBreakBefore: first });
@@ -81,6 +82,7 @@ function render(blocks, firstBreak) {
   const out = []; let firstH1 = firstBreak;
   for (let bi = 0; bi < blocks.length; bi++) {
     const b = blocks[bi]; const nx = blocks[bi + 1];
+    if (blocks === B) b.hl = HLSET.has('B' + bi);
     if (b.t === 'p' && nx && (nx.t === 'table' || nx.t === 'fig') && /Berikut/.test(b.text)) b.keepNext = true;
     if (b.t === 'h1') { out.push(H1(b.text, firstH1)); firstH1 = false; }
     else if (b.t === 'h2') out.push(H2(b.text));
@@ -98,7 +100,7 @@ const bodyChildren = render(B, true);
 const appChildren = APP && APP.length ? [FM('LAMPIRAN', { after: 240 }), ...render(APP, false)] : [];
 // ---------- ringkasan eksekutif ----------
 const exec = [FM('RINGKASAN EKSEKUTIF', { after: 360 })];
-EXEC.forEach(t => exec.push(body(t, { hl: true })));
+EXEC.forEach((t, i) => exec.push(body(t, { hl: HLSET.has('E' + i) })));
 exec.push(new Paragraph({ children: [...runs('**Kata kunci:** '), ...runs(KEYWORDS)], alignment: AlignmentType.JUSTIFIED, spacing: { before: 360, line: 276, after: 0 } }));
 // ---------- daftar isi, gambar, tabel ----------
 const pg = k => (PAGES[k] || '');

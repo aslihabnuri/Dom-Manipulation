@@ -73,49 +73,36 @@ p(`Pada sembilan bulan pertama 2026 penjualan naik 8,3% menjadi Rp6,86 triliun d
 h1('II. STRATEGIC DIAGNOSIS');
 h2('2.1 Strategic Problem');
 ph(`Masalah strategis dirumuskan dengan kerangka ABC, yaitu posisi saat ini, posisi yang ingin dicapai dan cara mencapainya. Saat ini AHI memiliki 265 toko dengan merek sendiri, tetapi kehilangan nama yang dibangun selama 29 tahun dan harus bersaing dengan nama tersebut. Posisi yang ingin dicapai adalah menjadi "brand karya anak bangsa" yang memimpin pasar ([[ahi24]]). Oleh karena itu, masalah strategis AHI adalah memindahkan sumber keunggulan dari merek pinjaman ke aset milik sendiri di pasar yang sedang menyusut.`);
+p(`Posisi saat ini dianalisis dari dua arah, yaitu dari luar ke dalam melalui kondisi industri dan dari dalam ke luar melalui sumber daya perusahaan. Kedua analisis tersebut kemudian digunakan untuk menjawab alasan keputusan pada subbab 2.5. Posisi yang ingin dicapai dan cara mencapainya dibahas pada Bab III.`);
 
-h2('2.2 Pengaruh Lingkungan Makro terhadap Industri');
-p(`Lingkungan makro memengaruhi perusahaan melalui industrinya. Berikut adalah faktor makro yang paling relevan beserta jalur pengaruhnya terhadap ritel perlengkapan rumah.`);
+h2('2.2 Perubahan Industri Sebelum dan Sesudah Keputusan');
+p(`Lingkungan makro memengaruhi AHI melalui industrinya. Konsumsi rumah tangga tumbuh lebih lambat dibandingkan PDB sejak 2023 sehingga permintaan barang tidak pokok ikut melemah ([[ramli]]; [[liman]]; [[saputra]]; [[silfia]]). Rupiah juga melemah dari Rp16.132 menjadi Rp18.396 per dolar AS dan melemah 11,78% terhadap yuan pada 2026 ([[setiaji]]; [[perwitasari]]; [[widyatama]]). Hal tersebut menekan peritel yang menjual barang impor dari China, termasuk AZKO.`);
+p(`Faktor sosial dan regulasi memperkuat tekanan tersebut. Konsumen beralih ke barang berharga satuan murah dan kunjungan mal Jakarta turun sekitar 10% setelah Lebaran 2026 ([[syaharani]]; [[putri]]). Sementara itu, upah minimum Jakarta 2027 naik 7,1%, sedangkan impor langsung lintas negara dibatasi dengan harga minimum US$100 ([[binekasri]]; [[prayudhia]]). Artinya, toko fisik terlindungi dari e-commerce lintas negara, tetapi biaya menjalankan toko terus naik.`);
+p(`Keputusan AHI juga ikut mengubah struktur industri. Berikut adalah perbandingan *five forces* sebelum dan sesudah keputusan.`);
 table({
-  caption: 'Tabel 3. Pengaruh Lingkungan Makro terhadap Ritel Perlengkapan Rumah 2023–2026',
-  widths: [1350, 4695, 2800], keepRows: 0,
-  head: ['Faktor', 'Bukti', 'Jalur pengaruh ke industri'],
+  caption: 'Tabel 3. Five Forces Sebelum dan Sesudah Keputusan',
+  widths: [1800, 2800, 3045, 1200], centerCols: [3], keepRows: 0,
+  head: ['Kekuatan', 'Sebelum (lisensi Ace)', 'Sesudah (AZKO)', 'Arah bagi AHI'],
   rows: [
-    ['Politik dan hukum', 'Harga minimum US$100 untuk impor langsung lintas negara, pemblokiran Temu dan penyederhanaan aturan impor menjadi 9 Permendag klaster ([[prayudhia]]; [[hanifa]]; [[ramalan]]). Upah minimum 2025 naik 6,5% dan upah minimum Jakarta 2027 naik 7,1% ([[arief24]]; [[binekasri]]).', 'Toko fisik terlindungi dari e-commerce lintas negara, tetapi biaya tenaga kerja toko naik setiap tahun.'],
-    ['Ekonomi', 'Konsumsi rumah tangga tumbuh lebih lambat dibandingkan PDB sejak 2023 ([[ramli]]; [[liman]]; [[saputra]]; [[silfia]]). Rupiah melemah dari Rp16.132 menjadi Rp18.396 per dolar AS dan melemah 11,78% terhadap yuan pada 2026 ([[setiaji]]; [[perwitasari]]; [[widyatama]]). Penjualan rumah primer kuartal III 2026 turun 8,43% ([[setiawan]]).', 'Permintaan barang tidak pokok dan perbaikan rumah menyusut, sementara harga barang impor dari China naik.'],
-    ['Sosial', 'Fenomena "rojali" dan pergeseran ke barang berharga satuan murah ([[syaharani]]). Kunjungan mal Jakarta turun sekitar 10% setelah Lebaran 2026 ([[putri]]).', 'Belanja berpindah dari toko di mal ke toko kecil yang dekat rumah.'],
-    ['Teknologi', 'Shopee menguasai sekitar 54% dan Tokopedia bersama TikTok Shop sekitar 38% pasar e-commerce ([[subekti]]).', 'Konsumen makin mudah membandingkan harga.'],
+    ['Daya tawar pemasok', 'Pemberi lisensi mengendalikan merek, menetapkan pembelian minimum dalam dolar AS dan dapat mengubah syarat ([[ahi24]]; [[safitri]]).', 'AHI bebas memilih pemasok dan mengalihkan transaksi impor ke yuan ([[ahi24]]).', 'Membaik'],
+    ['Ancaman pendatang baru', 'Merek Ace tertutup bagi peritel lain.', 'Ace masuk melalui MAP, sementara KKV dan MINISO terus menambah toko ([[nabila26]]; [[kkgroup]]; [[miniso]]).', 'Memburuk'],
+    ['Persaingan antarpesaing', 'AHI bersaing dengan merek global yang sudah dikenal.', 'MR.DIY menambah 455 toko dalam 21 bulan dan pendapatannya melampaui AHI ([[diy25]]; [[diy26]]; [[awalia]]).', 'Memburuk'],
+    ['Daya tawar pembeli', 'Pelanggan terikat pada merek yang sudah dikenal selama 29 tahun.', 'Biaya beralih rendah dan konsumen makin sensitif terhadap harga ([[syaharani]]).', 'Memburuk'],
+    ['Produk pengganti', 'E-commerce tumbuh.', 'Dua grup e-commerce menguasai sekitar 92% pasar ([[subekti]]).', 'Tetap'],
   ],
   source: 'Sumber: sumber yang disebut dalam tabel, diolah.',
 });
-ph(`Berdasarkan Tabel 3 dapat diketahui bahwa faktor ekonomi memiliki dampak paling besar terhadap AHI. Faktor tersebut menekan dua sisi sekaligus, yaitu daya beli kelas menengah dan harga barang impor dari China. Peritel berharga murah masih mendapat limpahan pembeli yang beralih ke barang lebih murah, sedangkan AZKO cenderung kehilangan sebagian pembeli tersebut.`);
+ph(`Berdasarkan Tabel 3 dapat diketahui bahwa keputusan AHI memperbaiki satu kekuatan, tetapi tiga kekuatan lain memburuk. Daya tawar pemasok membaik karena pemberi lisensi tidak lagi dapat mengubah syarat secara sepihak. Namun, merek yang dilepas justru membuka jalan masuk bagi MAP, dan pelanggan tidak lagi terikat pada nama yang sudah dikenal. Hal ini berarti bahwa keputusan tersebut menukar ketergantungan pada pemberi lisensi dengan persaingan yang lebih ketat.`);
+p(`Faktor kunci keberhasilan pada industri ini adalah harga yang dirasakan wajar, ragam produk, kedekatan toko dengan konsumen, kepercayaan terhadap merek dan kemampuan menjual secara daring. Kelima faktor tersebut digunakan sebagai pembanding pada analisis sumber daya di subbab 2.4.`);
 
-h2('2.3 Struktur Industri dan Faktor Kunci Keberhasilan');
-p(`Analisis *five forces* digunakan untuk menilai kekuatan persaingan yang menentukan profitabilitas industri ([[thompson]]). Berikut adalah hasil analisis *five forces* pada ritel perlengkapan rumah dan gaya hidup.`);
-table({
-  caption: 'Tabel 4. Analisis Five Forces Ritel Perlengkapan Rumah dan Gaya Hidup',
-  widths: [2000, 5345, 1500], centerCols: [2], keepRows: 0,
-  head: ['Kekuatan', 'Bukti', 'Intensitas'],
-  rows: [
-    ['Persaingan antarpesaing', 'MR.DIY menambah 455 toko dalam 21 bulan dan pendapatannya sudah melampaui AHI ([[diy25]]; [[diy26]]; [[awalia]]). IKEA memangkas harga dan Ace kembali melalui MAP ([[arief25]]; [[nabila26]]).', 'Sangat kuat'],
-    ['Ancaman pendatang baru', 'KKV kembali setelah gerainya berganti nama menjadi OH!SOME, MINISO memiliki lebih dari 300 toko dan MAP masuk dengan lisensi Ace ([[cnn]]; [[kkgroup]]; [[miniso]]).', 'Kuat'],
-    ['Ancaman produk pengganti', 'Dua grup e-commerce menguasai sekitar 92% pasar, sebagian diredam pembatasan impor lintas negara ([[subekti]]; [[prayudhia]]).', 'Sedang–kuat'],
-    ['Daya tawar pembeli', 'Biaya beralih rendah dan konsumen makin sensitif terhadap harga ([[syaharani]]).', 'Kuat'],
-    ['Daya tawar pemasok', 'Produsen di China banyak dan AHI memiliki 52 merek sendiri. Kewajiban membeli produk Ace dalam dolar AS berakhir bersama lisensi ([[ahi24]]).', 'Lemah'],
-  ],
-  source: 'Sumber: sumber yang disebut dalam tabel, diolah.',
-});
-ph(`Berdasarkan Tabel 4 dapat diketahui bahwa persaingan antarpesaing menjadi kekuatan yang paling besar. Keputusan AHI juga ikut mengubah struktur industri karena merek Ace yang sebelumnya tertutup kini menjadi jalan masuk bagi MAP. Namun, daya tawar pemasok justru melemah karena AHI bebas memilih pemasok dan sudah mengalihkan transaksi impor dari dolar AS ke yuan ([[ahi24]]).`);
-p(`Faktor kunci keberhasilan pada industri ini adalah harga yang dirasakan wajar, ragam produk, kedekatan toko dengan konsumen, kepercayaan terhadap merek dan kemampuan menjual secara daring. Kelima faktor tersebut digunakan sebagai dasar pembanding pada analisis sumber daya di subbab 2.5.`);
-
-h2('2.4 Posisi Industri dalam Siklus Hidupnya');
+h2('2.3 Posisi Industri dalam Siklus Hidupnya');
 p(`Menurut [[grant_n]], industri ritel terus memperbarui diri melalui format baru, mulai dari toko berantai, toko diskon, *category killer*, *warehouse club* hingga ritel daring. Format toko besar di mal yang dibawa Ace Hardware sudah memasuki tahap matang karena permintaan riil turun dan kunjungan mal berkurang ([[bi26]]; [[putri]]). Format baru datang dari toko kecil berharga murah seperti MR.DIY yang tumbuh di pinggiran kota besar dan kota lapis kedua ([[nurdiana26]]).`);
-ph(`Artinya, mengganti nama saja tidak mengubah tahap siklus yang dihadapi format lama AZKO. Jika AZKO hanya menjadi Ace dengan nama baru, AHI cenderung memiliki merek baru di format yang sedang melambat. Oleh karena itu, kebebasan mengubah format setelah lisensi berakhir lebih bernilai dibandingkan royalti yang dihemat ([[bri24]]). AHI berencana memanfaatkan kebebasan tersebut melalui format AZKO yang lebih kecil, yaitu 1.500–2.000 m², untuk kota lapis kedua dan ketiga ([[bri24]]).`);
+ph(`Artinya, mengganti nama saja tidak mengubah tahap siklus yang dihadapi format lama AZKO. Jika AZKO hanya menjadi Ace dengan nama baru, AHI cenderung memiliki merek baru di format yang sedang melambat. Oleh karena itu, kebebasan mengubah format setelah lisensi berakhir lebih bernilai dibandingkan royalti yang dihemat. AHI berencana memanfaatkan kebebasan tersebut melalui format AZKO yang lebih kecil, yaitu 1.500–2.000 m², untuk kota lapis kedua dan ketiga ([[bri24]]).`);
 
-h2('2.5 Sumber Daya, Kapabilitas dan Transferabilitas Keunggulan');
+h2('2.4 Sumber Daya, Kapabilitas dan Transferabilitas Keunggulan');
 p(`Analisis VRIN menguji apakah sumber daya bernilai (*valuable*), langka (*rare*), sulit ditiru (*inimitable*) dan sulit digantikan (*non-substitutable*) ([[barney]]). Setiap sumber daya dipasangkan dengan kapabilitas yang menggerakkannya, lalu dibandingkan pesaing. Pada kasus ini ditambahkan uji transferabilitas untuk melihat keunggulan yang ikut berpindah ketika nama Ace dilepas.`);
 table({
-  caption: 'Tabel 5. Uji VRIN dan Transferabilitas Sumber Daya AHI',
+  caption: 'Tabel 4. Uji VRIN dan Transferabilitas Sumber Daya AHI',
   widths: [2445, 2500, 1600, 2300], keepRows: 0,
   head: ['Sumber daya dan kapabilitas', 'Pembanding', 'Hasil VRIN', 'Ikut pindah ke AZKO?'],
   rows: [
@@ -127,10 +114,12 @@ table({
   ],
   source: 'Sumber: [[ahi24]]; [[ahi25]]; sumber yang disebut dalam tabel, diolah.',
 });
-ph(`Berdasarkan Tabel 5 dapat diketahui bahwa sumber daya yang paling kuat, yaitu merek Ace, menjadi satu-satunya sumber daya yang tidak ikut berpindah. Sementara itu, sumber daya yang ikut berpindah belum semuanya sulit ditiru. Menurut [[peteraf_n]], keunggulan berkelanjutan membutuhkan sumber daya yang tidak mudah berpindah tangan, dan merek berlisensi tidak memenuhi syarat tersebut.`);
+ph(`Berdasarkan Tabel 4 dapat diketahui bahwa sumber daya yang paling kuat, yaitu merek Ace, menjadi satu-satunya sumber daya yang tidak ikut berpindah. Sementara itu, sumber daya yang ikut berpindah belum semuanya sulit ditiru. Menurut [[peteraf_n]], keunggulan berkelanjutan membutuhkan sumber daya yang tidak mudah berpindah tangan, dan merek berlisensi tidak memenuhi syarat tersebut.`);
 ph(`Merek saja juga tidak cukup untuk menjaga keunggulan. Pada contoh Coca-Cola yang dibahas di kelas, keunggulan bertahan karena skala, ketersediaan produk dan kerumitan yang sulit ditiru. Hal tersebut juga berlaku pada AZKO karena keunggulannya bertumpu pada pengetahuan lokal dan jaringan toko, sedangkan nama di papan hanya menjadi pintu masuk.`);
 
-h2('2.6 Alasan Keputusan Diambil');
+h2('2.5 Alasan Keputusan Diambil');
+ph(`Alasan keputusan pertama kali diuji dengan *economic logic*. Royalti yang dihemat sekitar Rp45 miliar per tahun ([[ahi24]]). Sementara itu, biaya tahun pertama terdiri atas tambahan iklan sekitar Rp56 miliar pada 2025 dan tambahan belanja modal untuk papan nama minimal Rp30 miliar menurut perkiraan Maybank ([[ahi25]]; [[nurdiana24]]). Hal ini berarti bahwa biaya peralihan baru tertutup oleh royalti yang dihemat setelah sekitar 2 tahun, dengan syarat penjualan tidak turun.`);
+ph(`Oleh karena itu, penghematan royalti tidak cukup menjelaskan keputusan ini. *Economic logic* yang lebih kuat berasal dari sisi pendapatan dan kendali, yaitu kebebasan format, kebebasan memilih pemasok dan hilangnya kewajiban pembelian minimum dalam dolar AS. Kewajiban tersebut menjadi semakin mahal karena dolar AS menguat sekitar 14% terhadap rupiah sejak akhir 2024 ([[setiaji]]; [[perwitasari]]).`);
 ph(`Pada 1996 lisensi merupakan *vehicle* yang tepat karena AHI belum memiliki pengetahuan ritel modern. Logika tersebut sama dengan contoh McDonald's di kelas, yaitu perusahaan tidak harus memakai kendaraan sendiri untuk mencapai visinya. Namun, nilai kendaraan pinjaman cenderung menurun ketika pengetahuannya sudah berpindah ke pemegang lisensi. Hasil analisis ini sejalan dengan [[khoirunnisa_n]] yang menyatakan bahwa pemegang waralaba di Indonesia yang leluasa menyesuaikan produk dapat membangun pengetahuan lokal yang bernilai.`);
 ph(`Manajemen AHI menyatakan bahwa perusahaan sudah "memiliki armada logistik dan tenaga penjualan sendiri, dengan produk-produk hasil karya sendiri" ([[ahi24]]). Pada saat yang sama, pemilik merek mengajukan "sejumlah persyaratan baru" menjelang perpanjangan ([[safitri]]). Direktur AHI Teresa Wibowo mempertanyakan apakah sepadan terus membayar royalti dan biaya lain hanya untuk mempertahankan sebuah nama ([[safitri]]). Hal tersebut sesuai dengan teori ketergantungan sumber daya yang menyatakan bahwa perusahaan cenderung mengurangi ketergantungan pada pihak yang dapat mengubah syarat secara sepihak ([[hillman]]; [[dant]]).`);
 ph(`Dalam kerangka eksplorasi dan eksploitasi, AHI selama 29 tahun mengeksploitasi merek dan sistem milik pihak lain. Menurut [[march_n]], eksplorasi memberi hasil yang lebih lambat dan tidak pasti dibandingkan eksploitasi. Hal tersebut terlihat pada kasus Toni Jack's, yaitu gerai McDonald's di Sarinah yang berganti nama pada 2009, kemudian bangkrut pada awal 2011 sebelum McDonald's kembali ke lokasi yang sama ([[saepudin]]; [[husaini]]). Berbeda dengan kasus tersebut, AHI sudah memiliki merek produk, armada logistik dan tenaga penjual sendiri sebelum berpisah ([[ahi24]]). Oleh karena itu, keputusan AHI dapat dibenarkan dengan syarat merek baru dibangun secara serius.`);
@@ -140,7 +129,7 @@ h1('III. HOLISTIC STRATEGIC RECOMMENDATION');
 h2('3.1 Opsi Strategis dan Trade-off');
 p(`Setiap opsi dinilai dari *economic logic*-nya, yaitu menaikkan pendapatan atau menurunkan biaya. Opsi tersebut juga harus lolos tiga *winning strategy tests*, yaitu kesesuaian, keunggulan bersaing dan kinerja ([[thompson]]). Berikut adalah evaluasi empat opsi strategis bagi AZKO.`);
 table({
-  caption: 'Tabel 6. Evaluasi Opsi Strategis AZKO',
+  caption: 'Tabel 5. Evaluasi Opsi Strategis AZKO',
   widths: [2600, 3045, 3200], keepRows: 4,
   head: ['Opsi', 'Economic logic', 'Penilaian'],
   rows: [
@@ -151,10 +140,10 @@ table({
   ],
   source: 'Sumber: analisis berdasarkan Bab II.',
 });
-ph(`Berdasarkan Tabel 6 dapat diketahui bahwa opsi D paling sesuai dengan arah industri tanpa mengorbankan aset yang sudah dimiliki. Opsi tersebut tetap memiliki *trade-off*, yaitu biaya membangun merek dan biaya membuka format baru yang menahan pemulihan laba. Biaya tersebut layak dibayar karena opsi B dan C sama-sama membuat AZKO bertahan di posisi yang melemah.`);
+ph(`Berdasarkan Tabel 5 dapat diketahui bahwa opsi D paling sesuai dengan arah industri tanpa mengorbankan aset yang sudah dimiliki. Opsi tersebut tetap memiliki *trade-off*, yaitu biaya membangun merek dan biaya membuka format baru yang menahan pemulihan laba. Biaya tersebut layak dibayar karena opsi B dan C sama-sama membuat AZKO bertahan di posisi yang melemah.`);
 
 h2('3.2 Posisi AZKO sebagai Best-Cost Provider');
-ph(`AZKO sebaiknya diposisikan sebagai *best-cost provider*, yaitu menawarkan kualitas dan ragam produk setara merek global dengan harga yang lebih rendah ([[thompson]]). Risiko *stuck in the middle* pada AZKO masih terbatas. Rata-rata belanja di AZKO sebesar Rp400–600 ribu, sedangkan di MR.DIY di bawah Rp100 ribu, yang berarti keduanya melayani kebutuhan berbeda ([[soenarso24b]]). SSSG AZKO juga selalu sekitar 3 poin di atas MR.DIY selama 2024–2026, seperti terlihat pada Tabel 9.`);
+ph(`AZKO sebaiknya diposisikan sebagai *best-cost provider*, yaitu menawarkan kualitas dan ragam produk setara merek global dengan harga yang lebih rendah ([[thompson]]). Risiko *stuck in the middle* pada AZKO masih terbatas. Rata-rata belanja di AZKO sebesar Rp400–600 ribu, sedangkan di MR.DIY di bawah Rp100 ribu, yang berarti keduanya melayani kebutuhan berbeda ([[soenarso24b]]). SSSG AZKO juga selalu sekitar 3 poin di atas MR.DIY selama 2024–2026, seperti terlihat pada Tabel 8.`);
 ph(`Namun, batas posisi *best-cost* perlu dijaga. Kenaikan harga pada sekitar 10.000 SKU pada 2026 memang dapat diterima konsumen tanpa penurunan volume yang berarti ([[awalia]]). Kenaikan harga yang terus berlanjut cenderung mendorong AZKO menjauh dari posisi *best-cost* dan mendekati posisi merek global yang kini diisi Ace melalui MAP.`);
 
 h2('3.3 Strategi Menghadapi Kembalinya Ace');
@@ -164,7 +153,7 @@ ph(`AZKO harus bertahan secara aktif di wilayah yang bersinggungan dengan toko A
 h2('3.4 Strategy Diamond');
 p(`Berikut adalah ringkasan strategi yang direkomendasikan dalam lima elemen *Strategy Diamond* ([[hambrick]]).`);
 table({
-  caption: 'Tabel 7. Strategy Diamond AZKO 2027–2029',
+  caption: 'Tabel 6. Strategy Diamond AZKO 2027–2029',
   widths: [1900, 6945], keepRows: 5,
   head: ['Elemen', 'Pilihan strategis'],
   rows: [
@@ -192,7 +181,7 @@ ph(`Namun, terdapat dua kelemahan dalam pelaksanaan. Anggaran iklan dipangkas ke
 h2('4.2 Rencana Perbaikan 2027–2029');
 p(`Kelemahan pelaksanaan dan isu pada Bab II dijawab dengan lima program perbaikan. Berikut adalah rencana perbaikan implementasi beserta KPI, waktu, penanggung jawab, sumber daya dan mitigasi risikonya.`);
 table({
-  caption: 'Tabel 8. Rencana Perbaikan Implementasi 2027–2029',
+  caption: 'Tabel 7. Rencana Perbaikan Implementasi 2027–2029',
   widths: [1850, 2650, 1000, 1545, 1800], keepRows: 0,
   head: ['Program', 'KPI dan target', 'Waktu', 'Penanggung jawab dan sumber daya', 'Risiko dan mitigasi'],
   rows: [
@@ -202,7 +191,7 @@ table({
     ['4. Lindungi margin dari kurs', 'Margin kotor minimal 47,5%; lindung nilai yuan untuk 6–9 bulan impor', 'Mulai 2027', 'Direktur keuangan dan pengadaan', 'Biaya lindung nilai; pemasok didiversifikasi'],
     ['5. Disiplin biaya dan laba inti', 'Beban usaha maksimal 39% dari penjualan; penjualan per karyawan minimal Rp650 juta; laba inti tanpa kurs dilaporkan tiap kuartal', '2027–2028', 'Direktur keuangan', 'Layanan menurun; jadwal kerja mengikuti jam ramai'],
   ],
-  source: 'Sumber: rancangan berdasarkan Bab II–III; target memakai pembanding pada Tabel 2 dan 9.',
+  source: 'Sumber: rancangan berdasarkan Bab II–III; target memakai pembanding pada Tabel 2 dan 8.',
 });
 p(`Kelima program dapat dibiayai dari kas sebesar Rp2,31 triliun dan rencana belanja modal 2026 sebesar Rp400–450 miliar ([[ahi25]]; [[nurmutia]]).`);
 
@@ -211,7 +200,7 @@ h1('V. STRATEGIC IMPACT EVALUATION');
 h2('5.1 Impact Report bagi Perusahaan');
 p(`Dampak bagi perusahaan diukur dengan dua jenis tujuan. Tujuan keuangan bersifat *lagging* karena hanya mencatat hasil, sedangkan tujuan strategis seperti posisi pelanggan dan kapabilitas bersifat *leading* ([[kaplan]]). Berikut adalah metrik dampak keputusan, dengan MR.DIY dan indeks penjualan kategori sebagai pembanding.`);
 table({
-  caption: 'Tabel 9. Metrik Dampak Keputusan terhadap Perusahaan',
+  caption: 'Tabel 8. Metrik Dampak Keputusan terhadap Perusahaan',
   widths: [1300, 2445, 1150, 1250, 1500, 1200], keepRows: 0,
   head: ['Jenis tujuan', 'Ukuran', '2024 (Ace)', '2025 (AZKO)', '2026 terbaru', 'Arah'],
   rows: [
@@ -225,7 +214,7 @@ table({
   ],
   source: 'Sumber: [[ahi24]]; [[ahi25]]; [[awalia]]; [[diy26]]; [[bi26]], diolah.',
 });
-ph(`Berdasarkan Tabel 9 dapat diketahui bahwa SSSG AZKO turun 13,0 poin pada 2025, sedangkan SSSG MR.DIY yang tidak berganti merek turun 12,7 poin. Hal ini menunjukkan bahwa penurunan tersebut sebagian besar berasal dari industri, yaitu basis 2024 yang tinggi dan daya beli yang melemah ([[ahi25]]). Sementara itu, SSSG AZKO tetap sekitar 3 poin di atas MR.DIY pada setiap periode.`);
+ph(`Berdasarkan Tabel 8 dapat diketahui bahwa SSSG AZKO turun 13,0 poin pada 2025, sedangkan SSSG MR.DIY yang tidak berganti merek turun 12,7 poin. Hal ini menunjukkan bahwa penurunan tersebut sebagian besar berasal dari industri, yaitu basis 2024 yang tinggi dan daya beli yang melemah ([[ahi25]]). Sementara itu, SSSG AZKO tetap sekitar 3 poin di atas MR.DIY pada setiap periode.`);
 ph(`Dampak khas pergantian merek terlihat pada biaya. Pada kuartal I 2025 beban usaha naik menjadi 42,41% dari penjualan dan margin laba usaha turun menjadi 5,6% dari sebelumnya 11,9% ([[dermawan]]). Harga saham ACES juga turun 44,45% selama 2025 karena beban *rebranding* dinilai berat ([[fadli]]). Hasil ini sejalan dengan [[zhao_n]] yang menyatakan bahwa investor cenderung menghukum perubahan identitas yang belum disertai bukti strategi yang jelas.`);
 
 h2('5.2 Impact Report bagi Pemangku Kepentingan dan Masyarakat');
@@ -233,14 +222,14 @@ p(`Bagi konsumen, toko dan layanan tetap berjalan tanpa jeda. Namun, kenaikan ha
 ph(`Pemegang saham tetap menerima dividen sebesar Rp548,02 miliar atas laba 2025, atau sekitar 82% dari laba bersih ([[purwanti]]). Bagi industri, pasar yang semula hanya memiliki satu merek kini memiliki dua merek karena Ace hadir kembali melalui MAP ([[zhafira]]). Dari sisi etika, narasi "karya anak bangsa" perlu dijaga karena sebagian besar produk AHI diimpor dari China ([[ahi24]]). Klaim yang tidak sepenuhnya akurat dapat merusak kepercayaan apabila diketahui publik ([[thompson]]; [[norman]]).`);
 
 h2('5.3 Evaluasi Kritis');
-ph(`Hasil tiga *winning strategy tests* belum seluruhnya terpenuhi. Uji kesesuaian terpenuhi sebagian karena strategi sesuai dengan kapabilitas internal, tetapi format besar di mal berada pada tahap siklus yang melambat. Uji keunggulan bersaing belum terpenuhi karena merek AZKO belum lolos kriteria sulit ditiru, seperti terlihat pada Tabel 5. Uji kinerja juga belum terpenuhi karena laba inti semester I 2026 tanpa kurs sebesar Rp283 miliar hampir sama dengan laba bersih semester I 2025 sekitar Rp293 miliar ([[susanto26]]).`);
+ph(`Hasil tiga *winning strategy tests* belum seluruhnya terpenuhi. Uji kesesuaian terpenuhi sebagian karena strategi sesuai dengan kapabilitas internal, tetapi format besar di mal berada pada tahap siklus yang melambat. Uji keunggulan bersaing belum terpenuhi karena merek AZKO belum lolos kriteria sulit ditiru, seperti terlihat pada Tabel 4. Uji kinerja juga belum terpenuhi karena laba inti semester I 2026 tanpa kurs sebesar Rp283 miliar hampir sama dengan laba bersih semester I 2025 sekitar Rp293 miliar ([[susanto26]]).`);
 ph(`Menurut [[thompson_n]], kegagalan kinerja perlu dipisahkan antara kesalahan strategi dan kesalahan eksekusi. Arah strategi AHI sudah tepat karena bertahan dengan merek pinjaman berarti terus membayar royalti, menerima syarat baru dan tetap menghadapi risiko merek tersebut berpindah. Kesalahannya terletak pada eksekusi, yaitu waktu peluncuran yang bertepatan dengan menyusutnya kategori, pemangkasan anggaran iklan pada masa peluncuran dan alasan keputusan yang terlambat dijelaskan kepada publik ([[safitri]]).`);
-ph(`Kasus Aqua yang dibahas di kelas dapat menjadi pembanding. Pada masa pandemi Aqua tetap menjaga indeks harga premiumnya dan tidak mengorbankan merek demi laba jangka pendek. AHI melakukan hal yang berbeda pada 2025 karena laba jangka pendek dijaga dengan memangkas iklan. Mengingat ekuitas merek merupakan syarat agar AZKO lolos kriteria sulit ditiru maka penting untuk AHI menjaga investasi merek, seperti pada program 1 di Tabel 8.`);
+ph(`Kasus Aqua yang dibahas di kelas dapat menjadi pembanding. Pada masa pandemi Aqua tetap menjaga indeks harga premiumnya dan tidak mengorbankan merek demi laba jangka pendek. AHI melakukan hal yang berbeda pada 2025 karena laba jangka pendek dijaga dengan memangkas iklan. Mengingat ekuitas merek merupakan syarat agar AZKO lolos kriteria sulit ditiru maka penting untuk AHI menjaga investasi merek, seperti pada program 1 di Tabel 7.`);
 
 h2('5.4 Risiko dan Horizon Waktu');
 p(`Berikut adalah peta risiko utama dari strategi yang direkomendasikan beserta pemicu dan mitigasinya.`);
 table({
-  caption: 'Tabel 10. Peta Risiko dan Mitigasi',
+  caption: 'Tabel 9. Peta Risiko dan Mitigasi',
   widths: [2000, 1100, 2945, 2800], keepRows: 4, centerCols: [1],
   head: ['Risiko', 'Tingkat', 'Pemicu', 'Mitigasi'],
   rows: [
@@ -261,7 +250,7 @@ const ap = t => APP.push({ t: 'p', text: t });
 const at = o => APP.push(Object.assign({ t: 'table' }, o));
 ah('Lampiran A. Catatan Data');
 ap(`Angka keuangan diambil dari laporan tahunan yang memuat laporan keuangan auditan. Berkas laporan keuangan di situs hubungan investor bertanda "Draft" pada catatan kaki, tetapi angkanya sama dengan laporan tahunan. Laba bersih 2021 disajikan kembali menjadi Rp690,8 miliar dan laba bersih 2023 menjadi Rp770,4 miliar pada laporan tahun berikutnya. Tabel 2 memakai angka asli agar konsisten dengan dokumen tahun bersangkutan.`);
-ap(`Margin laba usaha dihitung dari laba usaha dibagi penjualan bersih. Data 2025 diambil dari presentasi hasil tahunan auditan ([[ahi25]]). Royalti 2025 bernilai nihil karena lisensi berakhir pada 31 Desember 2024. Indeks penjualan riil Bank Indonesia bersifat riil dan mencakup sekitar 700 pengecer di 10 kota, sedangkan SSSG bersifat nominal. Oleh karena itu, Tabel 9 digunakan untuk membandingkan arah, bukan besaran yang persis sama.`);
+ap(`Margin laba usaha dihitung dari laba usaha dibagi penjualan bersih. Data 2025 diambil dari presentasi hasil tahunan auditan ([[ahi25]]). Royalti 2025 bernilai nihil karena lisensi berakhir pada 31 Desember 2024. Indeks penjualan riil Bank Indonesia bersifat riil dan mencakup sekitar 700 pengecer di 10 kota, sedangkan SSSG bersifat nominal. Oleh karena itu, Tabel 8 digunakan untuk membandingkan arah, bukan besaran yang persis sama.`);
 ah('Lampiran B. Kronologi Keputusan dan Pelaksanaan');
 at({
   caption: 'Tabel B1. Kronologi Keputusan AZKO 1996–2026',
