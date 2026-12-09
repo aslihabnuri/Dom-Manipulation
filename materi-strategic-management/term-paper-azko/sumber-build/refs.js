@@ -94,6 +94,7 @@ const L = [
   ['thompson', 'Thompson et al.', 2024, `Thompson, A. A., Peteraf, M. A., Gamble, J. E., & Strickland, A. J. (2024). *Crafting and executing strategy: The quest for competitive advantage, concepts and cases* (24th ed.). McGraw Hill.`],
   ['grant', 'Grant', 2016, `Grant, R. M. (2016). *Contemporary strategy analysis: Text and cases* (9th ed.). Wiley.`],
   ['hambrick', 'Hambrick & Fredrickson', 2001, `Hambrick, D. C., & Fredrickson, J. W. (2001). Are you sure you have a strategy? *Academy of Management Executive, 15*(4), 48–59. https://doi.org/10.5465/ame.2001.5897655`],
+  ['weihrich', 'Weihrich', 1982, `Weihrich, H. (1982). The TOWS matrix: A tool for situational analysis. *Long Range Planning, 15*(2), 54–66. https://doi.org/10.1016/0024-6301(82)90120-0`],
   ['march', 'March', 1991, `March, J. G. (1991). Exploration and exploitation in organizational learning. *Organization Science, 2*(1), 71–87. https://doi.org/10.1287/orsc.2.1.71`],
   ['oreilly', "O'Reilly & Tushman", 2013, `O'Reilly, C. A., & Tushman, M. L. (2013). Organizational ambidexterity: Past, present, and future. *Academy of Management Perspectives, 27*(4), 324–338. https://doi.org/10.5465/amp.2013.0025`],
   ['almahendra', 'Almahendra & Ambos', 2015, `Almahendra, R., & Ambos, B. (2015). Exploration and exploitation: A 20-year review of evolution and reconceptualisation. *International Journal of Innovation Management, 19*(1), Article 1550008. https://doi.org/10.1142/S1363919615500085`],
