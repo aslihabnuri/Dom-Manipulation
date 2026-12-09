@@ -9,6 +9,7 @@ const cm = v => Math.round(v * 567);
 const TW = 8845; // lebar teks: A4 dikurangi margin kiri 3,0 cm dan kanan 2,4 cm
 const NAVY = '1F3864', CAPCOL = '44546A';
 const used = new Set();
+REFS.assignSuffix(new Set([...JSON.stringify([EXEC, B, APP]).matchAll(/\[\[(\w+?)(?:_n)?(?::[^\]]+)?\]\]/g)].map(m => m[1]).filter(k => REFS[k])));
 
 function cite(text) {
   text = text.replace(/\[\[(\w+?)(_n)?(?::([^\]]+))?\]\]/g, (m, k, n) => {
@@ -83,7 +84,7 @@ function render(blocks, firstBreak) {
   for (let bi = 0; bi < blocks.length; bi++) {
     const b = blocks[bi]; const nx = blocks[bi + 1];
     if (blocks === B) b.hl = HLSET.has('B' + bi);
-    if (b.t === 'p' && nx && (nx.t === 'table' || nx.t === 'fig') && /Berikut/.test(b.text)) b.keepNext = true;
+    if (b.t === 'p' && nx && (nx.t === 'table' || nx.t === 'fig') && /^Berikut/.test(b.text)) b.keepNext = true;
     if (b.t === 'h1') { out.push(H1(b.text, firstH1)); firstH1 = false; }
     else if (b.t === 'h2') out.push(H2(b.text));
     else if (b.t === 'h3') out.push(H3(b.text));

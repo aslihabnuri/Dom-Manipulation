@@ -1,0 +1,253 @@
+{
+ "abc": {
+  "A": "265 toko AZKO tanpa lisensi\nEkuitas merek AZKO baru dibangun\nSSSG 2025 −4,2% dan laba bersih turun 25%\nMerek Ace kembali melalui MAP",
+  "B": [
+   "Diagnosis eksternal: PESTEL, five forces, ILC",
+   "Diagnosis internal: VRIN, make or buy",
+   "Sintesis: SWOT dan matriks TOWS",
+   "Strategi, pelaksanaan dan evaluasi"
+  ],
+  "C": "Merek \"karya anak bangsa\" yang memimpin pasar\nKeunggulan bertumpu pada aset milik sendiri\nLaba tumbuh tanpa bantuan kurs"
+ },
+ "pestel": [
+  {
+   "name": "Politik",
+   "ev": "Batas minimum US$100 untuk impor langsung lintas negara; aplikasi Temu diblokir.",
+   "sign": "+",
+   "imp": "Toko fisik terlindungi dari barang impor murah."
+  },
+  {
+   "name": "Ekonomi",
+   "ev": "Konsumsi rumah tangga tumbuh lebih lambat daripada PDB; rupiah melemah dari Rp16.157 ke Rp18.391 per dolar AS.",
+   "sign": "-",
+   "imp": "Permintaan turun dan biaya impor naik."
+  },
+  {
+   "name": "Sosial",
+   "ev": "Kelas menengah menyusut; konsumen beralih ke produk berharga satuan murah.",
+   "sign": "-",
+   "imp": "Belanja pindah ke toko kecil dekat rumah."
+  },
+  {
+   "name": "Teknologi",
+   "ev": "Porsi penjualan daring AHI naik dari 10% menjadi 12%.",
+   "sign": "-",
+   "imp": "Harga makin mudah dibandingkan."
+  },
+  {
+   "name": "Lingkungan",
+   "ev": "AHI melaporkan program lingkungan dalam laporan tahunannya.",
+   "sign": "0",
+   "imp": "Menjadi syarat legitimasi, bukan pendorong permintaan."
+  },
+  {
+   "name": "Legal",
+   "ev": "Upah minimum 2025 naik 6,5%; UMP Jakarta 2027 sebesar Rp6,14 juta.",
+   "sign": "-",
+   "imp": "Biaya tenaga kerja toko naik."
+  }
+ ],
+ "forces": {
+  "entrants": {
+   "name": "Ancaman pendatang baru",
+   "lvl": "Tinggi",
+   "ev": "Ace kembali melalui MAP; MINISO terus menambah toko."
+  },
+  "rivalry": {
+   "name": "Persaingan antarpesaing",
+   "lvl": "Tinggi",
+   "ev": "MR.DIY tumbuh dari 961 menjadi 1.416 toko dalam 21 bulan."
+  },
+  "subs": {
+   "name": "Ancaman produk pengganti",
+   "lvl": "Sedang",
+   "ev": "Porsi belanja daring terus naik."
+  },
+  "suppliers": {
+   "name": "Daya tawar pemasok",
+   "lvl": "Rendah",
+   "ev": "Banyak produsen di China; kewajiban membeli produk Ace berakhir."
+  },
+  "buyers": {
+   "name": "Daya tawar pembeli",
+   "lvl": "Tinggi",
+   "ev": "Biaya beralih rendah dan konsumen sensitif terhadap harga."
+  }
+ },
+ "ilc": {
+  "old": "Format toko besar di mal\n(Ace Hardware, kini AZKO)",
+  "new": "Format toko kecil\nberharga murah (MR.DIY)"
+ },
+ "vrin": {
+  "rows": [
+   {
+    "name": "Merek Ace Hardware dan kesadaran merek 29 tahun",
+    "v": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "t": 0,
+    "imp": "Keunggulan hilang"
+   },
+   {
+    "name": "Pengetahuan ritel lokal: lokasi, ragam produk dan layanan",
+    "v": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "t": 1,
+    "imp": "Keunggulan berkelanjutan"
+   },
+   {
+    "name": "Jaringan 265 toko di lebih dari 90 kota",
+    "v": [
+     1,
+     1,
+     0.5,
+     0.5
+    ],
+    "t": 1,
+    "imp": "Keunggulan sementara"
+   },
+   {
+    "name": "Sebanyak 52 merek sendiri dan pengadaan dari China",
+    "v": [
+     1,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "t": 1,
+    "imp": "Keunggulan sementara"
+   },
+   {
+    "name": "Kanal daring dan aplikasi",
+    "v": [
+     1,
+     0,
+     0,
+     0
+    ],
+    "t": 1,
+    "imp": "Paritas"
+   }
+  ]
+ },
+ "mob": {
+  "q": [
+   {
+    "q": "1. Apakah merek merupakan sumber keunggulan bersaing?",
+    "ev": "Ya. Merek menentukan alasan pelanggan datang ke toko."
+   },
+   {
+    "q": "2. Apakah AHI mampu membangun dan mengelola merek sendiri?",
+    "ev": "1996: tidak, sehingga lisensi dipilih. 2024: ya, AHI sudah memiliki armada logistik, tenaga penjual dan 52 merek sendiri."
+   },
+   {
+    "q": "3. Apakah ketergantungan pada pemberi lisensi berisiko?",
+    "ev": "Ya. Pemilik merek mengajukan syarat baru dan mewajibkan pembelian minimum dalam dolar AS."
+   }
+  ],
+  "buy": "Tepat bila salah satu jawaban adalah “tidak”.\n\nPilihan AHI pada 1996 karena jawaban pertanyaan 2 masih “tidak”.",
+  "make": "Pilihan AHI pada 2024: AZKO."
+ },
+ "swot": {
+  "S": [
+   "S1. Jaringan 265 toko di lebih dari 90 kota",
+   "S2. Pengetahuan ritel lokal",
+   "S3. Sebanyak 52 merek sendiri dan pengadaan dari China",
+   "S4. Kanal daring dan aplikasi"
+  ],
+  "W": [
+   "W1. Ekuitas merek AZKO masih baru",
+   "W2. Format toko besar di mal yang melambat",
+   "W3. Margin kotor di bawah MR.DIY",
+   "W4. Laba bersih 2025 turun 25%"
+  ],
+  "O": [
+   "O1. Bebas memilih format, pemasok dan mata uang",
+   "O2. Pertumbuhan toko kecil di kota lapis kedua",
+   "O3. Pembatasan impor langsung melindungi toko fisik"
+  ],
+  "T": [
+   "T1. Ace kembali melalui MAP",
+   "T2. Ekspansi MR.DIY dan MINISO",
+   "T3. Daya beli dan rupiah melemah",
+   "T4. Persaingan harga dari belanja daring"
+  ]
+ },
+ "tows": {
+  "Sh": "jaringan, pengetahuan lokal, merek sendiri",
+  "Wh": "ekuitas merek baru, format lama, margin",
+  "Oh": "kebebasan format, kota lapis kedua",
+  "Th": "Ace, MR.DIY, daya beli",
+  "SO": "Membuka format AZKO yang lebih kecil di kota lapis kedua dan ketiga (S1, S2, O1, O2).",
+  "WO": "Membangun ekuitas merek AZKO dan memindahkan pembelian ke yuan untuk memperbaiki margin (W1, W3, O1).",
+  "ST": "Mempertahankan pelanggan di wilayah tempat Ace membuka toko (S1, S2, T1).",
+  "WT": "Tidak ikut perang harga dengan MR.DIY dan menjaga disiplin biaya (W3, W4, T2, T3)."
+ },
+ "generic": {
+  "pts": [
+   {
+    "n": "MR.DIY",
+    "x": 0.2,
+    "y": 0.72,
+    "own": false
+   },
+   {
+    "n": "AZKO",
+    "x": 0.5,
+    "y": 0.45,
+    "own": true
+   },
+   {
+    "n": "Ace Hardware (MAP)",
+    "x": 0.8,
+    "y": 0.27,
+    "own": false,
+    "ha": "right"
+   }
+  ]
+ },
+ "diamond": {
+  "arenas": "Kelas menengah-atas di kota besar dan perluasan ke kota lapis kedua dan ketiga.",
+  "vehicles": "Pertumbuhan internal melalui toko baru dan merek sendiri, tanpa lisensi.",
+  "diff": "Ragam produk luas, layanan di toko dan merek sendiri yang berkualitas.",
+  "staging": "2027: jaga margin dan wilayah Ace. 2028: perluas format kecil. 2029: konsep toko baru.",
+  "logic": "Margin merek sendiri tanpa royalti"
+ },
+ "risk": [
+  {
+   "n": "Rupiah melemah terhadap yuan",
+   "p": 3,
+   "i": 3,
+   "m": "Lindung nilai dan diversifikasi pemasok.",
+   "dx": -0.15
+  },
+  {
+   "n": "Daya beli terus melemah",
+   "p": 2,
+   "i": 3,
+   "m": "Tunda ekspansi format kecil.",
+   "dx": 0.15
+  },
+  {
+   "n": "Ekspansi Ace melalui MAP",
+   "p": 2,
+   "i": 2,
+   "m": "Program pertahanan wilayah dan loyalitas."
+  },
+  {
+   "n": "Harga AZKO bergeser ke atas",
+   "p": 2,
+   "i": 2,
+   "m": "Pantau indeks harga terhadap pesaing.",
+   "dx": 0.3,
+   "dy": -0.2
+  }
+ ]
+}

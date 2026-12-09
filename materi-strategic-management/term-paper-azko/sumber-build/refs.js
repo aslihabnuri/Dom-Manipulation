@@ -117,6 +117,36 @@ const L = [
   ['steenkamp', 'Steenkamp et al.', 2003, `Steenkamp, J.-B. E. M., Batra, R., & Alden, D. L. (2003). How perceived brand globalness creates brand value. *Journal of International Business Studies, 34*(1), 53–65. https://doi.org/10.1057/palgrave.jibs.8400002`],
   ['ozsomer', 'Özsomer', 2012, `Özsomer, A. (2012). The interplay between global and local brands: A closer look at perceived brand globalness and local iconness. *Journal of International Marketing, 20*(2), 72–95. https://doi.org/10.1509/jim.11.0105`],
   ['vroegrijk', 'Vroegrijk et al.', 2016, `Vroegrijk, M., Gijsbrechts, E., & Campo, K. (2016). Battling for the household's category buck: Can economy private labels defend supermarkets against the hard-discounter threat? *Journal of Retailing, 92*(3), 300–318. https://doi.org/10.1016/j.jretai.2016.05.003`],
+  ['beise22', 'Beise-Zee', 2022, `Beise-Zee, R. (2022). Brand equity retention after rebranding: A resource-based perspective. *Journal of Brand Management, 29*(2), 208–224. https://doi.org/10.1057/s41262-021-00263-5`],
+  ['kaul22', 'Kaul & Arora', 2022, `Kaul, P., & Arora, S. (2022). Reinventing a brand's identity: Effect of name and logo announcements on the stock price of Indian banks. *Journal of Brand Management, 29*(3), 258–270. https://doi.org/10.1057/s41262-021-00266-2`],
+  ['ramos24', 'Ramos et al.', 2024, `Ramos, M. A., Andersson, S., & Aagerup, U. (2024). Rebranding after international acquisitions: Challenges of legitimation in emerging and developed countries. *International Marketing Review, 41*(7), 84–116. https://doi.org/10.1108/IMR-02-2023-0019`],
+  ['gielens21', 'Gielens et al.', 2021, `Gielens, K., Ma, Y., Namin, A., Sethuraman, R., Smith, R. J., Bachtel, R. C., & Jervis, S. (2021). The future of private labels: Towards a smart private label strategy. *Journal of Retailing, 97*(1), 99–115. https://doi.org/10.1016/j.jretai.2020.10.007`],
+  ['keller22', 'Keller et al.', 2022, `Keller, K. O., Dekimpe, M. G., & Geyskens, I. (2022). Adding budget and premium private labels to standard private labels: Established empirical generalizations, emerging empirical insights, and future research. *Journal of Retailing, 98*(1), 5–23. https://doi.org/10.1016/j.jretai.2022.02.004`],
+  ['watson24', 'Watson et al.', 2024, `Watson, A., Backhaus, C., El Akremi, A., Mignonac, K., & Perrigot, R. (2024). Franchisee well-being: The roles of entrepreneurial identity, autonomy perceptions, and franchisor management practices. *Industrial Marketing Management, 123*, 386–399. https://doi.org/10.1016/j.indmarman.2024.11.001`],
+  ['meschnig23', 'Meschnig & Dubiel', 2023, `Meschnig, A., & Dubiel, A. (2023). From formation to performance outcomes: A review and agenda for licensing research. *Journal of Business Research, 167*, Article 114181. https://doi.org/10.1016/j.jbusres.2023.114181`],
+  ['sohl21', 'Sohl & Folta', 2021, `Sohl, T., & Folta, T. B. (2021). Market exit and the potential for resource redeployment: Evidence from the global retail sector. *Strategic Management Journal, 42*(12), 2273–2293. https://doi.org/10.1002/smj.3285`],
+  ['nguyen22', 'Nguyen et al.', 2022, `Nguyen, K., Peltoniemi, M., & Lamberg, J.-A. (2022). Strategic renewal: Can it be done profitably? *Long Range Planning, 55*(6), Article 102179. https://doi.org/10.1016/j.lrp.2021.102179`],
+  ['paredes23', 'Paredes et al.', 2023, `Paredes, K. M. B., Olander Roese, M., & Johansson, U. (2023). Towards retail innovation and ambidexterity: Insights from a Swedish retailer. *International Journal of Retail & Distribution Management, 51*(13), 1–15. https://doi.org/10.1108/IJRDM-03-2022-0094`],
+  ['dekimpe23', 'Dekimpe et al.', 2023, `Dekimpe, M. G., Gijsbrechts, E., & Gielens, K. (2023). Proximity-store introductions: A new route to big-box retailer success? *Journal of Retailing, 99*(4), 621–633. https://doi.org/10.1016/j.jretai.2023.11.006`],
+  ['maesen23', 'Maesen & Lamey', 2023, `Maesen, S., & Lamey, L. (2023). The impact of organic specialist store entry on category performance at incumbent stores. *Journal of Marketing, 87*(1), 97–113. https://doi.org/10.1177/00222429221090983`],
+  ['safeer22', 'Safeer et al.', 2022, `Safeer, A. A., Abrar, M., Liu, H., & Yuanqiong, H. (2022). Effects of perceived brand localness and perceived brand globalness on consumer behavioral intentions in emerging markets. *Management Decision, 60*(9), 2482–2502. https://doi.org/10.1108/MD-10-2021-1296`],
+  ['puyt23', 'Puyt et al.', 2023, `Puyt, R. W., Lie, F. B., & Wilderom, C. P. M. (2023). The origins of SWOT analysis. *Long Range Planning, 56*(3), Article 102304. https://doi.org/10.1016/j.lrp.2023.102304`],
+  ['kim23', 'Kim & Min', 2023, `Kim, S. K., & Min, S. (2023). Terminating franchisees: Does it improve franchisor performance? *Journal of Management, 49*(5), 1503–1532. https://doi.org/10.1177/01492063221088507`],
+  ['ahi25ar', 'PT Aspirasi Hidup Indonesia Tbk', 2026, `PT Aspirasi Hidup Indonesia Tbk. (2026). *Laporan tahunan 2025: Transforming for growth, thriving with relevance*. ${CF}1778061457224_17df253e-05c8-4cb9-8876-aec2a98cdf47.pdf`],
+  ['ahi26p', 'PT Aspirasi Hidup Indonesia Tbk', 2026, `PT Aspirasi Hidup Indonesia Tbk. (2026). *Company update 9M26 ACES.IJ* [Presentasi investor]. ${CF}1793936058093_e647d0a8-b1ba-4a52-9d91-64540f22e0d5.pdf`],
+  ['ahi26fs', 'PT Aspirasi Hidup Indonesia Tbk', 2026, `PT Aspirasi Hidup Indonesia Tbk. (2026). *Laporan keuangan konsolidasian interim untuk periode sembilan bulan yang berakhir pada tanggal 30 September 2026 (tidak diaudit)*. ${CF}1793345505262_88913bde-5b0f-4f01-9aa0-3d0e8a8c7679.pdf`],
+  ['map26a', 'PT Mitra Adiperkasa Tbk', 2026, `PT Mitra Adiperkasa Tbk. (2026, 6 Agustus). *Latest from MAP – August 2026: Celebrating new chapters across the region* [Berita perusahaan]. https://www.map.co.id/news-en/latest-from-map-august-2026-celebrating-new-chapters-across-the-region/`],
+  ['map26b', 'PT Mitra Adiperkasa Tbk', 2026, `PT Mitra Adiperkasa Tbk. (2026). *Unaudited result 9M/Q3 2026* [Presentasi investor]. https://www.map.co.id/wp-content/uploads/2026/11/PT-Mitra-Adiperkasa-Tbk-Corp-PPT-9M-2026-Website.pdf`],
+  ['bijisdor', 'Bank Indonesia', 2026, `Bank Indonesia. (2026). *Kurs referensi Jakarta Interbank Spot Dollar Rate (JISDOR)* [Data set]. Diakses 9 Desember 2026, dari https://www.bi.go.id/id/statistik/informasi-kurs/jisdor/default.aspx`],
+  ['kemenkeu24', 'Kementerian Keuangan Republik Indonesia', 2024, `Kementerian Keuangan Republik Indonesia. (2024, 7 Februari). *Kinerja perekonomian Indonesia di 2023 tumbuh kuat di tengah perlambatan ekonomi global* (Siaran Pers SP-6/KLI/2024). https://fiskal.kemenkeu.go.id/files/siaran-pers/file/1707287287_sp_-_kinerja_perekonomian_indonesia_di_2023_tumbuh_kuat.pdf`],
+  ['kemenkeu25', 'Kementerian Keuangan Republik Indonesia', 2025, `Kementerian Keuangan Republik Indonesia. (2025, 5 Februari). *Perekonomian Indonesia tumbuh kuat dan stabil sepanjang 2024* (Siaran Pers SP-1/KLI/2025). https://fiskal.kemenkeu.go.id/files/siaran-pers/file/1738765512_sp1_-_perekonomian_indonesia_tumbuh_kuat_dan_stabil_sepanjang_2024.pdf`],
+  ['kemenkeu26', 'Kementerian Keuangan Republik Indonesia', 2026, `Kementerian Keuangan Republik Indonesia. (2026, 5 Februari). *Ekonomi Indonesia 2025 kuat, didorong tingginya investasi dan ekspor serta akselerasi belanja pemerintah* (Siaran Pers SP-5/KLI/2026). https://fiskal.kemenkeu.go.id/files/siaran-pers/file/1770880690_sp-5-ekonomi-indonesia-2025-kuat%2C-didorong-tingginya-investasi-dan-ekspor-serta-akselerasi-belanja-pemerintah_%281%29.pdf`],
+  ['permendag31', 'Kementerian Perdagangan Republik Indonesia', 2023, `Kementerian Perdagangan Republik Indonesia. (2023). *Peraturan Menteri Perdagangan Nomor 31 Tahun 2023 tentang Perizinan Berusaha, Periklanan, Pembinaan, dan Pengawasan Pelaku Usaha dalam Perdagangan melalui Sistem Elektronik* (Berita Negara RI Tahun 2023 Nomor 763). https://jdih.kemendag.go.id/uploads/peraturan/2023/1785664424_e414da07cdd7a314.pdf`],
+  ['kominfo24', 'Kementerian Komunikasi dan Informatika Republik Indonesia', 2024, `Kementerian Komunikasi dan Informatika Republik Indonesia. (2024, 13 Oktober). *Kominfo blokir aplikasi TEMU, Dirjen IKP: Negara harus hadir melindungi UMKM* (Siaran Pers No. 664/HM/KOMINFO/10/2024). https://www.komdigi.go.id/berita/siaran-pers/detail/kominfo-blokir-aplikasi-temu-dirjen-ikp-negara-harus-hadir-melindungi-umkm`],
+  ['permenaker16', 'Kementerian Ketenagakerjaan Republik Indonesia', 2024, `Kementerian Ketenagakerjaan Republik Indonesia. (2024). *Peraturan Menteri Ketenagakerjaan Nomor 16 Tahun 2024 tentang Penetapan Upah Minimum Tahun 2025*. https://jdih.kemnaker.go.id/asset/data_puu/2024pmnaker016.pdf`],
+  ['kepgubdki', 'Pemerintah Provinsi Daerah Khusus Ibukota Jakarta', 2026, `Pemerintah Provinsi Daerah Khusus Ibukota Jakarta. (2026). *Keputusan Gubernur Nomor 1270 Tahun 2026 tentang Upah Minimum Provinsi Tahun 2027*. https://jdih.jakarta.go.id/dokumenPeraturanDirectory/0031/2026KEPGUB00311270.pdf`],
+  ['rachman24', 'Rachman', 2024, `Rachman, A. (2024, 28 Agustus). 10 tahun era Jokowi, 67,69 juta warga kelas menengah RI nyaris miskin. *CNBC Indonesia*. https://www.cnbcindonesia.com/news/20240828145845-4-567135/10-tahun-era-jokowi-6769-juta-warga-kelas-menengah-ri-nyaris-miskin`],
+  ['niam26', "Ni'am", 2026, `Ni'am, S. (2026, 8 Juni). Tren berubah: Masyarakat tetap ke mal, tetapi beralih ke produk lebih terjangkau. *Kompas.com*. https://money.kompas.com/read/2026/06/08/192953426/tren-berubah-masyarakat-tetap-ke-mal-tetapi-beralih-ke-produk-lebih-terjangkau`],
   ['kaplan', 'Kaplan & Norton', 1996, `Kaplan, R. S., & Norton, D. P. (1996). Linking the balanced scorecard to strategy. *California Management Review, 39*(1), 53–79. https://doi.org/10.2307/41165876`],
   ['norman', 'Norman & MacDonald', 2004, `Norman, W., & MacDonald, C. (2004). Getting to the bottom of "triple bottom line." *Business Ethics Quarterly, 14*(2), 243–262. https://doi.org/10.5840/beq200414211`],
 ];
@@ -133,11 +163,18 @@ for (let [k, c, y, e] of L) {
     e = `${media}. (${m[2]}, ${m[3]} ${m[4]}). *${m[5]}*${/[!?]$/.test(m[5]) ? '' : '.'} ${m[7]}`;
     sortKey = `${media}|${m[2]}|${String(BULAN.indexOf(m[4]) + 1).padStart(2, '0')}|${m[3].padStart(2, '0')}`;
   }
-  if (!news) {
-    const id = c + '|' + y;
-    if (seen[id]) throw new Error('penulis-tahun ganda: ' + id + ' (' + seen[id] + ', ' + k + ')');
-    seen[id] = k;
-  }
-  REFS[k] = { c: c.replace(/ & /g, ' dan '), y, e, sortKey: sortKey || e.replace(/\*/g, '').replace(/^Ö/, 'O') };
+  REFS[k] = { c: c.replace(/ & /g, ' dan '), y, e, news, sortKey: sortKey || e.replace(/\*/g, '').replace(/^Ö/, 'O') };
 }
+// Penulis-tahun ganda (non-berita) diberi akhiran a, b, ... sesuai APA, diurutkan menurut judul.
+// Akhiran dihitung hanya atas kunci yang benar-benar dipakai (REFS.assignSuffix dipanggil builder).
+Object.defineProperty(REFS, 'assignSuffix', { enumerable: false, value: used => {
+  const groups = {};
+  for (const k of used) { const r = REFS[k]; if (r.news) continue; (groups[r.c + '|' + r.y] = groups[r.c + '|' + r.y] || []).push(k); }
+  for (const ks of Object.values(groups)) {
+    if (ks.length < 2) continue;
+    const title = k => REFS[k].e.replace(/^.*?\)\.\s*/, '').replace(/\*/g, '');
+    ks.sort((a, b) => title(a).localeCompare(title(b), 'id'));
+    ks.forEach((k, i) => { const r = REFS[k]; const s = String.fromCharCode(97 + i); r.e = r.e.replace('(' + r.y, '(' + r.y + s); r.y = r.y + s; r.sortKey = r.sortKey.replace(String(r.y).slice(0, 4), r.y); });
+  }
+}});
 module.exports = REFS;
