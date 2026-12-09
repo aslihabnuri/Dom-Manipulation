@@ -14,9 +14,9 @@ const L = [
   ['diy25', 'PT Daya Intiguna Yasa Tbk', 2025, `PT Daya Intiguna Yasa Tbk. (2025). *Laporan tahunan 2024*. https://corporate-id.mrdiy.com/uploads/informasi-investor/doc/laporan-tahunan-2024-en-1748419255.pdf`],
   ['diy26', 'PT Daya Intiguna Yasa Tbk', 2026, `PT Daya Intiguna Yasa Tbk. (2026). *3Q26 results announcement* [Presentasi investor]. https://corporate-id.mrdiy.com/uploads/informasi-investor/doc/pengumuman-kinerja-q3-2026-en-1793266944.pdf`],
   ['bi26', 'Bank Indonesia', 2026, `Bank Indonesia. (2026). *Survei penjualan eceran Oktober 2026: Penjualan eceran November 2026 diprakirakan tetap tumbuh*. https://www.bi.go.id/id/publikasi/laporan/Documents/SPE-Oktober-2026.pdf`],
-  ['bri24', 'Halim & Amalina', 2024, `Halim, C., & Amalina, S. N. (2024, 18 Oktober). *Aspirasi Hidup Indonesia (ACES IJ): Solid Sept24 SSSG; expect strong 9M24 core profit of 13% yoy* [Riset ekuitas]. BRI Danareksa Sekuritas. https://link.brights.id/brids/storage/35181/20241018-ACES.pdf`],
-  ['bri25', 'Halim & Amalina', 2025, `Halim, C., & Amalina, S. N. (2025, 17 November). *Aspirasi Hidup Indonesia (ACES IJ): Setting a low base for FY26F upside; upgrade rating to buy* [Riset ekuitas]. BRI Danareksa Sekuritas. https://link.brights.id/brids/storage/42503/20251117-ACES.pdf`],
-  ['bri26', 'Halim & Amalina', 2026, `Halim, C., & Amalina, S. N. (2026, 30 Januari). *Aspirasi Hidup Indonesia (ACES IJ): NEKA's store visit takeaways* [Riset ekuitas]. BRI Danareksa Sekuritas. https://link.brights.id/brids/storage/43562/20260130-ACES.pdf`],
+  ['bri24', 'BRI Danareksa Sekuritas', 2024, `BRI Danareksa Sekuritas. (2024, 18 Oktober). *Aspirasi Hidup Indonesia (ACES IJ): Solid Sept24 SSSG; expect strong 9M24 core profit of 13% yoy* [Riset ekuitas]. https://link.brights.id/brids/storage/35181/20241018-ACES.pdf`],
+  ['bri25', 'BRI Danareksa Sekuritas', 2025, `BRI Danareksa Sekuritas. (2025, 17 November). *Aspirasi Hidup Indonesia (ACES IJ): Setting a low base for FY26F upside; upgrade rating to buy* [Riset ekuitas]. https://link.brights.id/brids/storage/42503/20251117-ACES.pdf`],
+  ['bri26', 'BRI Danareksa Sekuritas', 2026, `BRI Danareksa Sekuritas. (2026, 30 Januari). *Aspirasi Hidup Indonesia (ACES IJ): NEKA's store visit takeaways* [Riset ekuitas]. https://link.brights.id/brids/storage/43562/20260130-ACES.pdf`],
   ['miniso', 'MINISO', 2026, `MINISO. (2026, 4 November). *MINISO marks 10 years in Indonesia as Southeast Asia's first SUPER MINISO debuts* [Siaran pers]. PR Newswire APAC. https://en.prnasia.com/releases/apac/miniso-marks-10-years-in-indonesia-as-southeast-asia-s-first-super-miniso-debuts-bringing-a-new-era-of-ip-experiences-554587.shtml`],
   ['kkgroup', 'KK Group', 2025, `KK Group. (2025, 11 Desember). KKV kembali ke Indonesia dengan merek lain di bawah satu perusahaan [Siaran pers]. *Antara*. https://www.antaranews.com/berita/5298958/kkv-kembali-ke-indonesia-dengan-merek-lain-di-bawah-satu-perusahaan`],
 
@@ -115,12 +115,24 @@ const L = [
   ['kaplan', 'Kaplan & Norton', 1996, `Kaplan, R. S., & Norton, D. P. (1996). Linking the balanced scorecard to strategy. *California Management Review, 39*(1), 53–79. https://doi.org/10.2307/41165876`],
   ['norman', 'Norman & MacDonald', 2004, `Norman, W., & MacDonald, C. (2004). Getting to the bottom of "triple bottom line." *Business Ethics Quarterly, 14*(2), 243–262. https://doi.org/10.5840/beq200414211`],
 ];
+const MEDIA = { 'Kompas.com': 'Kompas', 'Kompas.id': 'Kompas', 'Antara Jawa Timur': 'Antara' };
+const BULAN = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
 const REFS = {}; const seen = {};
-for (const [k, c, y, e] of L) {
+for (let [k, c, y, e] of L) {
   if (REFS[k]) throw new Error('kunci ganda ' + k);
-  const id = c + '|' + y;
-  if (seen[id]) throw new Error('penulis-tahun ganda: ' + id + ' (' + seen[id] + ', ' + k + ')');
-  seen[id] = k;
-  REFS[k] = { c: c.replace(/ & /g, ' dan '), y, e };
+  let news = false, sortKey;
+  const m = e.match(/^(.+?)\. \((\d{4}), (\d{1,2}) (\w+)\)\. (.+?)(?:\.|(?<=[!?])) \*([^*]+)\*\. (https?:\S+)$/);
+  if (m && !/^PT |^MINISO|^BRI /.test(m[1])) {
+    const media = MEDIA[m[6]] || m[6];
+    news = true; c = media;
+    e = `${media}. (${m[2]}, ${m[3]} ${m[4]}). *${m[5]}*${/[!?]$/.test(m[5]) ? '' : '.'} ${m[7]}`;
+    sortKey = `${media}|${m[2]}|${String(BULAN.indexOf(m[4]) + 1).padStart(2, '0')}|${m[3].padStart(2, '0')}`;
+  }
+  if (!news) {
+    const id = c + '|' + y;
+    if (seen[id]) throw new Error('penulis-tahun ganda: ' + id + ' (' + seen[id] + ', ' + k + ')');
+    seen[id] = k;
+  }
+  REFS[k] = { c: c.replace(/ & /g, ' dan '), y, e, sortKey: sortKey || e.replace(/\*/g, '').replace(/^Ö/, 'O') };
 }
 module.exports = REFS;

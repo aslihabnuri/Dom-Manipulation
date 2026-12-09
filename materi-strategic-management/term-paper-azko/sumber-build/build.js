@@ -11,11 +11,20 @@ const NAVY = '1F3864', CAPCOL = '44546A';
 const used = new Set();
 
 function cite(text) {
-  return text.replace(/\[\[(\w+?)(_n)?(?::([^\]]+))?\]\]/g, (m, k, n, pg) => {
+  text = text.replace(/\[\[(\w+?)(_n)?(?::([^\]]+))?\]\]/g, (m, k, n) => {
     const r = REFS[k]; if (!r) throw new Error('unknown ref ' + k);
     used.add(k);
-    const h = pg ? ', hlm. ' + pg : '';
-    return n ? `${r.c} (${r.y}${h})` : `${r.c}, ${r.y}${h}`;
+    return n ? `${r.c} (${r.y})` : `${r.c}, ${r.y}`;
+  });
+  // gabungkan sitasi kembar di dalam satu kurung, misalnya (Kontan, 2026; Kontan, 2026)
+  return text.replace(/\(([^()]*;[^()]*)\)/g, (m, inner) => {
+    const g = new Map();
+    for (const seg of inner.split('; ')) {
+      const i = seg.lastIndexOf(', '); const name = i > 0 ? seg.slice(0, i) : seg; const yr = i > 0 ? seg.slice(i + 2) : '';
+      if (!g.has(name)) g.set(name, []);
+      if (yr && !g.get(name).includes(yr)) g.get(name).push(yr);
+    }
+    return '(' + [...g].map(([n, ys]) => ys.length ? n + ', ' + ys.join(', ') : n).join('; ') + ')';
   });
 }
 function runs(text, o = {}) {
@@ -34,7 +43,7 @@ function runs(text, o = {}) {
   return out;
 }
 const LINE = 360; // spasi 1,5
-const body = (t, o = {}) => new Paragraph({ children: runs(t), alignment: AlignmentType.JUSTIFIED, indent: o.noIndent ? undefined : { firstLine: cm(1.27) }, spacing: { line: LINE, after: 60 }, pageBreakBefore: o.pb });
+const body = (t, o = {}) => new Paragraph({ children: runs(t), alignment: AlignmentType.JUSTIFIED, indent: o.noIndent ? undefined : { firstLine: cm(1.27) }, spacing: { line: LINE, after: 60 }, pageBreakBefore: o.pb, keepNext: o.keepNext });
 const FM = (t, o = {}) => new Paragraph({ children: runs(t, { size: o.size || 24, bold: true }), alignment: AlignmentType.CENTER, spacing: { before: o.before || 0, after: o.after == null ? 480 : o.after, line: LINE }, pageBreakBefore: o.pb !== false });
 const H1 = (t, first) => new Paragraph({ children: runs(t, { size: 24, bold: true }), alignment: AlignmentType.LEFT, spacing: { before: first ? 0 : 120, after: 60, line: LINE }, keepNext: true, pageBreakBefore: first });
 const H2 = t => new Paragraph({ children: runs(t, { bold: true }), alignment: AlignmentType.LEFT, spacing: { before: 60, after: 60, line: LINE }, keepNext: true });
@@ -69,7 +78,9 @@ function listBlock(b) {
 }
 function render(blocks, firstBreak) {
   const out = []; let firstH1 = firstBreak;
-  for (const b of blocks) {
+  for (let bi = 0; bi < blocks.length; bi++) {
+    const b = blocks[bi]; const nx = blocks[bi + 1];
+    if (b.t === 'p' && nx && (nx.t === 'table' || nx.t === 'fig') && /Berikut/.test(b.text)) b.keepNext = true;
     if (b.t === 'h1') { out.push(H1(b.text, firstH1)); firstH1 = false; }
     else if (b.t === 'h2') out.push(H2(b.text));
     else if (b.t === 'h3') out.push(H3(b.text));
@@ -102,7 +113,7 @@ const lot = [FM('DAFTAR TABEL', { pb: false, before: 720, after: 480 })];
 all.filter(b => b.t === 'table').forEach(b => lot.push(tocLine(b.caption, 0, b.caption.match(/^(Tabel [A-Z]?\d+)\./)[1])));
 // ---------- daftar pustaka ----------
 const refsChildren = [FM('DAFTAR PUSTAKA', { size: 28, after: 480 })];
-const keys = [...used].sort((a, b) => REFS[a].e.replace(/\*/g, '').replace(/^Ö/, 'O').localeCompare(REFS[b].e.replace(/\*/g, '').replace(/^Ö/, 'O'), 'id', { sensitivity: 'base' }));
+const keys = [...used].sort((a, b) => REFS[a].sortKey.localeCompare(REFS[b].sortKey, 'id', { sensitivity: 'base' }));
 keys.forEach(k => refsChildren.push(new Paragraph({ children: runs(REFS[k].e, { noCite: true }), alignment: AlignmentType.LEFT, indent: { left: cm(1.0), hanging: cm(1.0) }, spacing: { line: LINE, after: 120 } })));
 // ---------- sampul ----------
 const c = (t, o = {}) => new Paragraph({ children: runs(t, { size: o.size || 22, bold: true }), alignment: AlignmentType.CENTER, spacing: { before: o.before || 0, after: o.after || 0, line: o.line || 360 } });
