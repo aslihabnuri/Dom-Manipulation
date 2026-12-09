@@ -31,7 +31,7 @@ function runs(text, o = {}) {
   if (!o.noCite) text = cite(text);
   text = text.replace(/"([^"]*)"/g, '\u201C$1\u201D');
   const out = []; const re = /(\*\*\*[^*]+\*\*\*|\*\*[^*]+\*\*|\*[^*]+\*)/g; let last = 0, m;
-  const push = (t, extra) => { if (t) out.push(new TextRun(Object.assign({ text: t, font: FONT, size: o.size || 22, bold: o.bold, italics: o.italics, color: o.color }, extra))); };
+  const push = (t, extra) => { if (t) out.push(new TextRun(Object.assign({ text: t, font: FONT, size: o.size || 22, bold: o.bold, italics: o.italics, color: o.color, highlight: o.hl ? 'yellow' : undefined }, extra))); };
   while ((m = re.exec(text))) {
     push(text.slice(last, m.index));
     const tok = m[0];
@@ -43,7 +43,8 @@ function runs(text, o = {}) {
   return out;
 }
 const LINE = 360; // spasi 1,5
-const body = (t, o = {}) => new Paragraph({ children: runs(t), alignment: AlignmentType.JUSTIFIED, indent: o.noIndent ? undefined : { firstLine: cm(1.27) }, spacing: { line: LINE, after: 60 }, pageBreakBefore: o.pb, keepNext: o.keepNext });
+const HL = !!process.env.HL;
+const body = (t, o = {}) => new Paragraph({ children: runs(t, { hl: HL && o.hl }), alignment: AlignmentType.JUSTIFIED, indent: o.noIndent ? undefined : { firstLine: cm(1.27) }, spacing: { line: LINE, after: 60 }, pageBreakBefore: o.pb, keepNext: o.keepNext });
 const FM = (t, o = {}) => new Paragraph({ children: runs(t, { size: o.size || 24, bold: true }), alignment: AlignmentType.CENTER, spacing: { before: o.before || 0, after: o.after == null ? 480 : o.after, line: LINE }, pageBreakBefore: o.pb !== false });
 const H1 = (t, first) => new Paragraph({ children: runs(t, { size: 24, bold: true }), alignment: AlignmentType.LEFT, spacing: { before: first ? 0 : 120, after: 60, line: LINE }, keepNext: true, pageBreakBefore: first });
 const H2 = t => new Paragraph({ children: runs(t, { bold: true }), alignment: AlignmentType.LEFT, spacing: { before: 60, after: 60, line: LINE }, keepNext: true });
@@ -74,7 +75,7 @@ function figBlock(b) {
 let listInst = 0;
 function listBlock(b) {
   listInst++;
-  return b.items.map(t => new Paragraph({ children: runs(t), alignment: AlignmentType.JUSTIFIED, numbering: { reference: b.t === 'ol' ? 'num' : 'bul', level: 0, instance: listInst }, spacing: { line: LINE, after: 40 } }));
+  return b.items.map(t => new Paragraph({ children: runs(t, { hl: HL && b.hl }), alignment: AlignmentType.JUSTIFIED, numbering: { reference: b.t === 'ol' ? 'num' : 'bul', level: 0, instance: listInst }, spacing: { line: LINE, after: 40 } }));
 }
 function render(blocks, firstBreak) {
   const out = []; let firstH1 = firstBreak;
@@ -97,7 +98,7 @@ const bodyChildren = render(B, true);
 const appChildren = APP && APP.length ? [FM('LAMPIRAN', { after: 240 }), ...render(APP, false)] : [];
 // ---------- ringkasan eksekutif ----------
 const exec = [FM('RINGKASAN EKSEKUTIF', { after: 360 })];
-EXEC.forEach(t => exec.push(body(t)));
+EXEC.forEach(t => exec.push(body(t, { hl: true })));
 exec.push(new Paragraph({ children: [...runs('**Kata kunci:** '), ...runs(KEYWORDS)], alignment: AlignmentType.JUSTIFIED, spacing: { before: 360, line: 276, after: 0 } }));
 // ---------- daftar isi, gambar, tabel ----------
 const pg = k => (PAGES[k] || '');
@@ -150,4 +151,4 @@ const doc = new Document({
 const heads = ['RINGKASAN EKSEKUTIF', ...B.filter(b => /^h[123]$/.test(b.t)).map(b => cite(b.text).replace(/\*/g, '')), 'DAFTAR PUSTAKA', ...(appChildren.length ? ['LAMPIRAN'] : [])];
 const caps = all.filter(b => b.t === 'fig' || b.t === 'table').map(b => b.caption.match(/^((?:Gambar|Tabel) [A-Z]?\d+)\./)[1]);
 fs.writeFileSync('heads.json', JSON.stringify({ heads, caps }));
-Packer.toBuffer(doc).then(buf => { fs.writeFileSync('paper.docx', buf); console.log('wrote paper.docx; cited refs', used.size, 'of', Object.keys(REFS).length); const un = Object.keys(REFS).filter(k => !used.has(k)); if (un.length) console.log('uncited:', un.join(', ')); });
+Packer.toBuffer(doc).then(buf => { const OUT = HL ? 'paper_hl.docx' : 'paper.docx'; fs.writeFileSync(OUT, buf); console.log('wrote', OUT, '; cited refs', used.size, 'of', Object.keys(REFS).length); const un = Object.keys(REFS).filter(k => !used.has(k)); if (un.length) console.log('uncited:', un.join(', ')); });
