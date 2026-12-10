@@ -9,12 +9,16 @@ const cm = v => Math.round(v * 567);
 const TW = 8845; // lebar teks: A4 dikurangi margin kiri 3,0 cm dan kanan 2,4 cm
 const NAVY = '1F3864', CAPCOL = '44546A';
 const used = new Set();
+const ABBR = { 'PT Aspirasi Hidup Indonesia Tbk': 'AHI', 'PT Mitra Adiperkasa Tbk': 'MAP' }; const abSeen = new Set();
 
 function cite(text) {
   text = text.replace(/\[\[(\w+?)(_n)?(?::([^\]]+))?\]\]/g, (m, k, n) => {
     const r = REFS[k]; if (!r) throw new Error('unknown ref ' + k);
     used.add(k);
-    return n ? `${r.c} (${r.y})` : `${r.c}, ${r.y}`;
+    // penulis lembaga: nama lengkap dengan singkatan pada sitasi pertama, singkatan pada sitasi berikutnya (APA 7)
+    let nm = r.c;
+    if (ABBR[nm]) { if (abSeen.has(nm)) nm = ABBR[nm]; else { abSeen.add(nm); nm = `${nm} [${ABBR[nm]}]`; } }
+    return n ? `${nm} (${r.y})` : `${nm}, ${r.y}`;
   });
   // gabungkan sitasi kembar di dalam satu kurung atau satu baris sumber, misalnya (Kompas, 2026; Kompas, 2026)
   const group = inner => {

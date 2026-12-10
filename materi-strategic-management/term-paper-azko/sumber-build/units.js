@@ -1,6 +1,7 @@
 // Ekspor teks prosa per paragraf, persis seperti tercetak (sitasi dirender), untuk detektor.
 const C = require('./content.js'); const R = require('./refs.js');
-const cite = t => t.replace(/\[\[(\w+?)(_n)?(?::([^\]]+))?\]\]/g, (m, k, n) => n ? `${R[k].c} (${R[k].y})` : `${R[k].c}, ${R[k].y}`)
+const AB = { 'PT Aspirasi Hidup Indonesia Tbk': 'AHI', 'PT Mitra Adiperkasa Tbk': 'MAP' };
+const cite = t => t.replace(/\[\[(\w+?)(_n)?(?::([^\]]+))?\]\]/g, (m, k, n) => { const c = AB[R[k].c] || R[k].c; return n ? `${c} (${R[k].y})` : `${c}, ${R[k].y}`; })
   .replace(/\(([^()]*;[^()]*)\)/g, (m, i) => '(' + [...new Set(i.split('; '))].join('; ') + ')').replace(/\*+/g, '');
 const out = []; let sec = 'Ringkasan Eksekutif';
 C.EXEC.forEach((t, i) => out.push({ id: 'E' + i, sec, text: cite(t) }));
