@@ -57,8 +57,8 @@ for kind, cfg in (("ube", P["ube"]), ("can", P["can"])):
     sc = cfg["h"] / bottom; p = p.resize((int(p.width * sc), int(p.height * sc)), Image.LANCZOS)
     base = P["base"] + cfg.get("dy", 0)
     objs.append(dict(kind=kind, im=p, ox=int(cfg["cx"] - p.width / 2), oy=int(base - bottom * sc), base=base, glass=False))
-if "pile" in P:              # matcha powder mound + bamboo scoop lying on the table, in front
-    c = P["pile"]; p = Image.open(ROOT + "/story/RB_PILE.png").convert("RGBA"); p = p.crop(p.getbbox())
+if "pile" in P:              # matcha powder mound on the table, in front
+    c = P["pile"]; p = Image.open(ROOT + "/story/" + c.get("img", "RB_PILE2.png")).convert("RGBA"); p = p.crop(p.getbbox())
     sc = c["w"] / p.width; p = p.resize((int(p.width * sc), int(p.height * sc)), Image.LANCZOS)
     objs.append(dict(kind="pile", im=p, ox=int(c["cx"] - p.width / 2), oy=int(c["base"] - p.height + 1), base=c["base"], glass=False))
 
