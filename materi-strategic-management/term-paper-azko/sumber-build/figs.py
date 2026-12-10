@@ -103,13 +103,13 @@ DIM = {}
 # ---------- ABC ----------
 def abc():
     d = D['abc']; fs = 7.6; wA = 1.84; wB = 2.08; xB = 0.02 + wA + 0.1; xC = xB + wB + 0.1
-    hA = card_h(h_bul(d['A'], wA - 2 * PAD, fs)); hC = card_h(h_bul(d['C'], wA - 2 * PAD, fs))
-    steps = [(t, s, 2 * 0.06 + LH(7.5) + h_par(s, wB - 0.16, 7.0)) for t, s in d['B']]
+    hA = card_h(h_bul(d['A'], wA - 2 * PAD, fs)); hC = card_h(h_bul(d['B'], wA - 2 * PAD, fs))
+    steps = [(t, s, 2 * 0.06 + LH(7.5) + h_par(s, wB - 0.16, 7.0)) for t, s in d['C']]
     hB = LH(8.4) + 0.08 + sum(s[2] for s in steps) + 0.1 * (len(steps) - 1)
     H = max(hA, hC, hB) + 0.04; fig, ax = canvas(H); top = H - 0.02; body = H - 0.04
     x, y, w, bx = card(ax, 0.02, top, wA, body, 'A. Posisi saat ini'); d_bul(ax, x, y, d['A'], w, fs, bx)
-    x, y, w, bx = card(ax, xC, top, wA, body, 'C. Posisi yang dituju'); d_bul(ax, x, y, d['C'], w, fs, bx)
-    put(ax, xB + wB / 2, top - LH(8.4) / 2, 'B. Cara mencapai', 8.4, ha='center', va='center', color=NAVY, fontweight='bold')
+    x, y, w, bx = card(ax, xC, top, wA, body, 'B. Posisi yang dituju'); d_bul(ax, x, y, d['B'], w, fs, bx)
+    put(ax, xB + wB / 2, top - LH(8.4) / 2, 'C. Cara mencapai', 8.4, ha='center', va='center', color=NAVY, fontweight='bold')
     y = top - LH(8.4) - 0.08 - (body - hB) / 2
     for i, (t, s, hh) in enumerate(steps):
         bx = (xB, y - hh, xB + wB, y)
@@ -164,29 +164,34 @@ def ilc():
     for s in ['left', 'bottom']: ax.spines[s].set_color(MUTED)
     save(fig, 'ilc')
 
-# ---------- VRIN ----------
+# ---------- VRIN dengan pembanding ----------
 def vrin():
-    d = D['vrin']; rows = d['rows']; fs = 7.5
-    xs = [0.02, 2.3, 2.68, 3.06, 3.44, 3.82, 4.68]; ws = [2.28, 0.38, 0.38, 0.38, 0.38, 0.86, 1.3]
-    rhs = [max(h_par(r['name'], ws[0] - 0.14, fs), h_par(r['imp'], ws[6] - 0.12, fs)) + 0.14 for r in rows]
-    hh = 0.34; leg = 0.3; H = hh + sum(rhs) + leg + 0.04; fig, ax = canvas(H); top = H - 0.02
+    d = D['vrin']; rows = d['rows']; fs = 7.2
+    ws = [1.62, 1.5, 0.3, 0.3, 0.3, 0.3, 0.6, 1.04]; xs = [0.02]
+    for w in ws[:-1]: xs.append(xs[-1] + w)
+    tcols = [0, 1, 7]
+    rhs = [max(h_par(r['name'], ws[0] - 0.14, fs), h_par(r['bench'], ws[1] - 0.14, fs), h_par(r['imp'], ws[7] - 0.12, fs)) + 0.14 for r in rows]
+    hh = 2 * 0.06 + 2 * LH(7.4); leg = 0.3; H = hh + sum(rhs) + leg + 0.04; fig, ax = canvas(H); top = H - 0.02
     for x, w, t in zip(xs, ws, d['heads']):
+        bx = (x, top - hh, x + w, top)
         ax.add_patch(Rectangle((x, top - hh), w - 0.03, hh, fc=NAVY, ec='white'))
-        put(ax, x + (w - 0.03) / 2, top - hh / 2, t, 7.8, (x, top - hh, x + w, top), ha='center', va='center', color='white', fontweight='bold')
+        hT = h_par(t, w - 0.09, 7.4, 'bold')
+        d_par(ax, x + 0.03, top - (hh - hT) / 2, t, w - 0.09, 7.4, bx, 'white', 'bold', ha='center')
     def mark(cx, cy, v):
-        r = 0.08
+        r = 0.075
         if v == 1: ax.add_patch(Circle((cx, cy), r, fc=NAVY, ec=NAVY))
         elif v == 0.5: ax.add_patch(Circle((cx, cy), r, fc='white', ec=NAVY, lw=1)); ax.add_patch(Wedge((cx, cy), r, 90, 270, fc=NAVY, ec=NAVY))
         else: ax.add_patch(Circle((cx, cy), r, fc='white', ec=NAVY, lw=1))
     y = top - hh
     for i, (r, rh) in enumerate(zip(rows, rhs)):
-        ax.add_patch(Rectangle((0.02, y - rh), xs[-1] + ws[-1] - 0.05, rh, fc=TINT if i % 2 == 0 else 'white', ec='none'))
-        bx = (xs[0], y - rh, xs[0] + ws[0], y); hN = h_par(r['name'], ws[0] - 0.14, fs)
-        d_par(ax, xs[0] + 0.07, y - (rh - hN) / 2, r['name'], ws[0] - 0.14, fs, bx)
-        for k, v in enumerate(r['v']): mark(xs[1 + k] + (ws[1 + k] - 0.03) / 2, y - rh / 2, v)
-        mark(xs[5] + (ws[5] - 0.03) / 2, y - rh / 2, r['t'])
-        bx = (xs[6], y - rh, xs[6] + ws[6], y); hI = h_par(r['imp'], ws[6] - 0.12, fs)
-        d_par(ax, xs[6] + 0.045, y - (rh - hI) / 2, r['imp'], ws[6] - 0.12, fs, bx, ORANGE if r['t'] == 0 else INK, ha='center')
+        ax.add_patch(Rectangle((0.02, y - rh), W - 0.07, rh, fc=TINT if i % 2 == 0 else 'white', ec='none'))
+        for c, key in [(0, 'name'), (1, 'bench')]:
+            bx = (xs[c], y - rh, xs[c] + ws[c], y); hN = h_par(r[key], ws[c] - 0.14, fs)
+            d_par(ax, xs[c] + 0.07, y - (rh - hN) / 2, r[key], ws[c] - 0.14, fs, bx)
+        for k, v in enumerate(r['v']): mark(xs[2 + k] + (ws[2 + k] - 0.03) / 2, y - rh / 2, v)
+        mark(xs[6] + (ws[6] - 0.03) / 2, y - rh / 2, r['t'])
+        bx = (xs[7], y - rh, xs[7] + ws[7], y); hI = h_par(r['imp'], ws[7] - 0.12, fs)
+        d_par(ax, xs[7] + 0.045, y - (rh - hI) / 2, r['imp'], ws[7] - 0.12, fs, bx, ORANGE if r['t'] == 0 else INK, ha='center')
         y -= rh
     x = 0.12
     for v, lab in [(1, 'Terpenuhi'), (0.5, 'Terpenuhi sebagian'), (0, 'Tidak terpenuhi')]:
@@ -202,7 +207,7 @@ def mob():
     for ci, c in enumerate(cols):
         x0 = 0.02 + lw_ + g + ci * (cw + g); bx = (x0, top - hh, x0 + cw, top)
         ax.add_patch(FancyBboxPatch((x0, top - hh), cw, hh, boxstyle='round,pad=0,rounding_size=0.05', fc=NAVY, ec=NAVY))
-        put(ax, x0 + cw / 2, top - hh * 0.3, d[c]['title'], 8.6, bx, ha='center', va='center', color='white', fontweight='bold', style='italic')
+        put(ax, x0 + cw / 2, top - hh * 0.3, d[c]['title'], 8.6, bx, ha='center', va='center', color='white', fontweight='bold')
         put(ax, x0 + cw / 2, top - hh * 0.72, d[c]['sub'], 7.6, bx, ha='center', va='center', color='white')
         y = top - hh - g
         for pi, p in enumerate(parts):
@@ -344,7 +349,52 @@ def risk():
         y -= hh + 0.07
     save(fig, 'risk')
 
-ALL = ['abc', 'forces', 'ilc', 'vrin', 'mob', 'bridge', 'ee', 'swot', 'tows', 'diamond']
+# ---------- PESTEL (makro memengaruhi perusahaan melalui industri) ----------
+def pestel():
+    d = D['pestel']; fs = 7.3; g = 0.07; cw = (W - 0.04 - 2 * g) / 3
+    col = {'+': BLUE, '-': ORANGE, '0': MUTED}; lab = {'+': 'Dampak positif', '-': 'Dampak negatif', '0': 'Dampak netral'}
+    def parts(t):
+        hE = h_par(t['ev'], cw - 2 * PAD, fs); hF = 2 * 0.05 + LH(7.2) + h_par(t['imp'], cw - 2 * PAD - 0.12, 7.1)
+        return hE, hF
+    rows = [d[:3], d[3:]]
+    rh = [max(TH + PAD + parts(t)[0] + 0.07 + parts(t)[1] + 0.06 for t in row) for row in rows]
+    H = sum(rh) + g + 0.04; fig, ax = canvas(H); y = H - 0.02
+    for row, h in zip(rows, rh):
+        for ci, t in enumerate(row):
+            x0 = 0.02 + ci * (cw + g); c = col[t['sign']]
+            x, yy, w, bx = card(ax, x0, y, cw, h, t['name'] + (' (dominan)' if t.get('dom') else ''), hc=BROWN if t.get('dom') else NAVY)
+            d_par(ax, x, yy, t['ev'], w, fs, bx)
+            hF = parts(t)[1]; fb = (x0 + 0.06, y - h + 0.06, x0 + cw - 0.06, y - h + 0.06 + hF)
+            ax.add_patch(FancyBboxPatch((fb[0], fb[1]), cw - 0.12, hF, boxstyle='round,pad=0,rounding_size=0.03', fc='white', ec=c, lw=0.9))
+            y2 = d_par(ax, fb[0] + 0.06, fb[3] - 0.05, lab[t['sign']] + ' pada:', cw - 0.24, 7.2, fb, c, 'bold')
+            d_par(ax, fb[0] + 0.06, y2, t['imp'], cw - 0.24, 7.1, fb)
+        y -= h + g
+    save(fig, 'pestel')
+
+# ---------- Strategy diamond: sebelum dan sesudah keputusan ----------
+def dcompare():
+    d = D['dcompare']; fs = 7.3; ws = [1.05, 2.03, 2.03, 0.85]; xs = [0.02]
+    for w in ws[:-1]: xs.append(xs[-1] + w)
+    rhs = [max(h_par(r[1], ws[1] - 0.14, fs), h_par(r[2], ws[2] - 0.14, fs), h_par(r[3], ws[3] - 0.1, fs)) + 0.14 for r in d['rows']]
+    hh = 2 * 0.06 + 2 * LH(7.6); H = hh + sum(rhs) + 0.04; fig, ax = canvas(H); top = H - 0.02
+    for x, w, t in zip(xs, ws, d['heads']):
+        bx = (x, top - hh, x + w, top)
+        ax.add_patch(Rectangle((x, top - hh), w - 0.03, hh, fc=NAVY, ec='white'))
+        hT = h_par(t, w - 0.1, 7.6, 'bold'); d_par(ax, x + 0.035, top - (hh - hT) / 2, t, w - 0.1, 7.6, bx, 'white', 'bold', ha='center')
+    y = top - hh
+    for i, (r, rh) in enumerate(zip(d['rows'], rhs)):
+        ax.add_patch(Rectangle((0.02, y - rh), W - 0.07, rh, fc=TINT if i % 2 == 0 else 'white', ec='none'))
+        bx = (xs[0], y - rh, xs[0] + ws[0], y)
+        put(ax, xs[0] + 0.07, y - rh / 2, r[0], 7.8, bx, va='center', color=NAVY, fontweight='bold', style='italic')
+        for c in (1, 2):
+            bx = (xs[c], y - rh, xs[c] + ws[c], y); hN = h_par(r[c], ws[c] - 0.14, fs)
+            d_par(ax, xs[c] + 0.07, y - (rh - hN) / 2, r[c], ws[c] - 0.14, fs, bx)
+        bx = (xs[3], y - rh, xs[3] + ws[3], y); hN = h_par(r[3], ws[3] - 0.1, fs, 'bold')
+        d_par(ax, xs[3] + 0.035, y - (rh - hN) / 2, r[3], ws[3] - 0.1, fs, bx, ORANGE if r[4] else MUTED, 'bold', ha='center')
+        y -= rh
+    save(fig, 'dcompare')
+
+ALL = ['abc', 'pestel', 'forces', 'ilc', 'vrin', 'dcompare', 'mob', 'bridge', 'swot', 'diamond']
 for w in (sys.argv[1:] or ALL): globals()[w]()
 json.dump(DIM, open('figdim.json', 'w'))
 print('tinggi gambar (inci):', DIM)

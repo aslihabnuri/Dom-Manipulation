@@ -7,27 +7,27 @@
    "Merek Ace Hardware menjadi pesaing melalui MAP"
   ],
   "B": [
+   "Merek \"karya anak bangsa\" yang memimpin pasar",
+   "Keunggulan bersaing dari aset milik sendiri",
+   "Laba yang tumbuh dari kegiatan operasi"
+  ],
+  "C": [
    [
     "Diagnosis eksternal",
-    "five forces, industry life cycle"
+    "PESTEL, five forces, industry life cycle"
    ],
    [
     "Diagnosis internal",
-    "VRIN, make or buy, eksplorasi dan eksploitasi"
+    "VRIN, strategy diamond"
    ],
    [
     "Sintesis",
-    "SWOT, matriks TOWS"
+    "SWOT, evaluasi alternatif strategi"
    ],
    [
     "Rekomendasi dan evaluasi",
     "strategi, pelaksanaan, dampak"
    ]
-  ],
-  "C": [
-   "Merek \"karya anak bangsa\" yang memimpin pasar",
-   "Keunggulan bersaing dari aset milik sendiri",
-   "Laba yang tumbuh dari kegiatan operasi"
   ]
  },
  "forces": {
@@ -72,6 +72,7 @@
  "vrin": {
   "heads": [
    "Sumber daya",
+   "Pembanding",
    "V",
    "R",
    "I",
@@ -82,6 +83,7 @@
   "rows": [
    {
     "name": "Merek Ace Hardware",
+    "bench": "Dipakai MAP sejak Agustus 2026",
     "v": [
      1,
      1,
@@ -93,6 +95,7 @@
    },
    {
     "name": "Pengetahuan ritel lokal (lokasi, ragam produk dan layanan)",
+    "bench": "MAP masih memerlukan proses pembelajaran",
     "v": [
      1,
      1,
@@ -104,6 +107,7 @@
    },
    {
     "name": "Jaringan 282 toko di lebih dari 100 kota",
+    "bench": "MR.DIY 1.416 toko; Ace Hardware 2 toko",
     "v": [
      1,
      1,
@@ -115,6 +119,7 @@
    },
    {
     "name": "52 merek produk sendiri (sekitar 75% penjualan)",
+    "bench": "Margin kotor 47,8%; MR.DIY 51,3%",
     "v": [
      1,
      0.5,
@@ -123,24 +128,13 @@
     ],
     "t": 1,
     "imp": "Keunggulan sementara"
-   },
-   {
-    "name": "Kanal daring dan aplikasi",
-    "v": [
-     1,
-     0,
-     0,
-     0
-    ],
-    "t": 1,
-    "imp": "Setara dengan pesaing"
    }
   ]
  },
  "mob": {
   "buy": {
-   "title": "Buy",
-   "sub": "memperpanjang lisensi Ace Hardware",
+   "title": "Lisensi",
+   "sub": "vehicle sampai 2024: merek Ace Hardware",
    "pro": [
     "Merek sudah dikenal pelanggan selama 29 tahun",
     "Royalti hanya sekitar 0,5% dari penjualan",
@@ -153,8 +147,8 @@
    ]
   },
   "make": {
-   "title": "Make",
-   "sub": "membangun merek AZKO",
+   "title": "Merek sendiri",
+   "sub": "vehicle sejak 2025: merek AZKO",
    "pro": [
     "AHI menentukan sendiri format toko, pemasok dan harga",
     "Sekitar 75% penjualan sudah berasal dari merek sendiri",
@@ -210,29 +204,6 @@
     "total"
    ]
   ]
- },
- "ee": {
-  "exploit": {
-   "title": "Eksploitasi",
-   "sub": "memakai aset dan format yang sudah ada",
-   "items": [
-    "27 toko baru pada 2025 dan 19 toko baru selama sembilan bulan pertama 2026",
-    "Target toko baru 2026 dinaikkan dari 25–30 menjadi 40–45 toko",
-    "Belanja modal 2026 sebesar Rp400–450 miliar",
-    "Kenaikan harga jual rata-rata dan pembekuan rekrutmen"
-   ]
-  },
-  "explore": {
-   "title": "Eksplorasi",
-   "sub": "membangun merek dan format baru",
-   "items": [
-    "Merek AZKO dengan iklan sebesar 1,72% dari penjualan pada 2025",
-    "Iklan kuartal I 2026 turun 20,6% menjadi 0,9% dari penjualan",
-    "Empat toko berkonsep baru (experience store)",
-    "Rencana format toko yang lebih kecil"
-   ]
-  },
-  "note": "Panduan 2026: belanja modal Rp400–450 miliar, sedangkan iklan maksimal 1,5% dari penjualan"
  },
  "swot": {
   "S": [
@@ -304,28 +275,6 @@
    ]
   ]
  },
- "tows": {
-  "Sh": "jaringan toko, pengetahuan lokal, merek produk sendiri",
-  "Wh": "merek toko, penjualan per toko, margin, iklan",
-  "Oh": "kebebasan format, luar Jawa",
-  "Th": "Ace Hardware, MR.DIY, daya beli",
-  "SO": {
-   "text": "Membuka format toko AZKO yang lebih kecil di kota lapis kedua dan ketiga.",
-   "pair": "S1, S2 dengan O1, O2"
-  },
-  "WO": {
-   "text": "Membangun ekuitas merek AZKO dan memperkuat merek produk sendiri pada lapisan premium.",
-   "pair": "W1, W3, W4 dengan O1"
-  },
-  "ST": {
-   "text": "Mempertahankan pelanggan di wilayah sekitar toko Ace Hardware.",
-   "pair": "S1, S2, S3 dengan T1"
-  },
-  "WT": {
-   "text": "Menghindari perang harga dengan MR.DIY dan menjaga disiplin biaya.",
-   "pair": "W2, W3 dengan T2, T3, T4"
-  }
- },
  "diamond": {
   "arenas": "Kelas menengah-atas di kota besar, kemudian kota lapis kedua dan ketiga.",
   "vehicles": "Pertumbuhan organik melalui toko dan merek sendiri, tanpa lisensi.",
@@ -337,41 +286,89 @@
   ],
   "logic": "Margin merek sendiri tanpa royalti"
  },
- "risk": [
+ "pestel": [
   {
-   "n": "Rupiah terus melemah",
-   "p": 3,
-   "i": 3,
-   "m": "lindung nilai dan penambahan pemasok."
+   "name": "Politik",
+   "ev": "Barang impor yang dijual langsung lintas negara dibatasi minimal US$100 per unit dan aplikasi Temu diblokir.",
+   "sign": "+",
+   "imp": "ancaman produk pengganti dari luar negeri"
   },
   {
-   "n": "Daya beli terus melemah",
-   "p": 2,
-   "i": 3,
-   "m": "penundaan perluasan format kecil."
+   "name": "Ekonomi",
+   "dom": 1,
+   "ev": "Konsumsi rumah tangga tumbuh lebih rendah daripada PDB. Rupiah melemah 12% terhadap dolar AS sejak akhir 2024.",
+   "sign": "-",
+   "imp": "daya tawar pembeli dan harga barang dari pemasok"
   },
   {
-   "n": "Ace Hardware menambah toko",
-   "p": 2,
-   "i": 2,
-   "m": "program loyalitas di wilayah sekitar toko Ace Hardware.",
-   "dx": -0.2,
-   "dy": 0.1
+   "name": "Sosial",
+   "dom": 1,
+   "ev": "Jumlah kelas menengah turun dari 57,33 juta menjadi 47,85 juta orang. Konsumen beralih ke produk berharga satuan murah.",
+   "sign": "-",
+   "imp": "persaingan dengan toko berharga murah"
   },
   {
-   "n": "Harga AZKO mendekati harga Ace Hardware",
-   "p": 2,
-   "i": 2,
-   "m": "pemantauan indeks harga terhadap pesaing.",
-   "dx": 0.2,
-   "dy": 0.1
+   "name": "Teknologi",
+   "ev": "Belanja daring terus tumbuh. Porsi penjualan daring AHI naik dari 10% menjadi 12%.",
+   "sign": "0",
+   "imp": "ancaman produk pengganti"
   },
   {
-   "n": "Investasi merek tidak menaikkan preferensi",
-   "p": 2,
-   "i": 2,
-   "m": "survei merek setiap kuartal sebagai dasar anggaran.",
-   "dy": -0.18
+   "name": "Lingkungan",
+   "ev": "AHI menjalankan program pengelolaan sampah dan penanaman pohon.",
+   "sign": "0",
+   "imp": "reputasi perusahaan, bukan persaingan"
+  },
+  {
+   "name": "Legal",
+   "ev": "Upah minimum 2025 naik 6,5% dan upah minimum Jakarta 2027 ditetapkan sebesar Rp6,14 juta.",
+   "sign": "-",
+   "imp": "beban tetap seluruh peritel"
   }
- ]
+ ],
+ "dcompare": {
+  "heads": [
+   "Elemen",
+   "Sebelum keputusan (Ace Hardware)",
+   "Sesudah keputusan (AZKO)",
+   "Perubahan"
+  ],
+  "rows": [
+   [
+    "Arenas",
+    "Kelas menengah-atas dengan 245 toko pada akhir 2024",
+    "Segmen yang sama dengan 282 toko pada September 2026",
+    "Tetap",
+    0
+   ],
+   [
+    "Vehicles",
+    "Lisensi merek Ace Hardware dengan royalti dan pembelian minimum",
+    "Merek sendiri dengan pertumbuhan organik",
+    "Berubah",
+    1
+   ],
+   [
+    "Differentiators",
+    "Merek global yang dikenal 29 tahun, ragam produk dan layanan",
+    "Merek AZKO yang baru dengan ragam produk dan layanan yang sama",
+    "Melemah",
+    1
+   ],
+   [
+    "Staging",
+    "20 toko baru pada 2024 dan iklan 1,08% dari penjualan",
+    "Target 40–45 toko baru pada 2026 dan iklan 0,9% dari penjualan",
+    "Toko dipercepat, iklan turun",
+    1
+   ],
+   [
+    "Economic logic",
+    "Royalti 0,5% dari penjualan untuk merek yang sudah dikenal",
+    "Margin merek sendiri tanpa royalti dengan kebutuhan iklan lebih tinggi",
+    "Berubah",
+    1
+   ]
+  ]
+ }
 }
