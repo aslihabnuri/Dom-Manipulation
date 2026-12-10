@@ -151,7 +151,7 @@ def abc():
     hA = 0.36 + h_bul(d['A'], wA, fs); hB = 0.36 + h_bul(d['B'], wA, fs)
     wC = cx1 - cx0 - 0.42; hC = LH(8.2) + 0.05 + h_par(d['C'], wC, fs)
     H = max(hA, hB, hC + 0.36) + 0.06; fig, ax = canvas(H); top = H - 0.03
-    for x, lab, title, items, c in [(xA, 'A', 'Posisi saat ini', d['A'], NAVY), (xB, 'B', 'Posisi yang dituju', d['B'], ORANGE)]:
+    for x, lab, title, items, c in [(xA, 'A', 'Where we are', d['A'], NAVY), (xB, 'B', 'Where we want to be', d['B'], ORANGE)]:
         ax.add_patch(Circle((x + 0.15, top - 0.15), 0.15, fc=c, ec='none'))
         put(ax, x + 0.15, top - 0.155, lab, 9.5, ha='center', va='center', color='white', fontweight='bold')
         put(ax, x + 0.38, top - 0.155, title, 8.6, va='center', color=c, fontweight='bold')
@@ -161,43 +161,38 @@ def abc():
     pts = [(cx0, cy + ch / 2), (cx1 - tip, cy + ch / 2), (cx1, cy), (cx1 - tip, cy - ch / 2), (cx0, cy - ch / 2), (cx0 + 0.16, cy)]
     ax.add_patch(Polygon(pts, closed=True, fc=TINT, ec=NAVY, lw=1.0, joinstyle='round'))
     y = cy + hC / 2
-    put(ax, cx0 + 0.24 + wC / 2, y - 0.8 * 8.2 / 72, 'C. Pertanyaan strategis', 8.2, ha='center', color=NAVY, fontweight='bold')
+    put(ax, cx0 + 0.24 + wC / 2, y - 0.8 * 8.2 / 72, 'C. How to get there', 8.2, ha='center', color=NAVY, fontweight='bold')
     d_par(ax, cx0 + 0.24, y - LH(8.2) - 0.05, d['C'], wC, fs, ha='center')
     save(fig, 'abc')
 
 # ---------- 3. PESTEL: roda enam faktor dengan keterangan di kiri dan kanan ----------
 def pestel():
-    d = D['pestel']; fs = 7.7; cw = 1.86; gap = 0.09
+    d = D['pestel']; fs = 7.7; cw = 1.78; R, r = 0.98, 0.45
     def hh(f): return LH(8.2) + 0.02 + h_par(f['ev'], cw, fs) + h_par('Dampak: ' + f['imp'], cw, fs, style='italic')
-    left = [f for f in d if 90 < f['ang'] < 270]; right = [f for f in d if not (90 < f['ang'] < 270)]
-    left.sort(key=lambda f: f['ang']); right.sort(key=lambda f: -((f['ang'] + 90) % 360))
-    hl = sum(hh(f) for f in left) + gap * 2; hr = sum(hh(f) for f in right) + gap * 2
-    H = max(hl, hr, 1.9) + 0.06; fig, ax = canvas(H); cx, cy, R, r = W / 2, H / 2, 0.9, 0.42
+    ay = lambda f: R * np.sin(np.deg2rad(f['ang']))            # tinggi jangkar tiap irisan terhadap pusat roda
+    top = max(ay(f) + LH(8.2) / 2 for f in d); bot = min(ay(f) + LH(8.2) / 2 - hh(f) for f in d)
+    H = top - bot + 0.1; fig, ax = canvas(H); cx, cy = W / 2, H - 0.05 - top
     col = {'menekan': ORANGE, 'mendukung': BLUE, 'netral': MUTED}
-    anchors = {}
     for f in d:
-        c = ORANGE if f.get('dom') else NAVY
+        c = ORANGE if f.get('dom') else NAVY; a = np.deg2rad(f['ang']); rm = (R + r) / 2
         ax.add_patch(Wedge((cx, cy), R, f['ang'] - 30, f['ang'] + 30, width=R - r, fc=c, ec='white', lw=2))
-        a = np.deg2rad(f['ang']); rm = (R + r) / 2
         put(ax, cx + rm * np.cos(a), cy + rm * np.sin(a) - 0.005, f['k'], 12, ha='center', va='center', color='white', fontweight='bold')
-        anchors[f['name']] = (cx + R * np.cos(a), cy + R * np.sin(a))
     ax.add_patch(Circle((cx, cy), r - 0.03, fc='white', ec=LINE, lw=0.8))
     for i, ln in enumerate(['Industri ritel', 'perlengkapan', 'rumah']):
         put(ax, cx, cy + 0.115 - i * 0.115, ln, 7.4, ha='center', va='center', color=NAVY, fontweight='bold')
-    for side, items, x0, tot in (('L', left, 0.04, hl), ('R', right, W - 0.04 - cw, hr)):
-        y = cy + tot / 2
-        for f in items:
-            c = ORANGE if f.get('dom') else NAVY
-            t1 = f['name']; put(ax, x0, y - 0.8 * 8.2 / 72, t1, 8.2, color=c, fontweight='bold')
-            tag = '(' + f['dir'] + (', dominan' if f.get('dom') else '') + ')'
-            put(ax, x0 + tw(t1, 8.2, 'bold') + 0.06, y - 0.8 * 8.2 / 72, tag, 7.4, color=col[f['dir']], style='italic')
-            yy = d_par(ax, x0, y - LH(8.2) - 0.02, f['ev'], cw, fs)
-            d_par(ax, x0, yy, 'Dampak: ' + f['imp'], cw, fs, color=MUTED, style='italic')
-            ax_, ay_ = anchors[f['name']]; ty = y - LH(8.2) / 2
-            tx = x0 + cw + 0.04 if side == 'L' else x0 - 0.06
-            ax.plot([ax_, tx], [ay_, ty], color=LINE, lw=0.7, zorder=1)
-            ax.add_patch(Circle((tx, ty), 0.018, fc=c, ec='none'))
-            y -= hh(f) + gap
+    for f in d:
+        left = 90 < f['ang'] < 270; c = ORANGE if f.get('dom') else NAVY; a = np.deg2rad(f['ang'])
+        x0 = 0.04 if left else W - 0.04 - cw; yt = cy + ay(f)          # garis penghubung mendatar setinggi jangkar
+        y = yt + LH(8.2) / 2
+        t1 = f['name']; put(ax, x0, y - 0.8 * 8.2 / 72, t1, 8.2, color=c, fontweight='bold')
+        tag = '(' + f['dir'] + (', dominan' if f.get('dom') else '') + ')'
+        put(ax, x0 + tw(t1, 8.2, 'bold') + 0.06, y - 0.8 * 8.2 / 72, tag, 7.4, color=col[f['dir']], style='italic')
+        yy = d_par(ax, x0, y - LH(8.2) - 0.02, f['ev'], cw, fs)
+        d_par(ax, x0, yy, 'Dampak: ' + f['imp'], cw, fs, color=MUTED, style='italic')
+        xa = cx + (R + 0.03) * np.cos(a)                                 # titik di tepi luar roda
+        xe = x0 + cw + 0.07 if left else x0 - 0.07
+        ax.plot([xa, xe], [yt, yt], color=c, lw=0.8, zorder=1, solid_capstyle='butt')
+        ax.add_patch(Circle((xa, yt), 0.022, fc=c, ec='none', zorder=2))
     save(fig, 'pestel')
 
 # ---------- 4. Five forces: lingkaran bernomor dan catatan bukti ----------
@@ -234,28 +229,26 @@ def forces():
 
 # ---------- 5. Industry life cycle: kurva ----------
 def ilc():
-    d = D['ilc']; H = 1.9; fig, ax0 = canvas(H)
+    d = D['ilc']; H = 1.95; fig, ax0 = canvas(H)
     ax = fig.add_axes([0.06, 0.13, 0.925, 0.83])
     t = np.linspace(0, 10, 400)
     old = 1 / (1 + np.exp(-(t - 3.0) * 1.3)) - 0.38 / (1 + np.exp(-(t - 8.2) * 1.4))
     new = np.where(t > 5.4, 0.62 / (1 + np.exp(-(t - 8.0) * 1.5)), np.nan)
     ax.plot(t, old, color=NAVY, lw=2); ax.plot(t, new, color=ORANGE, lw=2)
-    for xv in [1.6, 4.4, 7.6]: ax.axvline(xv, color=LINE, lw=0.7, ls=(0, (3, 3)))
-    for xv, lab in zip([0.8, 3.0, 6.0, 8.8], ['Perkenalan', 'Pertumbuhan', 'Kedewasaan', 'Penurunan']):
-        atext(ax, xv, 1.13, lab, 8.2, ha='center', va='center', color=MUTED)
+    for xv in [1.6, 4.4, 7.6]: ax.plot([xv, xv], [1.08, 1.26], color=LINE, lw=0.8)
+    for xv, lab in zip([0.8, 3.0, 6.0, 8.8], ['Introduction', 'Growth', 'Maturity', 'Decline']):
+        atext(ax, xv, 1.17, lab, 8.2, ha='center', va='center', color=MUTED)
     i = np.argmin(abs(t - 8.15)); ax.scatter([t[i]], [old[i]], s=40, color=NAVY, zorder=4)
     j = np.argmin(abs(t - 8.0)); ax.scatter([t[j]], [new[j]], s=40, color=ORANGE, zorder=4)
-    ax.plot([t[i], 7.5], [old[i], 0.64], color=NAVY, lw=0.7); ax.plot([t[j], 6.05], [new[j], 0.21], color=ORANGE, lw=0.7)
-    def note(x, y, title, lines, c, ha='right'):
-        bb = dict(fc='white', ec='none', pad=0.6)
-        atext(ax, x, y, title, 8.0, ha=ha, va='bottom', color=c, fontweight='bold', bbox=bb, zorder=5)
-        for k, ln in enumerate(lines):
-            atext(ax, x, y - 0.012 - k * 0.082, ln, 7.6, ha=ha, va='top', color=INK, bbox=bb, zorder=5)
-    note(7.45, 0.6, d['old'][0], d['old'][1:], NAVY); note(2.6, 0.19, d['new'][0], d['new'][1:], ORANGE, 'left')
-    ax.set_xlim(0, 10); ax.set_ylim(0, 1.2); ax.set_xticks([]); ax.set_yticks([])
+    def note(x, y, title, lines, c, ha):
+        atext(ax, x, y, title, 8.0, ha=ha, va='bottom', color=c, fontweight='bold')
+        for k, ln in enumerate(lines): atext(ax, x, y - 0.015 - k * 0.09, ln, 7.6, ha=ha, va='top', color=INK)
+    note(7.25, 0.6, d['old'][0], d['old'][1:], NAVY, 'right'); ax.plot([t[i] - 0.07, 7.37], [old[i] - 0.04, 0.655], color=NAVY, lw=0.7)
+    note(6.55, 0.29, d['new'][0], d['new'][1:], ORANGE, 'right'); ax.plot([t[j] - 0.1, 6.67], [new[j] + 0.01, 0.335], color=ORANGE, lw=0.7)
+    ax.set_xlim(0, 10); ax.set_ylim(0, 1.26); ax.set_xticks([]); ax.set_yticks([])
     ax.set_xlabel('Waktu', fontsize=8.5, color=MUTED); ax.set_ylabel('Penjualan format toko', fontsize=8.5, color=MUTED)
-    for s in ['top', 'right']: ax.spines[s].set_visible(False)
-    for s in ['left', 'bottom']: ax.spines[s].set_color(MUTED)
+    for sp in ['top', 'right']: ax.spines[sp].set_visible(False)
+    for sp in ['left', 'bottom']: ax.spines[sp].set_color(MUTED)
     save(fig, 'ilc')
 
 # ---------- 6. VRIN: matriks titik ----------
@@ -285,40 +278,35 @@ def vrin():
     yl = y - 0.15; x = x0
     for v, lab in [(1, 'memenuhi'), (0.5, 'sebagian'), (0, 'tidak memenuhi')]:
         dot(x + 0.08, yl, v); put(ax, x + 0.21, yl, lab, 7.4, va='center', color=MUTED); x += 0.21 + tw(lab, 7.4) + 0.25
-    put(ax, W - 0.04, yl, 'V bernilai, R langka, I sulit ditiru, O organisasi siap memanfaatkan', 7.4, ha='right', va='center', color=MUTED)
+    put(ax, W - 0.04, yl, 'V valuable, R rare, I inimitable, O organized', 7.4, ha='right', va='center', color=MUTED)
     save(fig, 'vrin')
 
 # ---------- 7. Strategy diamond: belah ketupat sebelum dan sesudah ----------
 def diamond():
-    d = D['diamond']; fs = 7.7; tcol = [MUTED, NAVY, ORANGE]
-    hw, hh_ = 1.12, 0.72; tb = 3 * LH(fs) + 0.06; H = 2 * hh_ + 2 * tb + 0.3; fig, ax = canvas(H); cx, cy = W / 2, H / 2
+    d = D['diamond']; fs = 7.7; tcol = [MUTED, NAVY, ORANGE]; g = 0.17
+    hw, hh_ = 1.38, 0.88; tb = 3 * LH(fs) + 0.04; H = 2 * hh_ + 2 * tb + 2 * g + 0.1; fig, ax = canvas(H); cx, cy = W / 2, H / 2
     P = {'arenas': (cx, cy + hh_), 'diff': (cx, cy - hh_), 'staging': (cx - hw, cy), 'vehicles': (cx + hw, cy)}
     ax.add_patch(Polygon([P['arenas'], P['vehicles'], P['diff'], P['staging']], closed=True, fc=TINT, ec=NAVY, lw=1.3, joinstyle='round'))
-    for k, (x, y) in P.items():
-        ax.add_patch(Circle((x, y), 0.07, fc=tcol[d[k][2]], ec='white', lw=1.0, zorder=4))
-    def head(x, y, k, ha):
-        nm, st, ci = d[k][0], '(' + d[k][1] + ')', d[k][2]
-        w1 = tw(nm, 8.3, 'bold'); w2 = tw(st, 7.6, 'normal', 'italic'); tot = w1 + 0.06 + w2
-        xs = x if ha == 'left' else (x - tot if ha == 'right' else x - tot / 2)
-        put(ax, xs, y - 0.8 * 8.3 / 72, nm, 8.3, color=NAVY, fontweight='bold')
-        put(ax, xs + w1 + 0.06, y - 0.8 * 8.3 / 72, st, 7.6, color=tcol[ci], style='italic', fontweight='bold')
-    def block(k, x, ytop, w, ha):
-        head(x if ha == 'left' else (x + w if ha == 'right' else x + w / 2), ytop, k, ha)
-        y = ytop - LH(8.3) - 0.01
-        for lab, txt in (('2024: ', d[k][3]), ('2026: ', d[k][4])):
-            for ln in wrap(lab + txt, w, fs):
-                xx = x if ha == 'left' else (x + w if ha == 'right' else x + w / 2)
-                put(ax, xx, y - 0.8 * fs / 72, ln, fs, ha=ha, color=INK); y -= LH(fs)
-        return y
-    block('arenas', cx - 2.4, H - 0.04, 4.8, 'center')
-    block('diff', cx - 2.4, cy - hh_ - 0.12, 4.8, 'center')
-    ws = cx - hw - 0.14 - 0.04
-    def hside(k): return LH(8.3) + 0.01 + sum(len(wrap(l + d[k][i], ws, fs)) for l, i in (('2024: ', 3), ('2026: ', 4))) * LH(fs)
-    block('staging', 0.04, cy + hside('staging') / 2, ws, 'right')
-    block('vehicles', cx + hw + 0.14, cy + hside('vehicles') / 2, ws, 'left')
-    wc = 1.34; k = 'logic'
-    hc = LH(8.3) + 0.01 + sum(len(wrap(l + d[k][i], wc, fs)) for l, i in (('2024: ', 3), ('2026: ', 4))) * LH(fs)
-    block('logic', cx - wc / 2, cy + hc / 2, wc, 'center')
+    for k, (x, y) in P.items(): ax.add_patch(Circle((x, y), 0.07, fc=tcol[d[k][2]], ec='white', lw=1.0, zorder=4))
+    def lines_of(k, w): return [l for lab, i in (('2024: ', 3), ('2026: ', 4)) for l in wrap(lab + d[k][i], w, fs)]
+    def block(k, x, ytop, w, ha, stack=False):
+        nm, st, ci = d[k][0], '(' + d[k][1] + ')', d[k][2]; xx = x if ha == 'left' else (x + w if ha == 'right' else x + w / 2); y = ytop
+        if stack:
+            put(ax, xx, y - 0.8 * 8.3 / 72, nm, 8.3, ha=ha, color=NAVY, fontweight='bold'); y -= LH(8.3)
+            put(ax, xx, y - 0.8 * 7.6 / 72, st, 7.6, ha=ha, color=tcol[ci], style='italic', fontweight='bold'); y -= LH(7.6) + 0.02
+        else:
+            w1 = tw(nm, 8.3, 'bold'); w2 = tw(st, 7.6, 'bold', 'italic'); tot = w1 + 0.06 + w2
+            xs = x if ha == 'left' else (x + w - tot if ha == 'right' else x + w / 2 - tot / 2)
+            put(ax, xs, y - 0.8 * 8.3 / 72, nm, 8.3, color=NAVY, fontweight='bold'); put(ax, xs + w1 + 0.06, y - 0.8 * 8.3 / 72, st, 7.6, color=tcol[ci], style='italic', fontweight='bold'); y -= LH(8.3) + 0.01
+        for ln in lines_of(k, w): put(ax, xx, y - 0.8 * fs / 72, ln, fs, ha=ha, color=INK); y -= LH(fs)
+    block('arenas', cx - 2.4, cy + hh_ + g + tb, 4.8, 'center')
+    block('diff', cx - 2.4, cy - hh_ - g, 4.8, 'center')
+    ws = cx - hw - g - 0.04
+    hs = lambda k: LH(8.3) + LH(7.6) + 0.02 + len(lines_of(k, ws)) * LH(fs)
+    block('staging', 0.04, cy + hs('staging') / 2, ws, 'right', True)
+    block('vehicles', cx + hw + g, cy + hs('vehicles') / 2, ws, 'left', True)
+    wc = 1.2; hc = LH(8.3) + LH(7.6) + 0.02 + len(lines_of('logic', wc)) * LH(fs)
+    block('logic', cx - wc / 2, cy + hc / 2, wc, 'center', True)
     save(fig, 'diamond')
 
 # ---------- 8. Sumber penurunan core operating profit: batang mendatar ----------
@@ -343,7 +331,7 @@ def bridge():
 # ---------- 9. SWOT: empat kuadran tanpa kartu ----------
 def swot():
     d = D['swot']; fs = 7.9; xl, wl = 0.34, 2.36; xr, wr = 3.28, W - 3.28 - 0.04
-    Q = [('S', 'Kekuatan', xl, wl, BLUE), ('W', 'Kelemahan', xr, wr, ORANGE), ('O', 'Peluang', xl, wl, BLUE), ('T', 'Ancaman', xr, wr, ORANGE)]
+    Q = [('S', 'Strengths', xl, wl, BLUE), ('W', 'Weaknesses', xr, wr, ORANGE), ('O', 'Opportunities', xl, wl, BLUE), ('T', 'Threats', xr, wr, ORANGE)]
     hq = lambda k, w: LH(8.6) + 0.05 + h_bul(d[k], w, fs)
     h1 = max(hq('S', wl), hq('W', wr)); h2 = max(hq('O', wl), hq('T', wr)); pad = 0.09
     H = 0.2 + h1 + h2 + 4 * pad; fig, ax = canvas(H); ytop = H - 0.2; ymid = ytop - h1 - 2 * pad; xm = 2.98

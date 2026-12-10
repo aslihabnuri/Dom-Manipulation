@@ -1,6 +1,6 @@
 // Ekspor teks prosa per paragraf, persis seperti tercetak (sitasi dirender), untuk detektor.
 const C = require('./content.js'); const R = require('./refs.js');
-const AB = { 'PT Aspirasi Hidup Indonesia Tbk': 'AHI', 'PT Mitra Adiperkasa Tbk': 'MAP', 'PT Daya Intiguna Yasa Tbk': 'MDIY', 'Kementerian Keuangan Republik Indonesia': 'Kemenkeu', 'Kementerian Perdagangan Republik Indonesia': 'Kemendag', 'Kementerian Komunikasi dan Informatika Republik Indonesia': 'Kominfo', 'Kementerian Ketenagakerjaan Republik Indonesia': 'Kemnaker' };
+const AB = { 'PT Aspirasi Hidup Indonesia Tbk': 'AHI', 'PT Mitra Adiperkasa Tbk': 'MAP', 'PT Daya Intiguna Yasa Tbk': 'MR.DIY', 'Kementerian Keuangan Republik Indonesia': 'Kemenkeu', 'Kementerian Perdagangan Republik Indonesia': 'Kemendag', 'Kementerian Komunikasi dan Informatika Republik Indonesia': 'Kominfo', 'Kementerian Ketenagakerjaan Republik Indonesia': 'Kemnaker' };
 const cite = t => t.replace(/\[\[(\w+?)(_n)?(?::([^\]]+))?\]\]/g, (m, k, n) => { const c = AB[R[k].c] || R[k].c; return n ? `${c} (${R[k].y})` : `${c}, ${R[k].y}`; })
   .replace(/\(([^()]*;[^()]*)\)/g, (m, i) => '(' + [...new Set(i.split('; '))].join('; ') + ')').replace(/\*+/g, '');
 const out = []; let sec = 'Ringkasan Eksekutif';

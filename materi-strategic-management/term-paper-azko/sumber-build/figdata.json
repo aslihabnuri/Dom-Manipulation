@@ -16,11 +16,11 @@
  "pestel": [
   {
    "k": "P",
-   "name": "Politik",
+   "name": "Political",
    "dir": "mendukung",
    "ang": 120,
    "ev": "Penjualan langsung barang impor di bawah US$100 per unit dilarang dan aplikasi Temu diblokir.",
-   "imp": "produk pengganti impor tertahan"
+   "imp": "impor langsung tertahan"
   },
   {
    "k": "L",
@@ -32,24 +32,24 @@
   },
   {
    "k": "E",
-   "name": "Lingkungan",
+   "name": "Environmental",
    "dir": "netral",
    "ang": 240,
    "ev": "AHI tidak lagi menyediakan kantong plastik sekali pakai dan mengelola limbah toko.",
-   "imp": "pengaruh pada persaingan rendah"
+   "imp": "pengaruh persaingan rendah"
   },
   {
    "k": "E",
-   "name": "Ekonomi",
+   "name": "Economic",
    "dir": "menekan",
    "dom": 1,
    "ang": 60,
-   "ev": "Konsumsi rumah tangga tumbuh di bawah PDB. Rupiah melemah 12%, sedangkan 86% pembelian AHI diimpor.",
-   "imp": "daya beli turun, cost of goods sold naik"
+   "ev": "Konsumsi rumah tangga tumbuh di bawah PDB. Rupiah melemah 12%; 86% pembelian AHI diimpor.",
+   "imp": "daya beli dan margin turun"
   },
   {
    "k": "S",
-   "name": "Sosial",
+   "name": "Social",
    "dir": "menekan",
    "dom": 1,
    "ang": 0,
@@ -58,21 +58,21 @@
   },
   {
    "k": "T",
-   "name": "Teknologi",
+   "name": "Technological",
    "dir": "netral",
    "ang": 300,
    "ev": "Porsi penjualan daring AHI naik dari 10% pada 2023 menjadi 12% pada 2025.",
-   "imp": "saluran baru dan pengganti toko"
+   "imp": "saluran penjualan baru"
   }
  ],
  "forces": [
   {
    "id": "rivalry",
    "short": [
-    "Persaingan",
-    "antarpesaing"
+    "Rivalry among",
+    "competitors"
    ],
-   "name": "Persaingan antarpesaing",
+   "name": "Rivalry among competitors",
    "lvl": "Tinggi",
    "note": "",
    "ev": "MR.DIY memiliki 1.416 toko dengan gross margin 51,3%; AZKO 282 toko dengan gross margin 47,8%."
@@ -80,21 +80,20 @@
   {
    "id": "entrants",
    "short": [
-    "Pendatang",
-    "baru"
+    "New",
+    "entrants"
    ],
-   "name": "Pendatang baru",
+   "name": "Threat of new entrants",
    "lvl": "Sedang",
-   "note": "sebelumnya rendah",
-   "ev": "Ace Hardware kembali melalui MAP, tetapi baru 2 toko dan belum berekspansi agresif."
+   "note": "",
+   "ev": "Sebelumnya rendah. Ace Hardware kembali melalui MAP, tetapi baru 2 toko dan belum berekspansi agresif."
   },
   {
    "id": "subs",
    "short": [
-    "Produk",
-    "pengganti"
+    "Substitutes"
    ],
-   "name": "Produk pengganti",
+   "name": "Threat of substitutes",
    "lvl": "Sedang",
    "note": "",
    "ev": "Membeli langsung dari penjual luar negeri di platform daring; penjualan di bawah US$100 per unit dilarang."
@@ -102,19 +101,19 @@
   {
    "id": "suppliers",
    "short": [
-    "Pemasok"
+    "Suppliers"
    ],
-   "name": "Pemasok",
+   "name": "Bargaining power of suppliers",
    "lvl": "Rendah",
-   "note": "sebelumnya tinggi",
-   "ev": "Kewajiban pembelian minimum kepada pemilik merek berakhir bersama lisensi."
+   "note": "",
+   "ev": "Sebelumnya tinggi. Kewajiban pembelian minimum kepada pemilik merek berakhir bersama lisensi."
   },
   {
    "id": "buyers",
    "short": [
-    "Pembeli"
+    "Buyers"
    ],
-   "name": "Pembeli",
+   "name": "Bargaining power of buyers",
    "lvl": "Tinggi",
    "note": "",
    "ev": "Pembeli peka harga, makin memilih produk yang lebih murah dan bebas berpindah toko."
@@ -156,7 +155,7 @@
     1
    ],
    "t": "Ya",
-   "imp": "Keunggulan sementara"
+   "imp": "Temporary competitive advantage"
   },
   {
    "name": "52 merek produk sendiri (sekitar 75% penjualan)",
@@ -168,7 +167,7 @@
     0.5
    ],
    "t": "Ya",
-   "imp": "Keunggulan sementara"
+   "imp": "Temporary competitive advantage"
   },
   {
    "name": "Jaringan 282 toko di lebih dari 100 kota",
@@ -180,7 +179,7 @@
     0.5
    ],
    "t": "Ya",
-   "imp": "Setara pesaing"
+   "imp": "Competitive parity"
   },
   {
    "name": "Merek toko AZKO",
@@ -208,8 +207,8 @@
    "Vehicles",
    "berubah",
    1,
-   "lisensi merek Ace Hardware",
-   "merek sendiri, tumbuh organik"
+   "lisensi Ace Hardware",
+   "merek sendiri"
   ],
   "diff": [
    "Differentiators",
@@ -222,14 +221,14 @@
    "Staging",
    "belum selaras",
    2,
-   "20 toko baru, iklan 1,08%",
-   "target 40–45 toko, iklan 0,9%"
+   "20 toko, iklan 1,08%",
+   "40–45 toko, iklan 0,9%"
   ],
   "logic": [
    "Economic logic",
    "berubah",
    1,
-   "merek dikenal dengan royalti 0,5%",
+   "royalti 0,5% untuk merek yang dikenal",
    "margin dan kendali merek sendiri"
   ]
  },

@@ -23,7 +23,7 @@ const cm = v => Math.round(v * 567);
 const TW = 8845; // lebar teks: A4 dikurangi margin kiri 3,0 cm dan kanan 2,4 cm
 const NAVY = '1F3864', CAPCOL = '44546A';
 const used = new Set();
-const ABBR = { 'PT Aspirasi Hidup Indonesia Tbk': 'AHI', 'PT Mitra Adiperkasa Tbk': 'MAP', 'PT Daya Intiguna Yasa Tbk': 'MDIY', 'Kementerian Keuangan Republik Indonesia': 'Kemenkeu', 'Kementerian Perdagangan Republik Indonesia': 'Kemendag', 'Kementerian Komunikasi dan Informatika Republik Indonesia': 'Kominfo', 'Kementerian Ketenagakerjaan Republik Indonesia': 'Kemnaker' }; const abSeen = new Set();
+const ABBR = { 'PT Aspirasi Hidup Indonesia Tbk': 'AHI', 'PT Mitra Adiperkasa Tbk': 'MAP', 'PT Daya Intiguna Yasa Tbk': 'MR.DIY', 'Kementerian Keuangan Republik Indonesia': 'Kemenkeu', 'Kementerian Perdagangan Republik Indonesia': 'Kemendag', 'Kementerian Komunikasi dan Informatika Republik Indonesia': 'Kominfo', 'Kementerian Ketenagakerjaan Republik Indonesia': 'Kemnaker' }; const abSeen = new Set();
 
 function cite(text) {
   text = text.replace(/\[\[(\w+?)(_n)?(?::([^\]]+))?\]\]/g, (m, k, n) => {
@@ -31,7 +31,7 @@ function cite(text) {
     used.add(k);
     // penulis lembaga: nama lengkap dengan singkatan pada sitasi pertama, singkatan pada sitasi berikutnya (APA 7)
     let nm = r.c;
-    if (ABBR[nm]) { if (abSeen.has(nm)) nm = ABBR[nm]; else { abSeen.add(nm); nm = `${nm} [${ABBR[nm]}]`; } }
+    if (ABBR[nm]) nm = ABBR[nm];
     return n ? `${nm} (${r.y})` : `${nm}, ${r.y}`;
   });
   // gabungkan sitasi kembar di dalam satu kurung atau satu baris sumber, misalnya (Kompas, 2026; Kompas, 2026)
@@ -136,6 +136,8 @@ const lot = [FM('DAFTAR TABEL', { pb: false, before: 720, after: 480 })];
 all.filter(b => b.t === 'table').forEach(b => lot.push(tocLine(b.caption, 0, b.caption.match(/^(Tabel [A-Z]?\d+)\./)[1])));
 // ---------- daftar pustaka ----------
 const refsChildren = [FM('DAFTAR PUSTAKA', { size: 28, after: 480 })];
+// lembaga yang disitasi dengan singkatan ditulis "SINGKATAN (nama lengkap)" di daftar pustaka agar mudah dicocokkan
+for (const k of used) { const r = REFS[k]; const ab = ABBR[r.c]; if (ab && r.e.startsWith(r.c + '.')) { r.e = `${ab} (${r.c}).` + r.e.slice(r.c.length + 1); r.sortKey = `${ab} (${r.c}).` + r.sortKey.slice(r.c.length + 1); } }
 const keys = [...used].sort((a, b) => REFS[a].sortKey.localeCompare(REFS[b].sortKey, 'id', { sensitivity: 'base' }));
 keys.forEach(k => refsChildren.push(new Paragraph({ children: runs(REFS[k].e, { noCite: true }), alignment: AlignmentType.LEFT, indent: { left: cm(1.0), hanging: cm(1.0) }, spacing: { line: LINE, after: 120 } })));
 // ---------- sampul ----------
@@ -146,7 +148,7 @@ const cover = [
   c('Disusun oleh:', { after: 160 }),
   c(`${META.name} - ${META.nim}`, { after: META.kelas ? 0 : 560 }),
   ...(META.kelas ? [c(META.kelas, { after: 420 })] : []),
-  new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: 200, after: 760 }, children: [new ImageRun({ type: 'png', data: fs.readFileSync('fig/logo.png'), transformation: { width: 246, height: 214 } })] }),
+  new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: 200, after: 760 }, children: [new ImageRun({ type: 'png', data: fs.readFileSync('fig/logo.png'), transformation: { width: 172, height: 172 } })] }),
   c('Disajikan dalam Mata Kuliah', { after: 160 }),
   c('Strategic Management', { after: 160 }),
   c('Dosen: Dr. Rangga Almahendra, S.T., M.M.', { after: 1500 }),
