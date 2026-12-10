@@ -9,7 +9,6 @@ const cm = v => Math.round(v * 567);
 const TW = 8845; // lebar teks: A4 dikurangi margin kiri 3,0 cm dan kanan 2,4 cm
 const NAVY = '1F3864', CAPCOL = '44546A';
 const used = new Set();
-REFS.assignSuffix(new Set([...JSON.stringify([EXEC, B, APP]).matchAll(/\[\[(\w+?)(?:_n)?(?::[^\]]+)?\]\]/g)].map(m => m[1]).filter(k => REFS[k])));
 
 function cite(text) {
   text = text.replace(/\[\[(\w+?)(_n)?(?::([^\]]+))?\]\]/g, (m, k, n) => {
@@ -17,16 +16,18 @@ function cite(text) {
     used.add(k);
     return n ? `${r.c} (${r.y})` : `${r.c}, ${r.y}`;
   });
-  // gabungkan sitasi kembar di dalam satu kurung, misalnya (Kontan, 2026; Kontan, 2026)
-  return text.replace(/\(([^()]*;[^()]*)\)/g, (m, inner) => {
+  // gabungkan sitasi kembar di dalam satu kurung atau satu baris sumber, misalnya (Kompas, 2026; Kompas, 2026)
+  const group = inner => {
     const g = new Map();
     for (const seg of inner.split('; ')) {
-      const i = seg.lastIndexOf(', '); const name = i > 0 ? seg.slice(0, i) : seg; const yr = i > 0 ? seg.slice(i + 2) : '';
+      const m = seg.match(/^(.*), (\d{4})$/); const name = m ? m[1] : seg; const yr = m ? m[2] : '';
       if (!g.has(name)) g.set(name, []);
       if (yr && !g.get(name).includes(yr)) g.get(name).push(yr);
     }
-    return '(' + [...g].map(([n, ys]) => ys.length ? n + ', ' + ys.join(', ') : n).join('; ') + ')';
-  });
+    return [...g].map(([n, ys]) => ys.length ? n + ', ' + ys.sort().join(', ') : n).join('; ');
+  };
+  text = text.replace(/^(Sumber: )(.*?)((?:, diolah)?(?: \(Lampiran A\))?\.)$/, (m, a, inner, z) => a + group(inner) + z);
+  return text.replace(/\(([^()]*;[^()]*)\)/g, (m, inner) => '(' + group(inner) + ')');
 }
 function runs(text, o = {}) {
   if (!o.noCite) text = cite(text);
