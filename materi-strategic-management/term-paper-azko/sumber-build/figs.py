@@ -113,8 +113,8 @@ def atext(ax, x, y, s, fs, **k):
 def perf():
     H = 1.78; fig, ax0 = canvas(H)
     yrs = ['2019', '2020', '2021', '2022', '2023', '2024', '2025']
-    panels = [('Penjualan bersih (Rp triliun)', [8.14, 7.41, 6.54, 6.76, 7.61, 8.58, 8.64], 2, 10.6),
-              ('Laba bersih (Rp miliar)', [1030.1, 733.2, 704.4, 664.3, 763.5, 892.0, 668.7], 0, 1290),
+    panels = [('Penjualan (Rp triliun)', [8.14, 7.41, 6.54, 6.76, 7.61, 8.58, 8.64], 2, 10.6),
+              ('Net profit (Rp miliar)', [1030.1, 733.2, 704.4, 664.3, 763.5, 892.0, 668.7], 0, 1290),
               ('Penjualan per toko (Rp miliar)', [41.3, 35.6, 30.3, 29.7, 32.7, 35.0, 32.6], 1, 51)]
     for k, (title, vals, dec, ymax) in enumerate(panels):
         ax = fig.add_axes([0.035 + k * 0.325, 0.2, 0.295, 0.62])
@@ -200,7 +200,7 @@ def forces():
         for i, ln in enumerate(lines):
             last = i == n_l - 1
             put(ax, x, y + (n_l - 1) * lh / 2 - i * lh, ln, 6.9 if last else 7.3, ha='center', va='center', color=tc, fontweight='bold' if last else 'normal')
-        bx, by = x - r * 0.88, y + r * 0.6
+        bx, by = x - r * 0.98, y + r * 0.5
         ax.add_patch(Circle((bx, by), 0.095, fc=NAVY, ec='white', lw=0.8, zorder=5))
         put(ax, bx, by - 0.004, str(n), 7.4, ha='center', va='center', color='white', fontweight='bold', zorder=6)
         if f['id'] != 'rivalry':
@@ -219,7 +219,7 @@ def forces():
 
 # ---------- 5. Industry life cycle: kurva ----------
 def ilc():
-    d = D['ilc']; H = 2.05; fig, ax0 = canvas(H)
+    d = D['ilc']; H = 1.9; fig, ax0 = canvas(H)
     ax = fig.add_axes([0.06, 0.13, 0.925, 0.83])
     t = np.linspace(0, 10, 400)
     old = 1 / (1 + np.exp(-(t - 3.0) * 1.3)) - 0.38 / (1 + np.exp(-(t - 8.2) * 1.4))
@@ -249,7 +249,7 @@ def vrin():
     hd = 0.3; rows = [max(LH(fs) + LH(7.2) + 0.02, h_par(r['imp'], wi, fs, 'bold')) + 0.11 for r in d]
     H = hd + sum(rows) + 0.3; fig, ax = canvas(H); top = H - 0.03
     put(ax, x0, top - hd / 2, 'Sumber daya dan pembandingnya', 8.0, va='center', color=NAVY, fontweight='bold')
-    for x, l in zip(xd, 'VRIN'): put(ax, x, top - hd / 2, l, 9.0, ha='center', va='center', color=NAVY, fontweight='bold')
+    for x, l in zip(xd, 'VRIO'): put(ax, x, top - hd / 2, l, 9.0, ha='center', va='center', color=NAVY, fontweight='bold')
     put(ax, xt, top - hd / 2 + 0.06, 'Ikut ke', 7.6, ha='center', va='center', color=NAVY, fontweight='bold')
     put(ax, xt, top - hd / 2 - 0.06, 'AZKO', 7.6, ha='center', va='center', color=NAVY, fontweight='bold')
     put(ax, xi, top - hd / 2, 'Implikasi', 8.0, va='center', color=NAVY, fontweight='bold')
@@ -270,13 +270,13 @@ def vrin():
     yl = y - 0.15; x = x0
     for v, lab in [(1, 'memenuhi'), (0.5, 'sebagian'), (0, 'tidak memenuhi')]:
         dot(x + 0.08, yl, v); put(ax, x + 0.21, yl, lab, 7.4, va='center', color=MUTED); x += 0.21 + tw(lab, 7.4) + 0.25
-    put(ax, W - 0.04, yl, 'V bernilai, R langka, I sulit ditiru, N sulit digantikan', 7.4, ha='right', va='center', color=MUTED)
+    put(ax, W - 0.04, yl, 'V bernilai, R langka, I sulit ditiru, O terorganisasi', 7.4, ha='right', va='center', color=MUTED)
     save(fig, 'vrin')
 
 # ---------- 7. Strategy diamond: belah ketupat sebelum dan sesudah ----------
 def diamond():
     d = D['diamond']; fs = 7.7; tcol = [MUTED, NAVY, ORANGE]
-    hw, hh_ = 1.12, 0.78; tb = 3 * LH(fs) + 0.06; H = 2 * hh_ + 2 * tb + 0.3; fig, ax = canvas(H); cx, cy = W / 2, H / 2
+    hw, hh_ = 1.12, 0.72; tb = 3 * LH(fs) + 0.06; H = 2 * hh_ + 2 * tb + 0.3; fig, ax = canvas(H); cx, cy = W / 2, H / 2
     P = {'arenas': (cx, cy + hh_), 'diff': (cx, cy - hh_), 'staging': (cx - hw, cy), 'vehicles': (cx + hw, cy)}
     ax.add_patch(Polygon([P['arenas'], P['vehicles'], P['diff'], P['staging']], closed=True, fc=TINT, ec=NAVY, lw=1.3, joinstyle='round'))
     for k, (x, y) in P.items():
@@ -306,25 +306,24 @@ def diamond():
     block('logic', cx - wc / 2, cy + hc / 2, wc, 'center')
     save(fig, 'diamond')
 
-# ---------- 8. Jembatan laba (waterfall) ----------
+# ---------- 8. Sumber penurunan core operating profit: batang mendatar ----------
 def bridge():
-    d = D['bridge']; H = 2.2; fig, ax0 = canvas(H)
-    ax = fig.add_axes([0.075, 0.3, 0.915, 0.65])
-    labs = [s[0] for s in d['steps']]; vals = [s[1] for s in d['steps']]; kinds = [s[2] for s in d['steps']]
-    run = 0; n = len(vals)
-    for i, (v, k) in enumerate(zip(vals, kinds)):
-        if k == 'total': b0, h, c = 0, v, NAVY; run = v
-        else: b0, h, c = (run, v, BLUE) if v >= 0 else (run + v, -v, ORANGE); run += v
-        ax.bar(i, h, 0.62, bottom=b0, color=c, zorder=3)
-        txt = idn(v) if k == 'total' else ('+' if v > 0 else '') + idn(v)
-        atext(ax, i, b0 + h + 18, txt, 8.0, ha='center', va='bottom', color=INK, fontweight='bold' if k == 'total' else 'normal')
-        if i < n - 1: ax.plot([i + 0.31, i + 0.69], [run, run], color=MUTED, lw=0.7, zorder=2)
-    ax.set_xlim(-0.6, n - 0.4); ax.set_ylim(0, 1180); ax.set_xticks(range(n)); ax.set_xticklabels([])
-    for i, lb in enumerate(labs):
-        for k, ln in enumerate(lb.split('\n')): atext(ax, i, -48 - k * 96, ln, 7.6, ha='center', va='top', color=INK)
-    ax.set_yticks([0, 250, 500, 750, 1000]); ax.set_yticklabels(['0', '250', '500', '750', '1.000'], fontsize=7.6, color=MUTED)
-    ax.set_ylabel('Rp miliar', fontsize=8, color=MUTED); ax.yaxis.grid(True, color=GRID, lw=0.6); ax.set_axisbelow(True)
-    axstyle(ax); save(fig, 'bridge')
+    d = D['bridge']; fs = 7.9; x0 = 0.04; wl = 2.05; bx0 = x0 + wl + 0.12; bw = 1.75; rows = d['rows']; vmax = max(r[1] for r in rows); tot = sum(r[1] for r in rows)
+    rh = [max(h_par(r[0], wl, fs), 0.2) + 0.08 for r in rows]
+    hd = LH(8.4) + 0.14; H = hd + sum(rh) + 0.3; fig, ax = canvas(H); top = H - 0.03
+    put(ax, x0, top - 0.8 * 8.4 / 72, d['head'], 8.4, color=NAVY, fontweight='bold')
+    y = top - hd; ax.plot([x0, W - 0.04], [y, y], color=NAVY, lw=1.1)
+    ax.plot([bx0, bx0], [y, y - sum(rh)], color=MUTED, lw=0.8)
+    for (lab, v, hl), h in zip(rows, rh):
+        yc = y - h / 2; c = ORANGE if hl else NAVY
+        hL = h_par(lab, wl, fs); d_par(ax, x0, yc + hL / 2, lab, wl, fs, color=c if hl else INK, weight='bold' if hl else 'normal')
+        w = bw * v / vmax
+        ax.add_patch(Rectangle((bx0, yc - 0.085), w, 0.17, fc=c, ec='none'))
+        put(ax, bx0 + w + 0.08, yc, 'Rp' + idn(v) + ' miliar', fs, va='center', color=INK, fontweight='bold')
+        put(ax, bx0 + w + 0.08 + tw('Rp' + idn(v) + ' miliar', fs, 'bold') + 0.07, yc, '(' + str(round(v / tot * 100)) + '% dari penurunan)', 7.4, va='center', color=MUTED)
+        y -= h; ax.plot([x0, W - 0.04], [y, y], color=GRID, lw=0.7)
+    put(ax, x0, y - 0.15, 'Jumlah kelima sumber: Rp' + idn(tot) + ' miliar. Batang jingga adalah biaya bersih pergantian merek.', 7.4, va='center', color=MUTED)
+    save(fig, 'bridge')
 
 # ---------- 9. SWOT: empat kuadran tanpa kartu ----------
 def swot():
@@ -379,7 +378,7 @@ def roadmap():
 def impact():
     H = 1.95; fig, ax0 = canvas(H)
     put(ax0, 0.06 * W, H - 0.15, 'SSSG (%)', 8.2, color=NAVY, fontweight='bold')
-    put(ax0, 0.5 * W, H - 0.15, 'Laba kotor dikurangi beban usaha, 9 bulan (Rp miliar)', 8.0, color=NAVY, fontweight='bold')
+    put(ax0, 0.5 * W, H - 0.15, 'Core operating profit, 9 bulan (Rp miliar)', 8.0, color=NAVY, fontweight='bold')
     ax = fig.add_axes([0.05, 0.14, 0.4, 0.7])
     xs = [0, 1, 2]; az = [8.8, -4.2, 2.4]; dy = [5.1, -7.6, -0.2]
     ax.axhline(0, color=MUTED, lw=0.8); ax.plot(xs, az, color=ORANGE, lw=2, marker='o', ms=5, zorder=4); ax.plot(xs, dy, color=NAVY, lw=2, marker='o', ms=5, zorder=4)

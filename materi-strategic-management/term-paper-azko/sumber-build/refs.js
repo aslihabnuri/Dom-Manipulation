@@ -102,6 +102,7 @@ const L = [
   ['hillman', 'Hillman et al.', 2009, `Hillman, A. J., Withers, M. C., & Collins, B. J. (2009). Resource dependence theory: A review. *Journal of Management, 35*(6), 1404–1427. https://doi.org/10.1177/0149206309343469`],
   ['cui', 'Cui et al.', 2011, `Cui, A. S., Calantone, R. J., & Griffith, D. A. (2011). Strategic change and termination of interfirm partnerships. *Strategic Management Journal, 32*(4), 402–423. https://doi.org/10.1002/smj.881`],
   ['dant', 'Dant & Gundlach', 1999, `Dant, R. P., & Gundlach, G. T. (1999). The challenge of autonomy and dependence in franchised channels of distribution. *Journal of Business Venturing, 14*(1), 35–67. https://doi.org/10.1016/S0883-9026(97)00096-7`],
+  ['barney95', 'Barney', 1995, `Barney, J. B. (1995). Looking inside for competitive advantage. *Academy of Management Executive, 9*(4), 49–61. https://doi.org/10.5465/ame.1995.9512032192`],
   ['barney', 'Barney', 1991, `Barney, J. (1991). Firm resources and sustained competitive advantage. *Journal of Management, 17*(1), 99–120. https://doi.org/10.1177/014920639101700108`],
   ['peteraf', 'Peteraf', 1993, `Peteraf, M. A. (1993). The cornerstones of competitive advantage: A resource-based view. *Strategic Management Journal, 14*(3), 179–191. https://doi.org/10.1002/smj.4250140303`],
   ['teece', 'Teece', 2007, `Teece, D. J. (2007). Explicating dynamic capabilities: The nature and microfoundations of (sustainable) enterprise performance. *Strategic Management Journal, 28*(13), 1319–1350. https://doi.org/10.1002/smj.640`],
