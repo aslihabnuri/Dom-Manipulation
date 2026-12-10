@@ -39,7 +39,7 @@ bg = bg * (1 - g[..., None] * 0.8) + glow * g[..., None] * 0.8
 
 # ---------- objects ----------
 def load_drink():
-    dk = Image.open(ROOT + "/story/RB_D.png").convert("RGBA"); dk = dk.crop(dk.getbbox())
+    dk = Image.open(ROOT + "/story/" + D.get("img", "RB_M2.png")).convert("RGBA"); dk = dk.crop(dk.getbbox())
     s = D["w"] / dk.width; dk = dk.resize((int(dk.width * s), int(dk.height * s)), Image.LANCZOS)
     return dk, dk.height - 1
 def load_ube():
@@ -57,6 +57,10 @@ for kind, cfg in (("ube", P["ube"]), ("can", P["can"])):
     sc = cfg["h"] / bottom; p = p.resize((int(p.width * sc), int(p.height * sc)), Image.LANCZOS)
     base = P["base"] + cfg.get("dy", 0)
     objs.append(dict(kind=kind, im=p, ox=int(cfg["cx"] - p.width / 2), oy=int(base - bottom * sc), base=base, glass=False))
+if "pile" in P:              # matcha powder mound + bamboo scoop lying on the table, in front
+    c = P["pile"]; p = Image.open(ROOT + "/story/RB_PILE.png").convert("RGBA"); p = p.crop(p.getbbox())
+    sc = c["w"] / p.width; p = p.resize((int(p.width * sc), int(p.height * sc)), Image.LANCZOS)
+    objs.append(dict(kind="pile", im=p, ox=int(c["cx"] - p.width / 2), oy=int(c["base"] - p.height + 1), base=c["base"], glass=False))
 
 # ---------- shadows ----------
 shadow = np.zeros((H, W), np.float32)
@@ -103,7 +107,7 @@ def self_ao(im, bot, depth=0.05, amount=0.22):
     a = np.asarray(im).astype(np.float32); h = a.shape[0]; r = np.arange(h, dtype=np.float32)
     f = 1 - amount * np.clip((r - (bot - h * depth)) / (h * depth), 0, 1)
     a[..., :3] *= f[:, None, None]; return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), "RGBA")
-order = ["drink"] + sorted(["ube", "can"], key=lambda k: k != P.get("back", "ube"))
+order = ["drink"] + sorted(["ube", "can"], key=lambda k: k != P.get("back", "ube")) + (["pile"] if "pile" in P else [])
 for kind in order:
     o = next(x for x in objs if x["kind"] == kind)
     im = o["im"] if o["glass"] else self_ao(o["im"], o["base"] - o["oy"])
@@ -124,37 +128,62 @@ def draw_c(s, fnt, cx, top, fill=INK, tr=0, stroke=0, key=None, stroke_fill=None
         box = (cx - w / 2 / K, top, cx + w / 2 / K, top + (b[3] - b[1]) / K)
     if key: boxes[key] = box
     return box
-T = L["type"]; cx = T.get("cx", W / 2)
-draw_c("12.12", F(ARG_D, T["eyebrow"]), cx, T["eyebrow_y"], tr=T.get("eyebrow_tr", 10), key="12.12")
-draw_c("MEGA", F(ARG_B, T["mega"]), cx, T["mega_y"], key="MEGA")
-draw_c("Sale", F(SCRIPT, T["sale"]), cx + T.get("sale_dx", 60), T["sale_y"], fill=tuple(T.get("sale_ink", INK)), stroke=T.get("sale_stroke", 5), key="Sale")
+def text_w(s, fnt, tr=0, stroke=0):
+    if tr: return (sum(fnt.getlength(c) for c in s) + tr * K * (len(s) - 1)) / K
+    b = fnt.getbbox(s, stroke_width=int(stroke * K)); return (b[2] - b[0]) / K
+def draw_at(s, fnt, top, cx=None, left=None, **kw):
+    """centred on cx, or left-aligned at `left` (design px)"""
+    if left is not None: cx = left + text_w(s, fnt, kw.get("tr", 0), kw.get("stroke", 0)) / 2
+    return draw_c(s, fnt, cx, top, **kw)
+
+# ---------- logo (top) ----------
+LG = L["logo"]; lg = logo_rgba(ROOT + "/assets/logo01.jpg"); lw = LG.get("w", 170)
+lg = lg.resize((int(lw * K), int(lg.height * lw * K / lg.width)), Image.LANCZOS)
+lx = LG["x"] if "x" in LG else LG.get("cx", W / 2) - lw / 2
+cv.alpha_composite(lg, (int(lx * K), int(LG["y"] * K))); boxes["logo"] = (lx, LG["y"], lx + lw, LG["y"] + lg.height / K)
+
+# ---------- headline ----------
+T = L["type"]; tx = T.get("x"); cx = T.get("cx", W / 2)
+pos = (lambda dx=0: dict(left=tx + dx)) if tx is not None else (lambda dx=0: dict(cx=cx + dx))
+draw_at("12.12", F(ARG_D, T["eyebrow"]), T["eyebrow_y"], tr=T.get("eyebrow_tr", 10), key="12.12", **pos())
+draw_at("MEGA", F(ARG_B, T["mega"]), T["mega_y"], key="MEGA", **pos())
+draw_at("Sale", F(SCRIPT, T["sale"]), T["sale_y"], fill=tuple(T.get("sale_ink", INK)), stroke=T.get("sale_stroke", 5), key="Sale", **pos(T.get("sale_dx", 60)))
 
 # ---------- offer ----------
-O = L["offer"]; y = O["y"]; cx = O.get("cx", W / 2)
+O = L["offer"]; y = O["y"]; ox_ = O.get("x"); cx = O.get("cx", W / 2)
 fd = F(COM_B, O["disc"]); pct, ph_ = vector_45pct(int(O["num"] * K), INK)
 bd = fd.getbbox("Disc up to"); bD = fd.getbbox("D")
-wd = (bd[2] - bd[0]) / K; wn = pct.width / K; gap = O.get("gap", 22); x0 = cx - (wd + gap + wn) / 2
-d = ImageDraw.Draw(cv); base_y = y * K + pct.height                       # shared baseline
-d.text((x0 * K - bd[0], base_y - bD[3]), "Disc up to", font=fd, fill=INK)
-cv.alpha_composite(pct, (int((x0 + wd + gap) * K), int(y * K)))
-boxes["offer"] = (x0, y, x0 + wd + gap + wn, y + pct.height / K)
+wd = (bd[2] - bd[0]) / K; wn = pct.width / K; d = ImageDraw.Draw(cv)
+if O.get("stack"):          # "Disc up to" on its own line, big 45% underneath, left-aligned
+    x0 = ox_; d.text((x0 * K - bd[0], y * K - bD[1]), "Disc up to", font=fd, fill=INK)
+    ny = y + (bD[3] - bD[1]) / K + O.get("line_gap", 18)
+    cv.alpha_composite(pct, (int(x0 * K), int(ny * K)))
+    boxes["disc"] = (x0, y, x0 + wd, y + (bd[3] - bD[1]) / K); boxes["45%"] = (x0, ny, x0 + wn, ny + pct.height / K)
+else:
+    gap = O.get("gap", 22); x0 = cx - (wd + gap + wn) / 2; base_y = y * K + pct.height     # shared baseline
+    d.text((x0 * K - bd[0], base_y - bD[3]), "Disc up to", font=fd, fill=INK)
+    cv.alpha_composite(pct, (int((x0 + wd + gap) * K), int(y * K)))
+    boxes["offer"] = (x0, y, x0 + wd + gap + wn, y + pct.height / K)
 fp = F(COM_B, O["pill_size"]); ih = O.get("icon_h", 26); items = [("truck", "Free ongkir"), ("ticket", "Voucher 15rb")]
 icons = [icon(k, ih, INK) for k, _ in items]; tws = [fp.getlength(t) / K for _, t in items]
-sep = O.get("sep", 40); inner = sum(i.width / K + 12 + t for i, t in zip(icons, tws)) + sep
-ph = O.get("pill_h", 70); pw = inner + 2 * O.get("pill_pad", 40); py = O["pill_y"]; px = cx - pw / 2
-lay = Image.new("RGBA", (int(pw * K * 3), int(ph * K * 3)), (0, 0, 0, 0))
-ImageDraw.Draw(lay).rounded_rectangle([3, 3, lay.width - 4, lay.height - 4], radius=lay.height / 2, outline=INK + (255,), width=int(O.get("stroke", 2.5) * K * 3))
-cv.alpha_composite(lay.resize((int(pw * K), int(ph * K)), Image.LANCZOS), (int(px * K), int(py * K)))
-x = px + O.get("pill_pad", 40); capb = fp.getbbox("H"); ch = (capb[3] - capb[1]) / K
-for (k, t), ic, tw_ in zip(items, icons, tws):
-    cv.alpha_composite(ic, (int(x * K), int((py + ph / 2 - ih / 2) * K)))
-    ImageDraw.Draw(cv).text(((x + ic.width / K + 12) * K, (py + ph / 2 - ch / 2) * K - capb[1]), t, font=fp, fill=INK)
-    x += ic.width / K + 12 + tw_ + sep
-boxes["pill"] = (px, py, px + pw, py + ph)
-lg = logo_rgba(ROOT + "/assets/logo01.jpg"); lw = L.get("logo_w", 170) * K
-lg = lg.resize((int(lw), int(lg.height * lw / lg.width)), Image.LANCZOS)
-cx = L.get("logo_cx", W / 2); cv.alpha_composite(lg, (int(cx * K - lg.width / 2), int(L["logo_y"] * K)))
-boxes["logo"] = (cx - lw / K / 2, L["logo_y"], cx + lw / K / 2, L["logo_y"] + lg.height / K)
+ph = O.get("pill_h", 70); pad = O.get("pill_pad", 40); capb = fp.getbbox("H"); ch = (capb[3] - capb[1]) / K
+def pill(px, py, pw, group):
+    lay = Image.new("RGBA", (int(pw * K * 3), int(ph * K * 3)), (0, 0, 0, 0))
+    ImageDraw.Draw(lay).rounded_rectangle([3, 3, lay.width - 4, lay.height - 4], radius=lay.height / 2, outline=INK + (255,), width=int(O.get("stroke", 2.5) * K * 3))
+    cv.alpha_composite(lay.resize((int(pw * K), int(ph * K)), Image.LANCZOS), (int(px * K), int(py * K)))
+    x = px + pad
+    for (k, t), ic, tw_ in group:
+        cv.alpha_composite(ic, (int(x * K), int((py + ph / 2 - ih / 2) * K)))
+        ImageDraw.Draw(cv).text(((x + ic.width / K + 12) * K, (py + ph / 2 - ch / 2) * K - capb[1]), t, font=fp, fill=INK)
+        x += ic.width / K + 12 + tw_ + O.get("sep", 40)
+rows = list(zip(items, icons, tws))
+if O.get("stack"):          # one pill per benefit, stacked, same width, left-aligned
+    pw = max(ic.width / K + 12 + t for _, ic, t in rows) + 2 * pad
+    for i, r in enumerate(rows):
+        py = O["pill_y"] + i * (ph + O.get("pill_gap", 14)); pill(ox_, py, pw, [r]); boxes["pill%d" % i] = (ox_, py, ox_ + pw, py + ph)
+else:
+    pw = sum(ic.width / K + 12 + t for _, ic, t in rows) + O.get("sep", 40) + 2 * pad; px = cx - pw / 2
+    pill(px, O["pill_y"], pw, rows); boxes["pill"] = (px, O["pill_y"], px + pw, O["pill_y"] + ph)
 print({k: tuple(round(v) for v in b) for k, b in boxes.items()})
 out = cv.convert("RGB").resize((W, H), Image.LANCZOS)
 for q in (94, 92, 90):

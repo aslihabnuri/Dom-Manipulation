@@ -8,6 +8,19 @@ File
   - `archive-v2-serif-script/`: Playfair dan Poppins, produk tanpa meja.
   - `archive-v1-window-light/`
 
+Revisi terbaru
+- Logo dipindah ke atas: tengah atas di 9:16 dan 2:3, kiri atas di 1:1.
+- Layout 1:1 dirombak:
+  - Semua teks rata kiri pada margin 80 px.
+  - "Disc up to" berada di baris sendiri, dengan "45%" besar di bawahnya.
+  - Benefit dipecah menjadi dua pill bertumpuk dengan teks 36 px.
+  - Minuman dan produk berada di kolom kanan, di atas meja.
+- Aksen matcha: daun teh dihapus karena terbaca sebagai "teh hijau", bukan matcha.
+  - Taburan bubuk matcha ditambahkan di atas foam minuman (edit GPT Image 2, `source/prompt_v3_drink_edit.txt`).
+  - Chashaku dan chasen yang melayang di hasil edit itu kemudian dihapus dari cut-out karena terlihat kaku.
+  - Gantinya, tumpukan bubuk matcha dengan chashaku tergeletak di meja, paling depan, diposisikan agar tidak menutupi label tin (`source/prompt_v3_matcha_pile.txt`).
+- Kredit kie.ai untuk revisi ini: 2 edit minuman, 2 tumpukan matcha, dan 2 remove-background, total sekitar 42. Saldo sekarang 4.381.
+
 Perubahan v3 (revisi: "font milik Nomukita" dan "packaging masih mengambang")
 - Font brand Nomukita:
   - All Round Gothic Bold dipakai untuk MEGA dan 45%. Font ini versi DEMO, jadi angka 4 dan tanda % digambar sebagai vektor.
@@ -31,5 +44,4 @@ Produk = mockup ASLI (tidak digambar ulang)
 - Pouch Ube 250 g (nomukita-ube-250g.png)
 - Tin Pure Matcha Uji 30 g (Drive: Mockup nomukita-Pure Matcha Uji_Can.png)
 
-Render ulang: `scripts/render_v3.sh`, dijalankan dari folder kerja yang berisi `compose_v3.py`, `ptools.py`, dan aset. Aset itu adalah RB_D.png, mockup, logo, dan font All Round Gothic. Font DEMO tidak di-commit.
-Tidak ada kredit kie.ai tambahan untuk v3. Saldo tetap 4.424.
+Render ulang: `scripts/render_v3.sh`, dijalankan dari folder kerja yang berisi `compose_v3.py`, `ptools.py`, dan aset. Aset itu adalah RB_M2.png (= source/v3-drink-cutout.png), RB_PILE.png (= source/v3-matcha-pile-cutout.png), mockup, logo, dan font All Round Gothic. Font DEMO tidak di-commit.
