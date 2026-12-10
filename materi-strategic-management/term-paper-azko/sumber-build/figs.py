@@ -111,7 +111,7 @@ def atext(ax, x, y, s, fs, **k):
 
 # ---------- 1. Kinerja 2019-2025: tiga panel kecil ----------
 def perf():
-    H = 1.78; fig, ax0 = canvas(H)
+    H = 1.62; fig, ax0 = canvas(H)
     yrs = ['2019', '2020', '2021', '2022', '2023', '2024', '2025']
     panels = [('Penjualan (Rp triliun)', [8.14, 7.41, 6.54, 6.76, 7.61, 8.58, 8.64], 2, 10.6),
               ('Net profit (Rp miliar)', [1030.1, 733.2, 704.4, 664.3, 763.5, 892.0, 668.7], 0, 1290),
@@ -129,6 +129,21 @@ def perf():
     ax0.add_patch(Rectangle((1.55, y - 0.04), 0.11, 0.09, fc=NAVY, ec='none')); put(ax0, 1.71, y - 0.03, 'Ace Hardware (2019–2024)', 7.6, color=INK)
     ax0.add_patch(Rectangle((3.55, y - 0.04), 0.11, 0.09, fc=ORANGE, ec='none')); put(ax0, 3.71, y - 0.03, 'AZKO (2025)', 7.6, color=INK)
     save(fig, 'perf')
+
+# ---------- 0. Indeks penjualan riil BI per triwulan ----------
+def bi():
+    H = 1.65; fig, ax0 = canvas(H); ax = fig.add_axes([0.07, 0.2, 0.92, 0.74])
+    vals = [-9.1, -6.1, -5.1, 3.1, 3.1, -3.4, -6.6, -6.8, -6.3, -7.4, -0.2, -2.2, -0.9, 0.8, -5.3]; q = ['I', 'II', 'III', 'IV'] * 3 + ['I', 'II', 'III']
+    xs = list(range(len(vals))); ax.bar(xs, vals, 0.62, color=NAVY, zorder=3)
+    for x, v in zip(xs, vals): atext(ax, x, v + (0.35 if v >= 0 else -0.35), idn(v), 7.4, ha='center', va='bottom' if v >= 0 else 'top', color=INK)
+    ax.axhline(0, color=INK, lw=0.7); ax.axvline(7.5, color=MUTED, lw=0.8, ls=(0, (4, 3)))
+    atext(ax, 7.7, 6.6, 'AZKO diluncurkan 1 Januari 2025', 7.6, ha='left', va='center', color=MUTED)
+    ax.set_xticks(xs); ax.set_xticklabels(q, fontsize=7.4, color=MUTED)
+    for c_, y in zip([1.5, 5.5, 9.5, 13.0], ['2023', '2024', '2025', '2026']): atext(ax, c_, -13.6, y, 8.0, ha='center', va='top', color=INK)
+    ax.set_ylim(-11.2, 7.6); ax.set_yticks([-10, -5, 0, 5]); ax.set_yticklabels(['−10', '−5', '0', '5'], fontsize=7.4, color=MUTED)
+    ax.set_ylabel('% yoy', fontsize=7.8, color=MUTED); ax.yaxis.grid(True, color=GRID, lw=0.6); ax.set_axisbelow(True)
+    for sp in ['top', 'right', 'left', 'bottom']: ax.spines[sp].set_visible(False)
+    ax.tick_params(axis='both', length=0); save(fig, 'bi')
 
 # ---------- 2. ABC: jalur dari A ke B melalui pertanyaan C ----------
 def abc():
@@ -270,7 +285,7 @@ def vrin():
     yl = y - 0.15; x = x0
     for v, lab in [(1, 'memenuhi'), (0.5, 'sebagian'), (0, 'tidak memenuhi')]:
         dot(x + 0.08, yl, v); put(ax, x + 0.21, yl, lab, 7.4, va='center', color=MUTED); x += 0.21 + tw(lab, 7.4) + 0.25
-    put(ax, W - 0.04, yl, 'V bernilai, R langka, I sulit ditiru, O terorganisasi', 7.4, ha='right', va='center', color=MUTED)
+    put(ax, W - 0.04, yl, 'V bernilai, R langka, I sulit ditiru, O organisasi siap memanfaatkan', 7.4, ha='right', va='center', color=MUTED)
     save(fig, 'vrin')
 
 # ---------- 7. Strategy diamond: belah ketupat sebelum dan sesudah ----------
@@ -348,9 +363,9 @@ def swot():
 # ---------- 10. Peta jalan 2027-2029 ----------
 def roadmap():
     d = D['roadmap']; fs = 7.7; x0 = 0.04; wn = 1.6; tx0 = 1.74; tw_ = 2.28; col = tw_ / 6; kx = tx0 + tw_ + 0.14; kw = W - kx - 0.04
-    rows = [max(h_par(r['name'], wn, fs, 'bold'), h_par(r['kpi'], kw, fs)) + 0.1 for r in d]
+    rows = [max(h_par(r['name'], wn, fs, 'bold') + LH(7.2), h_par(r['kpi'], kw, fs)) + 0.1 for r in d]
     hd = 0.42; H = hd + sum(rows) + 0.3; fig, ax = canvas(H); top = H - 0.03
-    put(ax, x0, top - 0.3, 'Program', 8.0, va='center', color=NAVY, fontweight='bold')
+    put(ax, x0, top - 0.3, 'Program dan penanggung jawab', 8.0, va='center', color=NAVY, fontweight='bold')
     put(ax, kx, top - 0.3, 'Ukuran keberhasilan', 8.0, va='center', color=NAVY, fontweight='bold')
     for i, yr in enumerate(['2027', '2028', '2029']):
         put(ax, tx0 + (2 * i + 1) * col, top - 0.11, yr, 8.2, ha='center', va='center', color=NAVY, fontweight='bold')
@@ -359,7 +374,7 @@ def roadmap():
     for i in range(7): ax.plot([tx0 + i * col] * 2, [ybot, y], color=GRID, lw=0.6 if i % 2 else 0.9, zorder=1)
     for r, rh in zip(d, rows):
         yc = y - rh / 2
-        hN = h_par(r['name'], wn, fs, 'bold'); d_par(ax, x0, yc + hN / 2, r['name'], wn, fs, color=INK, weight='bold')
+        hN = h_par(r['name'], wn, fs, 'bold') + LH(7.2); yy = d_par(ax, x0, yc + hN / 2, r['name'], wn, fs, color=INK, weight='bold'); put(ax, x0, yy - 0.8 * 7.2 / 72, r['own'], 7.2, color=MUTED, style='italic')
         for a, b, kind in r['bars']:
             ax.add_patch(FancyBboxPatch((tx0 + a * col + 0.03, yc - 0.075), (b - a) * col - 0.06, 0.15, boxstyle='round,pad=0,rounding_size=0.04',
                                         fc=NAVY if kind == 'full' else 'white', ec=NAVY, lw=0.9, hatch=None if kind == 'full' else '////', zorder=3))
@@ -376,7 +391,7 @@ def roadmap():
 
 # ---------- 11. Dampak: SSSG dan laba dari operasi ----------
 def impact():
-    H = 1.95; fig, ax0 = canvas(H)
+    H = 1.78; fig, ax0 = canvas(H)
     put(ax0, 0.06 * W, H - 0.15, 'SSSG (%)', 8.2, color=NAVY, fontweight='bold')
     put(ax0, 0.5 * W, H - 0.15, 'Core operating profit, 9 bulan (Rp miliar)', 8.0, color=NAVY, fontweight='bold')
     ax = fig.add_axes([0.05, 0.14, 0.4, 0.7])
@@ -397,7 +412,7 @@ def impact():
     ax2.set_xlim(-0.6, 2.6); ax2.set_ylim(0, 790); ax2.set_xticks(xs); ax2.set_xticklabels(['2024\n(Ace Hardware)', '2025\n(AZKO)', '2026\n(AZKO)'], fontsize=7.8, color=INK); ax2.set_yticks([])
     axstyle(ax2); save(fig, 'impact')
 
-ALL = ['perf', 'abc', 'pestel', 'forces', 'ilc', 'vrin', 'diamond', 'bridge', 'swot', 'roadmap', 'impact']
+ALL = ['bi', 'perf', 'abc', 'pestel', 'forces', 'ilc', 'vrin', 'diamond', 'bridge', 'swot', 'roadmap', 'impact']
 for w in (sys.argv[1:] or ALL): globals()[w]()
 try: DIM0 = json.load(open('figdim.json'))
 except Exception: DIM0 = {}

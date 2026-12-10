@@ -271,11 +271,11 @@
    ],
    [
     "S2.",
-    "Pengetahuan ritel dan pengadaan selama 29 tahun"
+    "Pengetahuan ritel dan pengadaan 29 tahun"
    ],
    [
     "S3.",
-    "52 merek produk sendiri (sekitar 75% penjualan)"
+    "52 merek produk sendiri (75% penjualan)"
    ],
    [
     "S4.",
@@ -285,11 +285,11 @@
   "W": [
    [
     "W1.",
-    "Merek toko AZKO baru berumur dua tahun dan belum menjadi pembeda"
+    "Merek toko AZKO belum menjadi pembeda"
    ],
    [
     "W2.",
-    "Format toko besar dengan fixed cost tinggi untuk sewa dan karyawan"
+    "Format toko besar dengan fixed cost tinggi"
    ],
    [
     "W3.",
@@ -297,17 +297,17 @@
    ],
    [
     "W4.",
-    "Organisasi lebih diarahkan untuk menambah toko daripada membangun merek"
+    "Organisasi lebih mengejar jumlah toko daripada merek"
    ]
   ],
   "O": [
    [
     "O1.",
-    "Kebebasan menentukan format toko, pemasok dan harga"
+    "Bebas menentukan format toko, pemasok dan harga"
    ],
    [
     "O2.",
-    "Kota lapis kedua dan ketiga; luar Jawa 39% penjualan"
+    "Luar Jawa menyumbang 39% penjualan"
    ],
    [
     "O3.",
@@ -348,7 +348,8 @@
      "light"
     ]
    ],
-   "kpi": "Iklan minimal 1,5% dari penjualan; indeks merek AZKO di atas Ace Hardware"
+   "kpi": "Iklan minimal 1,5% dari penjualan; indeks merek AZKO di atas Ace Hardware",
+   "own": "Direktur pemasaran"
   },
   {
    "name": "2. Pertahanan wilayah sekitar toko Ace Hardware",
@@ -359,7 +360,8 @@
      "full"
     ]
    ],
-   "kpi": "SSSG toko terdampak maksimal 1 poin di bawah wilayahnya"
+   "kpi": "SSSG toko terdampak maksimal 1 poin di bawah wilayahnya",
+   "own": "Direktur operasional"
   },
   {
    "name": "3. Disiplin penambahan toko",
@@ -371,7 +373,8 @@
     ]
    ],
    "gate": 4,
-   "kpi": "25–30 toko baru per tahun; penjualan per toko minimal Rp32,6 miliar"
+   "kpi": "25–30 toko baru per tahun; penjualan per toko minimal Rp32,6 miliar",
+   "own": "Direktur pengembangan usaha"
   },
   {
    "name": "4. Uji format toko",
@@ -388,7 +391,8 @@
     ]
    ],
    "gate": 4,
-   "kpi": "Penjualan per meter persegi toko uji di atas rata-rata jaringan"
+   "kpi": "Penjualan per meter persegi toko uji di atas rata-rata jaringan",
+   "own": "Tim khusus di bawah direktur utama"
   },
   {
    "name": "5. Margin dan pengadaan",
@@ -399,7 +403,8 @@
      "full"
     ]
    ],
-   "kpi": "Gross margin minimal 48%; operating expense maksimal 39% dari penjualan"
+   "kpi": "Gross margin minimal 48%; operating expense maksimal 39% dari penjualan",
+   "own": "Direktur keuangan dan pengadaan"
   }
  ]
 }

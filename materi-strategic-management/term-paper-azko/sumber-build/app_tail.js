@@ -49,7 +49,7 @@ at({
     ['4. Uji format toko', 'Tim khusus di bawah direktur utama', 'Toko uji dengan luas 1.500–2.000 m² pada 2028', 'Penjualan toko besar di sekitarnya berkurang ([[dekimpe23]]); perluasan dihentikan bila target tidak tercapai'],
     ['5. Margin dan pengadaan', 'Direktur keuangan dan direktur pengadaan', 'Hedging, penambahan pemasok, merek produk sendiri kelas premium', 'Rupiah melemah; harga tidak dinaikkan melebihi pesaing sekelas'],
   ],
-  source: 'Sumber: rancangan penulis berdasarkan Gambar 10.',
+  source: 'Sumber: rancangan penulis berdasarkan Gambar 11.',
 });
 
 module.exports = { META, EXEC, KEYWORDS, B, APP };

@@ -2,14 +2,28 @@ const fs = require('fs');
 const D = require('docx');
 const { Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell, ImageRun, Footer, AlignmentType, WidthType, BorderStyle, ShadingType, PageNumber, NumberFormat, TabStopType, LeaderType, VerticalAlign, SectionType, LevelFormat } = D;
 const REFS = require('./refs.js');
-const { META, EXEC, KEYWORDS, B, APP } = require('./content.js');
+const { META, EXEC, KEYWORDS, B: B0, APP } = require('./content.js');
+// Gambar yang tidak muat di sisa halaman boleh "mengambang": paragraf sesudahnya naik lebih dahulu (delay.json diisi tune.py).
+const DELAY = fs.existsSync('delay.json') ? JSON.parse(fs.readFileSync('delay.json', 'utf8')) : {};
+function reorder(blocks) {
+  const out = []; let pending = [];
+  for (const b of blocks) {
+    if (['h1', 'h2', 'fig', 'table'].includes(b.t)) { for (const q of pending) out.push(q.b); pending = []; }
+    if (b.t === 'fig') { const d = DELAY[b.caption.match(/^(Gambar \d+)\./)[1]] || 0; if (d > 0) { pending.push({ b, left: d }); continue; } }
+    out.push(b);
+    if (b.t === 'p' || b.t === 'ol') { for (const q of pending) q.left--; for (const q of pending.filter(q => q.left <= 0)) out.push(q.b); pending = pending.filter(q => q.left > 0); }
+  }
+  for (const q of pending) out.push(q.b);
+  return out;
+}
+const B = reorder(B0);
 const PAGES = fs.existsSync('pages.json') ? JSON.parse(fs.readFileSync('pages.json', 'utf8')) : {};
 const FONT = 'Times New Roman';
 const cm = v => Math.round(v * 567);
 const TW = 8845; // lebar teks: A4 dikurangi margin kiri 3,0 cm dan kanan 2,4 cm
 const NAVY = '1F3864', CAPCOL = '44546A';
 const used = new Set();
-const ABBR = { 'PT Aspirasi Hidup Indonesia Tbk': 'AHI', 'PT Mitra Adiperkasa Tbk': 'MAP' }; const abSeen = new Set();
+const ABBR = { 'PT Aspirasi Hidup Indonesia Tbk': 'AHI', 'PT Mitra Adiperkasa Tbk': 'MAP', 'PT Daya Intiguna Yasa Tbk': 'MDIY', 'Kementerian Keuangan Republik Indonesia': 'Kemenkeu', 'Kementerian Perdagangan Republik Indonesia': 'Kemendag', 'Kementerian Komunikasi dan Informatika Republik Indonesia': 'Kominfo', 'Kementerian Ketenagakerjaan Republik Indonesia': 'Kemnaker' }; const abSeen = new Set();
 
 function cite(text) {
   text = text.replace(/\[\[(\w+?)(_n)?(?::([^\]]+))?\]\]/g, (m, k, n) => {
