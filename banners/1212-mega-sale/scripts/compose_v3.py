@@ -57,11 +57,19 @@ for kind, cfg in (("ube", P["ube"]), ("can", P["can"])):
     sc = cfg["h"] / bottom; p = p.resize((int(p.width * sc), int(p.height * sc)), Image.LANCZOS)
     base = P["base"] + cfg.get("dy", 0)
     objs.append(dict(kind=kind, im=p, ox=int(cfg["cx"] - p.width / 2), oy=int(base - bottom * sc), base=base, glass=False))
-if "pile" in P:              # matcha powder mound on the table, in front
-    c = P["pile"]; p = Image.open(ROOT + "/story/" + c.get("img", "RB_PILE2.png")).convert("RGBA"); p = p.crop(p.getbbox())
-    sc = c["w"] / p.width; p = p.resize((int(p.width * sc), int(p.height * sc)), Image.LANCZOS)
-    objs.append(dict(kind="pile", im=p, ox=int(c["cx"] - p.width / 2), oy=int(c["base"] - p.height + 1), base=c["base"], glass=False))
+for n, c in enumerate(P.get("fx", [P["pile"]] if "pile" in P else [])):
+    # matcha powder elements; layer: "floor" (part of the table, under every shadow), "behind" (behind the glass), "front"
+    p = Image.open(ROOT + "/story/" + c.get("img", "RB_PILE2.png")).convert("RGBA"); p = p.crop(p.getbbox())
+    if c.get("flip"): p = p.transpose(Image.FLIP_LEFT_RIGHT)
+    sc = c["w"] / p.width; p = p.resize((int(p.width * sc), max(1, int(p.height * sc * c.get("sy", 1)))), Image.LANCZOS)
+    objs.append(dict(kind="fx%d" % n, im=p, ox=int(c["cx"] - p.width / 2), oy=int(c["base"] - p.height + 1), base=c["base"], glass=False,
+                     layer=c.get("layer", "front"), shadow_k=c.get("shadow_k", 1.0), cast_k=c.get("cast_k", 1.0), op=c.get("op", 1.0)))
 
+for o in objs:
+    if o.get("layer") == "floor":
+        a = np.asarray(o["im"]).astype(np.float32); al = a[..., 3:] / 255 * o["op"]
+        x0, y0 = o["ox"], o["oy"]; h, w = al.shape[:2]
+        sub = bg[y0:y0 + h, x0:x0 + w]; bg[y0:y0 + h, x0:x0 + w] = sub * (1 - al) + a[..., :3] * al
 # ---------- shadows ----------
 shadow = np.zeros((H, W), np.float32)
 def put(m, ox, oy, op):
@@ -72,10 +80,10 @@ def put(m, ox, oy, op):
     sub = m[y0 - oy:y1 - oy, x0 - ox:x1 - ox] * op
     shadow[y0:y1, x0:x1] = 1 - (1 - shadow[y0:y1, x0:x1]) * (1 - sub)
 S = L.get("shadow", {}); shear = S.get("shear", 0.55); sq = S.get("squash", 0.16)
-for o in objs:
+for o in [x for x in objs if x.get("layer") != "floor"]:
     a = np.asarray(o["im"])[..., 3].astype(np.float32) / 255; h, w = a.shape
     bot = o["base"] - o["oy"]                       # base row inside the object image
-    k = S.get("glass_k", 0.8) if o["glass"] else 1.0                  # clear glass casts a lighter shadow
+    k = (S.get("glass_k", 0.8) if o["glass"] else 1.0) * o.get("shadow_k", 1.0)                  # clear glass casts a lighter shadow
     pad = 60
     # 1) contact: the lowest band of the silhouette, pushed down 2 px, tight blur
     band = a.copy(); band[:max(0, int(bot - h * 0.06))] = 0; band[int(bot) + 1:] = 0
@@ -96,7 +104,7 @@ for o in objs:
     fade = np.linspace(0.25, 1.0, hs)[:, None]; cast *= fade
     big2 = np.zeros((hs + 2 * pad, w + off + 2 * pad), np.float32); big2[pad:pad + hs, pad:pad + w + off] = cast
     big2 = cv2.GaussianBlur(big2, (0, 0), S.get("cast_blur", 7))
-    put(big2, o["ox"] - pad, int(o["base"]) - hs + 2 - pad, S.get("cast", 0.30) * k)
+    put(big2, o["ox"] - pad, int(o["base"]) - hs + 2 - pad, S.get("cast", 0.30) * k * o.get("cast_k", 1.0))
 shadow *= np.clip((yy - hy + 4) / 8, 0, 1)        # shadows live on the table only
 bg = bg * (1 - shadow[..., None]) + SHADOW * shadow[..., None]
 cv = Image.fromarray(np.clip(bg, 0, 255).astype(np.uint8)).resize((W * K, H * K), Image.LANCZOS).convert("RGBA")
@@ -107,7 +115,9 @@ def self_ao(im, bot, depth=0.05, amount=0.22):
     a = np.asarray(im).astype(np.float32); h = a.shape[0]; r = np.arange(h, dtype=np.float32)
     f = 1 - amount * np.clip((r - (bot - h * depth)) / (h * depth), 0, 1)
     a[..., :3] *= f[:, None, None]; return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), "RGBA")
-order = ["drink"] + sorted(["ube", "can"], key=lambda k: k != P.get("back", "ube")) + (["pile"] if "pile" in P else [])
+fx = [o["kind"] for o in objs if o["kind"].startswith("fx")]
+lay = lambda name: [k for k in fx if next(o for o in objs if o["kind"] == k)["layer"] == name]
+order = lay("behind") + ["drink"] + sorted(["ube", "can"], key=lambda k: k != P.get("back", "ube")) + lay("front")
 for kind in order:
     o = next(x for x in objs if x["kind"] == kind)
     im = o["im"] if o["glass"] else self_ao(o["im"], o["base"] - o["oy"])

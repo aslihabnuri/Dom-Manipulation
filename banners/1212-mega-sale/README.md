@@ -18,9 +18,12 @@ Revisi terbaru
 - Aksen matcha: daun teh dihapus karena terbaca sebagai "teh hijau", bukan matcha.
   - Taburan bubuk matcha ditambahkan di atas foam minuman (edit GPT Image 2, `source/prompt_v3_drink_edit.txt`).
   - Chashaku dan chasen yang melayang di hasil edit itu kemudian dihapus dari cut-out karena terlihat kaku.
-  - Gantinya, tumpukan bubuk matcha (tanpa sendok) di meja, paling depan, di antara pouch dan tin (`source/prompt_v3_matcha_powder.txt`).
-    Versi dengan chashaku sempat dicoba, lalu ditolak karena sendoknya terlihat aneh.
-- Kredit kie.ai untuk revisi ini: 2 edit minuman, 4 tumpukan matcha, dan 3 remove-background, total sekitar 63.
+  - Gantinya, semburan bubuk matcha (splash ala foto high-speed) di belakang gelas. Semburan ini berasal dari bagian belakang meja dan membingkai gelas di kedua sisi, tanpa menutupi produk atau teks (`source/prompt_v3_matcha_splash.txt`).
+  - Yang sudah dicoba lalu ditolak:
+    - Tumpukan bubuk dengan chashaku, karena sendoknya terlihat aneh.
+    - Tumpukan bubuk polos, karena kurang menarik.
+    - Sapuan swoosh di meja, karena terlihat seperti tumpahan.
+- Kredit kie.ai untuk semua revisi aksen matcha: sekitar 87.
 
 Perubahan v3 (revisi: "font milik Nomukita" dan "packaging masih mengambang")
 - Font brand Nomukita:
@@ -45,4 +48,4 @@ Produk = mockup ASLI (tidak digambar ulang)
 - Pouch Ube 250 g (nomukita-ube-250g.png)
 - Tin Pure Matcha Uji 30 g (Drive: Mockup nomukita-Pure Matcha Uji_Can.png)
 
-Render ulang: `scripts/render_v3.sh`, dijalankan dari folder kerja yang berisi `compose_v3.py`, `ptools.py`, dan aset. Aset itu adalah RB_M2.png (= source/v3-drink-cutout.png), RB_PILE2.png (= source/v3-matcha-powder-cutout.png), mockup, logo, dan font All Round Gothic. Font DEMO tidak di-commit.
+Render ulang: `scripts/render_v3.sh`, dijalankan dari folder kerja yang berisi `compose_v3.py`, `ptools.py`, dan aset. Aset itu adalah RB_M2.png (= source/v3-drink-cutout.png), RB_FX_SP_.png (= source/v3-matcha-splash-cutout.png), mockup, logo, dan font All Round Gothic. Font DEMO tidak di-commit.
