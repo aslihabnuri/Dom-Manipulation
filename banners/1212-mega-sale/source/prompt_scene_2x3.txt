@@ -1,0 +1,11 @@
+Vertical 2:3 high-end lifestyle product photograph in exactly the style, light and mood of Image 1: strong natural window sunlight from the upper left casting soft diagonal window and leaf shadows on a plain warm grey wall, a white stone tabletop, crisp realistic photography, shallow depth of field, calm and premium.
+
+WALL: plain warm mid-grey with a very slight lavender tint, darker in the upper part and on the right, with a soft band of sunlight; completely plain, nothing hanging on it.
+
+HERO (centre-left): a thick wooden serving board lying diagonally on the table (like Image 1), occupying x 2-64 percent, y 70-97 percent. On it, a short wide clear glass tumbler (like the glass in Image 1, NO logo, NO text) at x 24-52 percent, y 62-89 percent, filled with ICED UBE MATCHA LATTE in clean layers: vivid deep-violet ube at the bottom, creamy white milk with large clear ice cubes in the middle, vivid jade-green matcha on top, condensation droplets on the glass. Next to it on the board: a small wooden spoon heaped with bright green matcha powder (left), a little scattered matcha powder, one round slice of purple yam (ube) with deep violet flesh. A couple of clear ice cubes on the table in front.
+
+PRODUCTS (right): the two white stand-up zip pouches from Image 2 (Ube) and Image 3 (Matcha Latte), standing upright on the tabletop side by side behind the board, fronts facing the camera, EXACTLY THE SAME SIZE, each 21 percent of the frame width, Ube at x 56-77 percent, Matcha Latte at x 78-99 percent, bottoms on the table at y 80 percent. Keep their print exactly as in Images 2 and 3. Soft contact shadows on the table, lit by the same window light.
+
+The lower-left corner of the table (x 0-34 percent, y 88-100 percent) falls into soft shadow.
+EMPTY AREA: the wall above the glass, x 6-94 percent, y 2-58 percent, must be plain wall with only soft light and shadow (reserved for typography).
+DO NOT: add any text, letters, numbers, logos, extra products, people or hands.
