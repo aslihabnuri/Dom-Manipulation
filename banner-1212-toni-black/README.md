@@ -6,7 +6,8 @@ Model: the same man as the Payday November banner. Layout after "FALKE Underwear
 type on the body's axis, brand on the thighs); photo grade after "Banner 9.9" (colour, neutral grey paper, warm skin).
 
 ## Files
-- `final/banner_1212_toni_black_1080x1620.{jpg,png}` and `final/banner_1212_toni_black_2160x3240.{jpg,png}`
+- `final/banner_1212_toni_black_1080x1620.jpg` (0.8 MB) and `final/banner_1212_toni_black_2160x3240.jpg` (under 1.9 MB):
+  JPEG 4:4:4, highest quality that stays under the 2 MB limit (PNG dropped: 2.4 MB and 8.7 MB).
 - `final/photo_generated.jpg`: tb1212i (edit of tb1212h: T-shirt removed, crop/pose/briefs/light kept), `final/cutout.png`.
 - `prompts/p1212_v9_edit.txt` (final edit), `prompts/p1212_v8.txt` (the photo it edits); the others are earlier attempts.
 
