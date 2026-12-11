@@ -23,7 +23,8 @@ def ink(t, f, trk=0, feat=None):
     for ch in t: d.text((x, f.size // 2), ch, font=f, fill=255, features=feat); x += d.textlength(ch, font=f, features=feat) + trk
     a = np.asarray(im) > 100; ys = np.where(a.any(1))[0]; xs = np.where(a.any(0))[0]
     return xs.min() - f.size // 2, ys.min() - f.size // 2, xs.max() - xs.min() + 1, ys.max() - ys.min() + 1
-def draw(d, t, f, x, ytop, trk=0, fill=C, feat=None):
+def draw(d, t, f, x, ytop, trk=0, fill=None, feat=None):
+    fill = fill or C
     dx, dy, w, h = ink(t, f, trk, feat); xx = x - dx
     for ch in t: d.text((xx, ytop - dy), ch, font=f, fill=fill, features=feat); xx += d.textlength(ch, font=f, features=feat) + trk
     return w, h
@@ -31,28 +32,44 @@ def track_to(t, f, width, feat=None):
     """Tracking that makes the ink of t exactly `width` wide."""
     w0 = ink(t, f, 0, feat)[2]; return (width - w0) / max(1, len(t) - 1)
 
-def even_backdrop(cv, sub):
-    """Lift the studio fall-off on the left so the type reads evenly. Only columns left of the man change: each is
-    multiplied in linear light (all three channels alike, so hue, grain and paper texture are kept) up to the level of
-    the backdrop next to him."""
-    from scipy.ndimage import uniform_filter1d
+INK = os.environ.get("TB_INK", "white")  # white type as in Banner 9.9 and the FALKE reference; "charcoal" for light paper
+if INK == "white": C = (255, 255, 255)
+
+def even_backdrop(cv, sub, k=1, M=65, clear=40):
+    """Even the paper behind the type. The studio light falls off toward the top, bottom and left, so the type column
+    would sit on anything from L 93 to L 167. A smooth light-falloff field is applied to the WHOLE picture (in linear
+    light, all channels alike): per row it brings the paper in the type column to one level (Y 0.17 for white type,
+    >= 4.5:1 against #FFFFFF; Y 0.36 for charcoal), and across the width it fades to no change at the middle of the
+    man. Because the field is smooth and ignores his outline, it reads as the key light falling off to the left and
+    leaves no halo or step around him."""
+    from scipy.ndimage import gaussian_filter1d
     a = np.asarray(cv.convert("RGB")).astype(np.float32) / 255
     lin = np.where(a <= 0.04045, a / 12.92, ((a + 0.055) / 1.055) ** 2.4)
     Y = lin @ np.array([0.2126, 0.7152, 0.0722], np.float32)
-    x0 = int(np.where(sub.any(0))[0].min()) - 8
-    col = uniform_filter1d(np.median(Y[:, :x0], axis=0), 41, mode="nearest")
-    tgt = np.median(Y[:, x0 - 20:x0]); gain = np.ones(Y.shape[1], np.float32)
-    gain[:x0] = np.maximum(1.0, tgt / np.maximum(col, 1e-4))
-    out = np.clip(lin * gain[None, :, None], 0, 1)
+    H, W = Y.shape; xs_ = np.where(sub.any(0))[0]; x_in = int(np.percentile(np.where(sub)[1], 5)) - clear * k
+    x_mid = int(np.median(np.where(sub)[1]))
+    colY = np.median(Y[:, M * k:max(M * k + 10, x_in)], axis=1)
+    colY = gaussian_filter1d(colY, 90 * k, mode="nearest")
+    tgt = 0.17 if INK == "white" else 0.36
+    gy = np.clip(tgt / np.maximum(colY, 1e-4), 0.55, 1.6)
+    u = np.clip((np.arange(W) - x_in) / max(1, x_mid - x_in), 0, 1); w = 1 - u * u * (3 - 2 * u)   # smoothstep
+    gain = 1 + (gy[:, None] - 1) * w[None, :]
+    out = np.clip(lin * gain[..., None], 0, 1)
     srgb = np.where(out <= 0.0031308, out * 12.92, 1.055 * out ** (1 / 2.4) - 0.055)
     return Image.fromarray((srgb * 255 + 0.5).astype(np.uint8)).convert("RGBA")
+
+def ink_icon(ic):
+    """badges.py draws a charcoal disc with a white line icon; for white type the disc is white and the line charcoal."""
+    if INK != "white": return ic
+    a = np.asarray(ic).astype(np.int32); a[..., :3] = np.clip(295 - a[..., :3], 0, 255)
+    return Image.fromarray(a.astype(np.uint8), "RGBA")
 
 def build(photo, cutout, out, k=1, W=1080, H=1620, M=65, clear=40):
     g = lambda v: int(round(v * k)); W, H, M = W * k, H * k, M * k
     cv = Image.open(photo).convert("RGB").resize((W, H), Image.LANCZOS).convert("RGBA")
     sub = np.asarray(Image.open(cutout).split()[3].resize((W, H), Image.LANCZOS)) > 128
     halo = binary_dilation(sub, iterations=g(clear))
-    cv = even_backdrop(cv, sub)
+    cv = even_backdrop(cv, sub, k, M // k, clear)
     def free(x0, y0, x1, y1): return not halo[max(0, int(y0)):int(y1), max(0, int(x0)):int(x1)].any()
     ys, xs = np.where(sub); head = ys.min()
     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
@@ -64,47 +81,49 @@ def build(photo, cutout, out, k=1, W=1080, H=1620, M=65, clear=40):
     bi = g(54); fb = font(ARB, g(25)); tb = 0.08 * fb.size; lh = ink("H", fb)[3]; lead = int(lh * 0.6); gap = g(14); pitch = bi + g(20)
     rows = ((badges.truck, ["FREE ONGKIR"]), (badges.ticket, ["VOUCHER", "NEW BUYER 5K"]))
     by = H - M - (pitch + bi)
-    # headline: 12.12 as wide as the clear column at the top, MEGA SALE tracked to the same measure
-    ht = max(M, head)  # the headline starts on the line of his head: the band above is shared headroom
-    cw_top = colw(ht, ht + g(260))
-    for sz in range(g(300), g(40), -g(2)):
-        fd = font(MED, sz); dw, dh = ink("12.12", fd, 0, TNUM)[2:]
-        if dw <= cw_top: break
-    fm = font(BLD, g(34)); tm = track_to("MEGA SALE", fm, dw); mh = ink("MEGA SALE", fm, tm)[3]
-    inner = int(mh * 1.0); hb = dh + inner + mh
-    # offer: 45 in Black at the full column width, % at 0.5x set as a superior, SAVE UP TO tracked to the block
-    fk = font(BLD, g(34)); kh = ink("SAVE UP TO", fk)[3]
-    top_free, bot_free = ht + hb, by
-    best = None
-    for sz in range(g(700), g(100), -g(4)):
-        fn_ = font(BLK, sz); tn = -0.03 * sz; n_w, nh = ink("45", fn_, tn)[2:]
-        fp = font(BLK, sz * 0.46); pw, ph = ink("%", fp)[2:]; pg = int(sz * 0.04)
-        bw_ = n_w + pg + pw; blk = kh + inner + nh
-        oy = (top_free + bot_free) // 2 - blk // 2
-        gap_v = oy - top_free
-        if gap_v < 2 * inner or bw_ > colw(oy, oy + blk): continue
-        if free(M, oy, M + bw_, oy + blk): best = (fn_, tn, n_w, nh, fp, pw, ph, pg, bw_, oy); break
-    fn_, tn, n_w, nh, fp, pw, ph, pg, bw_, oy = best
-    tk = track_to("SAVE UP TO", fk, bw_)
-    draw(d, "SAVE UP TO", fk, M, oy, tk)
-    ny = oy + kh + inner
-    draw(d, "45", fn_, M, ny, tn); draw(d, "%", fp, M + n_w + pg, ny)
-    if not free(M, ht, M + dw, ht + hb): print("WARN headline near the man")
+    # logo top-left as in Banner 9.9; it opens the column
+    lg = make_logo(C, 8 * k); lw = g(250); lg = lg.resize((lw, int(lg.height * lw / lg.width)), Image.LANCZOS)
+    lay.paste(lg, (M, M), lg); lgb = M + lg.height
+    # four groups down the left column (logo, headline, offer, badges) with three EQUAL gaps: one rhythm, no cluster
+    # and no single hole. Sizes depend on the clear width at each height, so solve by fixed-point iteration.
+    fm = font(BLD, g(34)); fk = font(BLD, g(34)); kh = ink("SAVE UP TO", fk)[3]; mh = ink("MEGA SALE", fm)[3]
+    inner = int(mh * 1.0)
+    def headline(y, cap=None):
+        for sz in range(g(300), g(40), -g(2)):
+            f = font(MED, sz); w_, h_ = ink("12.12", f, 0, TNUM)[2:]
+            if (cap is None or h_ <= cap) and w_ <= colw(y, y + h_ + inner + mh) and free(M, y, M + w_, y + h_ + inner + mh):
+                return f, w_, h_
+    def offer(y):
+        for sz in range(g(700), g(100), -g(4)):
+            f = font(BLK, sz); tn_ = -0.03 * sz; n_w_, nh_ = ink("45", f, tn_)[2:]
+            fp_ = font(BLK, sz * 0.46); pw_ = ink("%", fp_)[2]; pg_ = int(sz * 0.04); bw2 = n_w_ + pg_ + pw_
+            blk_ = kh + inner + nh_
+            if bw2 <= colw(y, y + blk_) and free(M, y, M + bw2, y + blk_): return f, tn_, n_w_, nh_, fp_, pg_, bw2, blk_
+    ht = lgb + g(200); oy = ht + g(400)
+    for _ in range(8):
+        fn_, tn, n_w, nh, fp, pg, bw_, blk = offer(oy)
+        fd, dw, dh = headline(ht, cap=0.68 * nh)          # the offer stays the dominant figure
+        hb = dh + inner + mh
+        gp = (by - lgb - hb - blk) // 3
+        ht, oy = lgb + gp, lgb + gp + hb + gp
+    tm = track_to("MEGA SALE", fm, dw)
     draw(d, "12.12", fd, M, ht, 0, C, TNUM); draw(d, "MEGA SALE", fm, M, ht + dh + inner, tm)
-    lg = make_logo(C, 8 * k); lw = g(210); lg = lg.resize((lw, int(lg.height * lw / lg.width)), Image.LANCZOS)
-    lay.paste(lg, (W - M - lw, M), lg)
+    tk = track_to("SAVE UP TO", fk, bw_)
+    draw(d, "SAVE UP TO", fk, M, oy, tk); ny = oy + kh + inner
+    draw(d, "45", fn_, M, ny, tn); draw(d, "%", fp, M + n_w + pg, ny)
+    top_free = lgb
     for i, (icon, labs) in enumerate(rows):
-        ic = icon(bi); yy = by + i * pitch; lay.paste(ic, (M, yy), ic)
+        ic = ink_icon(icon(bi)); yy = by + i * pitch; lay.paste(ic, (M, yy), ic)
         tot = lh * len(labs) + lead * (len(labs) - 1)
         for j, t in enumerate(labs): draw(d, t, fb, M + bi + gap, yy + (bi - tot) / 2 + j * (lh + lead), tb)
     bw = bi + gap + max(ink(t, fb, tb)[2] for _, l in rows for t in l)
-    print(f"gaps: headline->offer {oy - top_free}, offer->badges {by - (ny + nh)} | column top {cw_top}")
+    print(f"gaps: logo->headline {ht - lgb}, headline->offer {oy - ht - hb}, offer->badges {by - oy - blk}")
     nw = bw_
     hit = int(((np.asarray(lay.split()[3]) > 40) & halo).sum())
     L = np.asarray(cv.convert("L")).astype(np.float32) / 255; lin = np.where(L <= 0.04045, L / 12.92, ((L + 0.055) / 1.055) ** 2.4)
-    m = np.asarray(lay.split()[3]) > 128; cr = (np.percentile(lin[m], 5) + 0.05) / 0.0712
+    m = np.asarray(lay.split()[3]) > 128; cr = (1.05 / (np.percentile(lin[m], 95) + 0.05)) if INK == "white" else (np.percentile(lin[m], 5) + 0.05) / 0.0712
     cv.alpha_composite(lay)
-    print(f"{out}: head y {head}, man x {xs.min()}-{xs.max()} | 12.12 {fd.size} {dw}x{dh} | 45% {fn_.size} {nw}x{nh} at y {oy} | badges {bw}x{pitch + bi} | near man {hit} | charcoal CR worst {cr:.1f}:1")
+    print(f"{out}: head y {head}, man x {xs.min()}-{xs.max()} | 12.12 {fd.size} {dw}x{dh} | 45% {fn_.size} {nw}x{nh} at y {oy} | badges {bw}x{pitch + bi} | near man {hit} | {INK} CR worst {cr:.1f}:1")
     (cv.convert("RGB").save(out, quality=92, optimize=True, progressive=True) if out.endswith(".jpg") else cv.convert("RGB").save(out))
     return cv
 
