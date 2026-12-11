@@ -1,31 +1,29 @@
 # Toni Black 12.12 Mega Sale banner
 
 Copy (as briefed): 12.12 Mega Sale; Save up to 45%; Free ongkir; Voucher new buyer 5K.
-Products: Crewneck (Drive folder "Crewneck") and the black Boxer Brief (Drive folder "Boxer dewasa").
+Product: the black Boxer Brief (Drive folder "Boxer dewasa"), worn bare-chested as in the reference (the Crewneck was dropped on the brief).
 Model: the same man as the Payday November banner. Layout after "FALKE Underwear.jpeg" (tight centred torso crop,
 type on the body's axis, brand on the thighs); photo grade after "Banner 9.9" (colour, neutral grey paper, warm skin).
 
 ## Files
 - `final/banner_1212_toni_black_1080x1620.{jpg,png}` and `final/banner_1212_toni_black_2160x3240.{jpg,png}`
-- `final/photo_generated.jpg`: Nano Banana Pro output (tb1212h), `final/cutout.png`: its rembg cutout.
-- `prompts/p1212_v8.txt`: the prompt for the final photo; the others are earlier attempts.
+- `final/photo_generated.jpg`: tb1212i (edit of tb1212h: T-shirt removed, crop/pose/briefs/light kept), `final/cutout.png`.
+- `prompts/p1212_v9_edit.txt` (final edit), `prompts/p1212_v8.txt` (the photo it edits); the others are earlier attempts.
 
 ## Build
 ```
-TB_FONTS=<dir with ZalandoSansExpanded-*.ttf and Arimo-*.ttf>/ python3 scripts/compose_1212_axial.py photo.png cutout.png OUT.jpg [k]
+TB_FONTS=<dir with ZalandoSansExpanded-*.ttf and Arimo-*.ttf>/ python3 scripts/compose_1212_falke.py photo.png cutout.png OUT.jpg [k]
 ```
-`scripts/compose_1212.py` and `scripts/reframe.py` are the earlier side-column version (rejected: too far from the reference).
+Earlier versions: `compose_1212_axial.py` (T-shirt, stacked chest block), `compose_1212.py` + `reframe.py` (side column).
 
-## Design notes (axial layout, after FALKE)
-- One centre axis: the body's own. Chest block on the T-shirt between collar and armpits; brand block on the thighs below the hems.
-- Three voices, unequal spacing (gap between voices > gap inside a voice):
-  - 12.12 MEGA SALE: Zalando Sans Expanded Medium caps, tracking 0.30 em, the DAILY COMFORT line of the reference.
-  - SAVE UP TO: Zalando Bold caps, small, tracking 0.42 em.
-  - 45%: Zalando Black, cap 11.5% of the height, % at 0.46x as a superior: the one loud figure.
-  - Brand: logo 6.png at 34% of the width, then FREE ONGKIR - VOUCHER NEW BUYER 5K in Arimo Bold caps, tracked (FALKE / GERMANY 1895).
-- Each block takes the ink (white or #282828) with the better worst-case contrast under its own letters: charcoal on the shirt
-  (3.6:1), white on the thighs (3.3:1). All type is large text by WCAG (>= 14 pt bold), so 3:1 is the bar.
-- Text is placed over the model, as in the reference (the usual "no text on the model" rule is set aside here on the brief).
+## Design notes (after FALKE)
+- One axis, the body's own; all type white, as in the reference. Three groups with skin between them (gaps 180 and 160 px), never one stack:
+  - A: 12.12 MEGA SALE, Zalando Sans Expanded Medium caps tracked to 64% of the width, across the upper chest at 27% of the height (DAILY COMFORT).
+  - B: SAVE UP TO (Medium caps, 0.42 em) over 45% in Zalando LIGHT, cap 10.5% of the height: the offer leads by size,
+    the thin strokes keep the picture clean.
+  - C: logo at 26% of the width over FREE ONGKIR - VOUCHER NEW BUYER 5K (Arimo, caps, tracked) on the thighs (FALKE / GERMANY 1895).
+- A soft shade (38% #141414, blurred, no edge) under the letters keeps white readable on lit skin; measured under the
+  letters: A 2.1:1, B 2.9:1, C 3.6:1. The headline on the bright upper chest is the weakest point.
 
 ## Credits (kie.ai, 18 per image)
 | run | result | used |
@@ -37,6 +35,7 @@ TB_FONTS=<dir with ZalandoSansExpanded-*.ttf and Arimo-*.ttf>/ python3 scripts/c
 | tb1212e | right man, loose boxer from "Brief dewasa B" | no (wrong product folder) |
 | tb1212f | right man, colour, Boxer dewasa + Crewneck, side-column layout | no (layout too far from the reference) |
 | tb1212g | FALKE crop, but the T-shirt came out as a crop top | no (product changed) |
-| tb1212h | FALKE crop, full-length Crewneck, black Boxer Brief | yes |
+| tb1212h | FALKE crop, full-length Crewneck, black Boxer Brief | source for the edit |
+| tb1212i | edit of tb1212h: bare chest, boxer brief only | yes |
 
-Total 144 credits, 54 of them wasted by my mistakes.
+Total 162 credits, 54 of them wasted by my mistakes.
