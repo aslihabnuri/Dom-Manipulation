@@ -17,13 +17,15 @@ TB_FONTS=<dir with ZalandoSansExpanded-*.ttf and Arimo-*.ttf>/ python3 scripts/c
 Earlier versions: `compose_1212_axial.py` (T-shirt, stacked chest block), `compose_1212.py` + `reframe.py` (side column).
 
 ## Design notes (after FALKE)
-- One axis, the body's own; all type white, as in the reference. Three groups with skin between them (gaps 180 and 160 px), never one stack:
-  - A: 12.12 MEGA SALE, Zalando Sans Expanded Medium caps tracked to 64% of the width, across the upper chest at 27% of the height (DAILY COMFORT).
-  - B: SAVE UP TO (Medium caps, 0.42 em) over 45% in Zalando LIGHT, cap 10.5% of the height: the offer leads by size,
-    the thin strokes keep the picture clean.
-  - C: logo at 26% of the width over FREE ONGKIR - VOUCHER NEW BUYER 5K (Arimo, caps, tracked) on the thighs (FALKE / GERMANY 1895).
+- Logo 6.png in white, top-left on the paper (the left backdrop is the darker side), as in Banner 9.9.
+- One axis, the body's own; all type white, as in the reference. Groups with skin between them, never one stack:
+  - A, upper chest: 12.12 in Zalando Sans Expanded Light (cap 0.58x that of 45) over MEGA SALE in Medium caps,
+    tracked to the exact width of 12.12 (a justified pair; one line ran 64% of the width).
+  - B, abdomen: SAVE UP TO (Medium caps, 0.42 em) over 45% in Light, cap 10.5% of the height: the offer leads by size;
+    both numerals share the Light voice, both labels the Medium caps voice.
+  - C, thighs below the hems: FREE ONGKIR and VOUCHER NEW BUYER 5K on one row, Arimo Bold 28 px with 52 px white icons.
 - A soft shade (38% #141414, blurred, no edge) under the letters keeps white readable on lit skin; measured under the
-  letters: A 2.1:1, B 2.9:1, C 3.6:1. The headline on the bright upper chest is the weakest point.
+  letters: A 2.3:1, B 3.1:1, C 3.3:1. The date on the bright upper chest is the weakest point.
 
 ## Credits (kie.ai, 18 per image)
 | run | result | used |

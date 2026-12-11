@@ -12,7 +12,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from logo import make_logo
 from compose_1212 import font, ink, draw, track_to, TNUM
 WHITE = (255, 255, 255)
-REG, MED, LIG, ARR = "ZalandoSansExpanded-Regular.ttf", "ZalandoSansExpanded-Medium.ttf", "ZalandoSansExpanded-Light.ttf", "Arimo-Regular.ttf"
+REG, MED, LIG, ARR, ARB = "ZalandoSansExpanded-Regular.ttf", "ZalandoSansExpanded-Medium.ttf", "ZalandoSansExpanded-Light.ttf", "Arimo-Regular.ttf", "Arimo-Bold.ttf"
 
 def lin_after(cv):
     a = np.asarray(cv.convert("L")).astype(np.float32) / 255
@@ -30,36 +30,52 @@ def build(photo, cutout, out, k=1, W=1080, H=1620, M=65):
     print(f"axis {axis} | boxer {waist}-{hem}")
     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
 
-    # A: headline, measure 62% of W (the reference's DAILY COMFORT), on the upper chest at 27% of H
-    fa = font(MED, g(54)); ta = track_to("12.12 MEGA SALE", fa, int(0.64 * W), TNUM)
-    aw, ah = ink("12.12 MEGA SALE", fa, ta, TNUM)[2:]; ay = int(0.27 * H)
-    draw(d, "12.12 MEGA SALE", fa, axis - aw // 2, ay, ta, WHITE, TNUM)
+    # logo top-left on the paper (the left backdrop is the darker side: white holds there), as in Banner 9.9
+    lw = g(240); lg = make_logo(WHITE, 8 * k); lg = lg.resize((lw, int(lg.height * lw / lg.width)), Image.LANCZOS)
+    lay.paste(lg, (M, M), lg)
 
-    # B: offer centred on the abdomen, halfway between the chest line and the waistband
+    # B first (it sets the scale): SAVE UP TO over 45% in Light on the abdomen
     for sz in range(g(400), g(80), -g(2)):
         fn_ = font(LIG, sz); tn = -0.02 * sz; nw, nh = ink("45", fn_, tn)[2:]
         fp = font(LIG, sz * 0.42); pw = ink("%", fp)[2]; pg = int(sz * 0.05)
         if nh <= 0.105 * H and nw + pg + pw <= 0.50 * W: break
     bw = nw + pg + pw
-    fb = font(MED, g(22)); tb = 0.42 * fb.size; fbw, bh = ink("SAVE UP TO", fb, tb)[2:]
+    fb = font(MED, g(24)); tb = 0.42 * fb.size; fbw, bh = ink("SAVE UP TO", fb, tb)[2:]
     gb = int(bh * 1.4); blk = bh + gb + nh
-    by = int((ay + ah + waist) / 2 + g(10) - blk / 2)
+
+    # A: 12.12 over MEGA SALE on two lines (one line ran 64% of the width). 12.12 in Light (the same voice as 45) at 0.58x its cap,
+    # MEGA SALE in Medium caps tracked to the exact width of 12.12: a justified pair, the date reads first.
+    for sz in range(g(300), g(40), -1):
+        fa = font(LIG, sz); ta = -0.01 * sz; aw, ah = ink("12.12", fa, ta, TNUM)[2:]
+        if ah <= 0.58 * nh: break
+    fm = font(MED, g(34)); tmm = track_to("MEGA SALE", fm, aw); mh = ink("MEGA SALE", fm, tmm)[3]
+    ga = int(mh * 1.3); ablk = ah + ga + mh
+
+    # vertical: A on the upper chest, B on the abdomen, the space between them larger than inside either
+    ay = int(0.215 * H)
+    by = int(waist - g(70) - blk)
+    draw(d, "12.12", fa, axis - aw // 2, ay, ta, WHITE, TNUM)
+    draw(d, "MEGA SALE", fm, axis - aw // 2, ay + ah + ga, tmm, WHITE)
     draw(d, "SAVE UP TO", fb, axis - fbw // 2, by, tb, WHITE)
     ny = by + bh + gb; x_n = axis - bw // 2
     draw(d, "45", fn_, x_n, ny, tn, WHITE); draw(d, "%", fp, x_n + nw + pg, ny, 0, WHITE)
+    ah = ablk
 
-    # C: brand on the thighs, centred between the hems and the bottom margin
-    lw = int(0.26 * W); lg = make_logo(WHITE, 8 * k); lg = lg.resize((lw, int(lg.height * lw / lg.width)), Image.LANCZOS)
-    fs = font(ARR, g(19)); line = "FREE ONGKIR  -  VOUCHER NEW BUYER 5K"; ts = 0.16 * fs.size
-    sw, sh = ink(line, fs, ts)[2:]; gc = int(sh * 1.2); cb = lg.height + gc + sh
-    cy0 = int(hem + (H - M - hem - cb) / 2)
-    lay.paste(lg, (axis - lw // 2, cy0), lg); draw(d, line, fs, axis - sw // 2, cy0 + lg.height + gc, ts, WHITE)
+    # C: services on one row at the bottom, each with its icon, large enough to read on a phone
+    import badges
+    fs = font(ARB, g(28)); ts = 0.06 * fs.size; ib = g(52); gi = g(14); sep = g(64)
+    items = [(badges.truck, "FREE ONGKIR"), (badges.ticket, "VOUCHER NEW BUYER 5K")]
+    widths = [ib + gi + ink(t, fs, ts)[2] for _, t in items]; rw = sum(widths) + sep
+    cy0 = int(hem + (H - M - hem - ib) / 2); cb = ib; x = axis - rw // 2; capH = ink("H", fs)[3]
+    for (icon, t), wdt in zip(items, widths):
+        ic = np.asarray(icon(ib)).astype(np.int32); ic[..., :3] = np.clip(295 - ic[..., :3], 0, 255)
+        ic = Image.fromarray(ic.astype(np.uint8), "RGBA"); lay.paste(ic, (x, cy0), ic)
+        draw(d, t, fs, x + ib + gi, cy0 + (ib - capH) / 2, ts, WHITE); x += wdt + sep
 
     m = np.asarray(lay.split()[3]) > 128
     def cr(y0, y1):
         mm = m.copy(); mm[:y0] = False; mm[y1:] = False; v = lin[mm]; return 1.05 / (np.percentile(v, 95) + 0.05)
-    print(f"A {aw}x{ah}@{ay} CR {cr(ay, ay + ah):.1f} | B 45 {fn_.size}px {bw}x{nh}@{ny} CR {cr(by, ny + nh):.1f} | "
-          f"C @{cy0}-{cy0 + cb} CR {cr(cy0, cy0 + cb):.1f} | gaps A-B {by - ay - ah}, B-waist {waist - ny - nh}")
+    print(f"A 12.12 {fa.size}px {aw}x{ah}@{ay} | B 45 {fn_.size}px {bw}x{nh}@{ny} | C row {rw}px @{cy0} | gaps A-B {by - ay - ah}, B-waist {waist - ny - nh}")
     # soft shade under the type (no edge, no frame): 38% #141414, blurred, so white holds on the lit skin
     from PIL import ImageFilter
     sa = lay.split()[3].filter(ImageFilter.GaussianBlur(g(7))).point(lambda v: int(v * 0.38))
