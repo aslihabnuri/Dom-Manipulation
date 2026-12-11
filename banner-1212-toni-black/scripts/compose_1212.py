@@ -31,11 +31,28 @@ def track_to(t, f, width, feat=None):
     """Tracking that makes the ink of t exactly `width` wide."""
     w0 = ink(t, f, 0, feat)[2]; return (width - w0) / max(1, len(t) - 1)
 
+def even_backdrop(cv, sub):
+    """Lift the studio fall-off on the left so the type reads evenly. Only columns left of the man change: each is
+    multiplied in linear light (all three channels alike, so hue, grain and paper texture are kept) up to the level of
+    the backdrop next to him."""
+    from scipy.ndimage import uniform_filter1d
+    a = np.asarray(cv.convert("RGB")).astype(np.float32) / 255
+    lin = np.where(a <= 0.04045, a / 12.92, ((a + 0.055) / 1.055) ** 2.4)
+    Y = lin @ np.array([0.2126, 0.7152, 0.0722], np.float32)
+    x0 = int(np.where(sub.any(0))[0].min()) - 8
+    col = uniform_filter1d(np.median(Y[:, :x0], axis=0), 41, mode="nearest")
+    tgt = np.median(Y[:, x0 - 20:x0]); gain = np.ones(Y.shape[1], np.float32)
+    gain[:x0] = np.maximum(1.0, tgt / np.maximum(col, 1e-4))
+    out = np.clip(lin * gain[None, :, None], 0, 1)
+    srgb = np.where(out <= 0.0031308, out * 12.92, 1.055 * out ** (1 / 2.4) - 0.055)
+    return Image.fromarray((srgb * 255 + 0.5).astype(np.uint8)).convert("RGBA")
+
 def build(photo, cutout, out, k=1, W=1080, H=1620, M=65, clear=40):
     g = lambda v: int(round(v * k)); W, H, M = W * k, H * k, M * k
-    cv = Image.open(photo).convert("L").convert("RGB").resize((W, H), Image.LANCZOS).convert("RGBA")
+    cv = Image.open(photo).convert("RGB").resize((W, H), Image.LANCZOS).convert("RGBA")
     sub = np.asarray(Image.open(cutout).split()[3].resize((W, H), Image.LANCZOS)) > 128
     halo = binary_dilation(sub, iterations=g(clear))
+    cv = even_backdrop(cv, sub)
     def free(x0, y0, x1, y1): return not halo[max(0, int(y0)):int(y1), max(0, int(x0)):int(x1)].any()
     ys, xs = np.where(sub); head = ys.min()
     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
