@@ -39,33 +39,50 @@ def build(photo, cutout, out, k=1, W=1080, H=1620, M=65, clear=40):
     def free(x0, y0, x1, y1): return not halo[max(0, int(y0)):int(y1), max(0, int(x0)):int(x1)].any()
     ys, xs = np.where(sub); head = ys.min()
     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
-    # offer: 45% as large as the backdrop left of the torso allows, vertically centred on the torso
-    fk = font(BLD, g(30)); tk = 0.30 * fk.size; kw, kh = ink("SAVE UP TO", fk, tk)[2:]; inner = int(kh * 1.0)
-    cy = int(head + (H - head) * 0.38)
-    for sz in range(g(420), g(80), -g(2)):
-        fn_ = font(BLK, sz); tn = -0.02 * sz; nw, nh = ink("45%", fn_, tn)[2:]
-        oy = cy - (kh + inner + nh) // 2
-        if free(M, oy, M + max(nw, kw), oy + kh + inner + nh): break
-    draw(d, "SAVE UP TO", fk, M, oy, tk); draw(d, "45%", fn_, M, oy + kh + inner, tn)
-    # headline: 12.12 at 0.62 x the cap height of 45%, MEGA SALE tracked to its width
+    def colw(y0, y1):
+        """Widest run from the left margin that stays clear of the man between y0 and y1."""
+        band = halo[max(0, int(y0)):int(y1), M:]; hitc = np.where(band.any(0))[0]
+        return int(hitc.min()) if len(hitc) else W - 2 * M
+    # badges first: they sit on the bottom margin and fix the floor of the column
+    bi = g(54); fb = font(ARB, g(25)); tb = 0.08 * fb.size; lh = ink("H", fb)[3]; lead = int(lh * 0.6); gap = g(14); pitch = bi + g(20)
+    rows = ((badges.truck, ["FREE ONGKIR"]), (badges.ticket, ["VOUCHER", "NEW BUYER 5K"]))
+    by = H - M - (pitch + bi)
+    # headline: 12.12 as wide as the clear column at the top, MEGA SALE tracked to the same measure
+    ht = max(M, head)  # the headline starts on the line of his head: the band above is shared headroom
+    cw_top = colw(ht, ht + g(260))
     for sz in range(g(300), g(40), -g(2)):
         fd = font(MED, sz); dw, dh = ink("12.12", fd, 0, TNUM)[2:]
-        if dh <= 0.62 * nh: break
-    fm = font(BLD, g(30)); tm = track_to("MEGA SALE", fm, dw); mh = ink("MEGA SALE", fm, tm)[3]
-    hb = dh + inner + mh; ht = M
+        if dw <= cw_top: break
+    fm = font(BLD, g(34)); tm = track_to("MEGA SALE", fm, dw); mh = ink("MEGA SALE", fm, tm)[3]
+    inner = int(mh * 1.0); hb = dh + inner + mh
+    # offer: 45 in Black at the full column width, % at 0.5x set as a superior, SAVE UP TO tracked to the block
+    fk = font(BLD, g(34)); kh = ink("SAVE UP TO", fk)[3]
+    top_free, bot_free = ht + hb, by
+    best = None
+    for sz in range(g(700), g(100), -g(4)):
+        fn_ = font(BLK, sz); tn = -0.03 * sz; n_w, nh = ink("45", fn_, tn)[2:]
+        fp = font(BLK, sz * 0.46); pw, ph = ink("%", fp)[2:]; pg = int(sz * 0.04)
+        bw_ = n_w + pg + pw; blk = kh + inner + nh
+        oy = (top_free + bot_free) // 2 - blk // 2
+        gap_v = oy - top_free
+        if gap_v < 2 * inner or bw_ > colw(oy, oy + blk): continue
+        if free(M, oy, M + bw_, oy + blk): best = (fn_, tn, n_w, nh, fp, pw, ph, pg, bw_, oy); break
+    fn_, tn, n_w, nh, fp, pw, ph, pg, bw_, oy = best
+    tk = track_to("SAVE UP TO", fk, bw_)
+    draw(d, "SAVE UP TO", fk, M, oy, tk)
+    ny = oy + kh + inner
+    draw(d, "45", fn_, M, ny, tn); draw(d, "%", fp, M + n_w + pg, ny)
     if not free(M, ht, M + dw, ht + hb): print("WARN headline near the man")
     draw(d, "12.12", fd, M, ht, 0, C, TNUM); draw(d, "MEGA SALE", fm, M, ht + dh + inner, tm)
     lg = make_logo(C, 8 * k); lw = g(210); lg = lg.resize((lw, int(lg.height * lw / lg.width)), Image.LANCZOS)
-    lay.paste(lg, (W - M - lw, ht), lg)
-    # badges bottom-left, icon + label rows, flush left, last row on the bottom margin
-    bi = g(46); fb = font(ARB, g(22)); tb = 0.08 * fb.size; lh = ink("H", fb)[3]; lead = int(lh * 0.6); gap = g(14); pitch = bi + g(18)
-    rows = ((badges.truck, ["FREE ONGKIR"]), (badges.ticket, ["VOUCHER", "NEW BUYER 5K"]))
-    by = H - M - (pitch + bi)
+    lay.paste(lg, (W - M - lw, M), lg)
     for i, (icon, labs) in enumerate(rows):
         ic = icon(bi); yy = by + i * pitch; lay.paste(ic, (M, yy), ic)
         tot = lh * len(labs) + lead * (len(labs) - 1)
         for j, t in enumerate(labs): draw(d, t, fb, M + bi + gap, yy + (bi - tot) / 2 + j * (lh + lead), tb)
     bw = bi + gap + max(ink(t, fb, tb)[2] for _, l in rows for t in l)
+    print(f"gaps: headline->offer {oy - top_free}, offer->badges {by - (ny + nh)} | column top {cw_top}")
+    nw = bw_
     hit = int(((np.asarray(lay.split()[3]) > 40) & halo).sum())
     L = np.asarray(cv.convert("L")).astype(np.float32) / 255; lin = np.where(L <= 0.04045, L / 12.92, ((L + 0.055) / 1.055) ** 2.4)
     m = np.asarray(lay.split()[3]) > 128; cr = (np.percentile(lin[m], 5) + 0.05) / 0.0712
