@@ -6,11 +6,11 @@ Banner 9:16, pose and photo style after the "Christmas Banner" reference (Drive)
 
 | File | Use |
 |---|---|
-| `final/toni-black-seasons-finest-1080x1920.jpg` | Main banner, 0.45 MB |
-| `final/toni-black-seasons-finest-2160x3840.jpg` | 2x version, 1.61 MB (upscaled from a 1536 px wide photo, so slightly soft at 100%) |
+| `final/toni-black-seasons-finest-1080x1920.jpg` | Main banner, 0.82 MB |
+| `final/toni-black-seasons-finest-2160x3840.jpg` | 2x version, 1.81 MB (upscaled from a 1536 px wide photo, so slightly soft at 100%) |
 | `final/photo_generated.jpg` | The photo without type |
 | `final/cutout.png` | Model cutout (rembg `u2net_human_seg`), used for the type behind the head |
-| `prompts/` | Generation prompts (Nano Banana Pro via kie.ai) |
+| `prompts/` | Generation prompts (Nano Banana Pro via kie.ai). 01-02: first version (replaced); 03-04: the photo in use |
 | `scripts/compose_xmas.py` | Layout |
 
 All JPEGs are 4:4:4, under 2 MB.
@@ -23,29 +23,37 @@ All JPEGs are 4:4:4, under 2 MB.
 - Free ongkir
 - Voucher new buyer 5K
 
-## Design notes
+## Design notes (version 2)
 
-- **Christmas mood without breaking the monochrome palette.** The photo is black and white. The only colour is a deep red on the
-  gift ribbons and the scarf of the two motion-blurred walkers, as the burgundy shirt in the reference. The model, the product and
-  all type stay in the brand greys.
-- **Model and product.** The same model as the Payday banner, in the black Boxer Brief. He is the only sharp figure; the walkers
-  are blurred, which puts the stillness, and the product, at the centre.
-- **FINEST behind the head.** Zalando Sans Expanded Black, set to the full measure (950 px at 1080). The model's head sits in front
-  of the word, which ties the type to the photo and gives depth. The matte is eroded and softened so the hair does not leave a halo.
-- **Season's** in Zalando Sans Expanded Light Italic, about 0.42 of the FINEST cap height and flush left with it: the contrast of
-  weight and posture carries the headline; no second colour is needed.
-- **Kicker** in Medium caps, 0.5 em tracking, centred under the logo.
-- **Floor.** "Up to 45%" left and the two services right, all standing on the bottom margin, under the walkers' feet and clear of
-  the model. All type is charcoal #282828 on the light studio; contrast 10:1 to 12:1.
-- Margins 65 px (6%).
+- **One photoshoot, not a composite.** Version 1 looked pasted: no contact shadow under his feet, the walkers' blur was
+  stacked copies (a filter look), the man was crisper than his surroundings, and winter coats next to a barefoot man put
+  them in two different worlds. Version 2 is generated as one long exposure: one key light from the upper left (the
+  diagonal light on the wall falls across everyone), real soft shadows under his feet, walkers in dark knitwear and
+  barefoot (the same indoor world as him), smooth translucent blur. A fine grain over the whole picture, type included,
+  puts type and photo on one surface.
+- **Christmas, clearly.** Black and white with selective deep red: a Christmas tree with red baubles (left), a stack of
+  gifts with red ribbons (right), and a white box with a red bow in his hand. The red is larger and stronger than in v1,
+  and the box in his hand ties him to the story instead of standing apart from it. The brand greys stay on him, the
+  product and all type.
+- **FINEST behind his head.** Zalando Sans Expanded Black across the full measure; his head sits in front of the word.
+- **Floor: a triptych that repeats the photo.** The photo has three figures (walker, man, walker); the floor has three
+  parts under them: FREE ONGKIR under the tree, UP TO 45% on his axis, VOUCHER NEW BUYER 5K under the gifts. His feet
+  stand over the top edge of the numerals: the same device as his head in front of FINEST, so the headline and the price
+  clamp him from above and below. 45 has the same cap height as FINEST (150 vs 152 px), so the two read as a matched
+  pair. UP TO is two short lines of Medium caps, as tall as the superior %. The services are an icon over two lines,
+  mirrored, flush to the outer margins; all three parts stand on the bottom margin.
+- **Season's** Light Italic, **kicker** Medium caps with 0.5 em tracking, logo top centre. Contrast of the charcoal type
+  10:1 to 12:1. Margins 65 px (6%).
 
 ## Credits (kie.ai)
 
 | Step | Credits |
 |---|---|
-| Photo, first generation (too little headroom, weak blur) | 18 |
-| Photo, outpaint and stronger motion blur (used) | 18 |
-| **Total** | **36** |
+| v1 photo, first generation (too little headroom, weak blur) | 18 |
+| v1 photo, outpaint and stronger blur (replaced by v2) | 18 |
+| v2 photo, one-shoot generation (head too high, walkers in underwear, weak blur) | 18 |
+| v2 photo, outpaint, walkers dressed, stronger blur (used) | 18 |
+| **Total** | **72** |
 
 ## Rebuild
 
