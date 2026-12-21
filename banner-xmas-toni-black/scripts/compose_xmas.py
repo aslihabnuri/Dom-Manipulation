@@ -7,8 +7,8 @@ centre, the shoppers blur past. Type (all #282828 on the white studio):
 - FINEST: Zalando Black caps across the full measure, set BEHIND the model: his head covers the foot of the middle
   letters, so type and photo share one space (the magazine-cover device). Only the hair overlaps; every letter stays
   readable.
-- Floor: a triptych that repeats the photo (walker / man / walker): FREE ONGKIR left, UP TO 45% on his axis with his
-  feet standing over the top of the numerals, VOUCHER NEW BUYER 5K right, all on the bottom margin.
+- Floor: one price lockup on his axis, no icons: UP TO small at the top left of 45, FREE ONGKIR / VOUCHER NEW BUYER 5K
+  small at the bottom right on its baseline; his feet stand over the top of the numerals.
 - Fine grain over the whole picture, type included, so type and photo share one surface.
 Usage: TB_FONTS=<font dir>/ python3 compose_xmas.py PHOTO CUTOUT OUT [k]"""
 import sys, os, numpy as np
@@ -16,7 +16,6 @@ from PIL import Image, ImageDraw
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from logo import make_logo
 from compose_1212 import font, ink, draw, track_to
-import badges
 C = (40, 40, 40)
 BLK, MED, LIT, ARB = "ZalandoSansExpanded-Black.ttf", "ZalandoSansExpanded-Medium.ttf", "ZalandoSansExpanded-LightItalic.ttf", "Arimo-Bold.ttf"
 
@@ -29,7 +28,7 @@ def build(photo, cutout, out, k=1, W=1080, H=1920, M=65):
     for sz in range(g(400), g(40), -g(2)):
         fn_ = font(BLK, sz); tn = -0.02 * sz; nw, nh = ink("45", fn_, tn)[2:]
         fp = font(BLK, sz * 0.50); pw, ph = ink("%", fp)[2:]; pg = int(sz * 0.03)
-        if nw + pg + pw <= g(470): break
+        if nw + pg + pw <= g(440): break
     ov = g(16)                                   # how far his feet come down over the numerals
     # zoom the photo from the top edge so his feet stand ov over the top of the numerals (also enlarges the product)
     A0 = np.asarray(alpha) > 128; cx = W // 2
@@ -83,26 +82,20 @@ def build(photo, cutout, out, k=1, W=1080, H=1920, M=65):
     # The price sits on his axis and his feet stand over its top edge (the same device as his head in front of FINEST):
     # headline and price clamp the figure from above and below. Everything stands on the bottom margin.
     zone = A[:, cx - g(190):cx + g(190)]; feet = int(np.where(zone.any(1))[0].max())
-    # UP TO: two short lines of Medium caps, stacked left of the 4, together as tall as the superior %
+    # one price lockup, no icons: UP TO small at the top left of 45, the services small at the bottom right on its
+    # baseline. 45% is the only focal point; the two captions balance it on the diagonal. Centred on his axis.
     for usz in range(g(60), g(8), -1):
         fu = font(MED, usz); tu = 0.12 * usz; uw = max(ink(t, fu, tu)[2] for t in ("UP", "TO")); uh = ink("UP", fu, tu)[3]
         if 2 * uh + int(uh * 0.45) <= ph: break
     ug = int(uh * 0.45); upg = g(14)
-    lw_ = uw + upg + nw + pg + pw; lx = cx - lw_ // 2; ny = base - nh
+    fb = font(ARB, g(25)); tb = 0.07 * fb.size; lh = ink("H", fb)[3]; lead = int(lh * 0.75)
+    svc = ["FREE ONGKIR", "VOUCHER NEW BUYER 5K"]; sw_ = max(ink(t, fb, tb)[2] for t in svc); sg = g(26)
+    lw_ = uw + upg + nw + pg + pw + sg + sw_; lx = cx - lw_ // 2; ny = base - nh
     draw(d, "UP", fu, lx, ny, tu, C); draw(d, "TO", fu, lx, ny + uh + ug, tu, C)
-    draw(d, "45", fn_, lx + uw + upg, ny, tn, C); draw(d, "%", fp, lx + uw + upg + nw + pg, ny, 0, C)
-    oy = ny
-    # services: icon over two lines, flush to the outer margins, mirrored, bottoms on the base line
-    ib = g(54); fb = font(ARB, g(27)); tb = 0.06 * fb.size; lh = ink("H", fb)[3]; lead = int(lh * 0.62); gi = g(16)
-    blocks = ((badges.truck, ["FREE", "ONGKIR"], "L"), (badges.ticket, ["VOUCHER", "NEW BUYER 5K"], "R"))
-    by = base - (ib + gi + 2 * lh + lead)
-    bw = 0
-    for icon, labs, side in blocks:
-        ic = icon(ib); w_ = max(ink(t, fb, tb)[2] for t in labs); bw = max(bw, w_)
-        lay.paste(ic, (M if side == "L" else W - M - ib, by), ic)
-        for j, t in enumerate(labs):
-            tw = ink(t, fb, tb)[2]
-            draw(d, t, fb, M if side == "L" else W - M - tw, by + ib + gi + j * (lh + lead), tb, C)
+    nx = lx + uw + upg; draw(d, "45", fn_, nx, ny, tn, C); draw(d, "%", fp, nx + nw + pg, ny, 0, C)
+    sx_ = nx + nw + pg + pw + sg; sy_ = base - (2 * lh + lead)
+    for j, t in enumerate(svc): draw(d, t, fb, sx_, sy_ + j * (lh + lead), tb, C)
+    oy = ny; by = sy_; bw = sw_
     # his feet over the top of the numerals: put the photo's own feet back over the type there
     from scipy.ndimage import grey_erosion as ge, gaussian_filter as gf
     la = np.asarray(lay.split()[3]).astype(np.float32)
@@ -120,7 +113,6 @@ def build(photo, cutout, out, k=1, W=1080, H=1920, M=65):
         _, (iy, ix) = distance_transform_edt(af0 < 0.97, return_indices=True)
         px = np.asarray(cv.convert("RGB")).copy(); px[ramp] = px[iy[ramp], ix[ramp]]
         cv = Image.fromarray(px).convert("RGBA")
-    base_y = by
 
     # checks: nothing of the floor groups on a person; contrast of charcoal on what lies under each group
     m = np.asarray(lay.split()[3]) > 128
