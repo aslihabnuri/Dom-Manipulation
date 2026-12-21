@@ -76,7 +76,7 @@ def build(photo, cutout, out, k=1, W=1080, H=1920, M=65, D=110):
     # soft edge takes the colour of the nearest solid skin, so the toes melt into the type instead of glowing
     from scipy.ndimage import distance_transform_edt
     a0 = np.asarray(alpha).astype(np.float32) / 255
-    a2 = np.clip((a0 - 0.55) / 0.35, 0, 1); a2 = a2 * a2 * (3 - 2 * a2); af2 = gaussian_filter(grey_erosion(a2, size=(g(3), g(3))), g(0.8))
+    a2 = np.clip((a0 - 0.15) / 0.45, 0, 1); a2 = a2 * a2 * (3 - 2 * a2); af2 = gaussian_filter(a2, g(0.6))   # the whole foot, soft edge included
     pa = np.asarray(price.split()[3]).astype(np.float32)
     price.putalpha(Image.fromarray(np.clip(pa * (1 - af2) + 0.5, 0, 255).astype(np.uint8)))
     ramp = (a0 > 0.02) & (a0 < 0.97) & (pa > 0)

@@ -17,6 +17,7 @@ Banner 9:16. Photo style after the "Christmas Banner" reference (Drive); the mod
 | `scripts/compose_xmas.py` | Earlier layouts (v1-v3), kept for reference |
 | `scripts/walker_blur.py` | Long-exposure blur of the passers-by |
 | `scripts/man_mask.py` | Separates the model from the walkers where the cutout merges them |
+| `scripts/feet_matte.py` | Re-mattes the feet (closed-form matting) so both feet stand cleanly in front of the numerals |
 
 All JPEGs are 4:4:4, under 2 MB.
 
@@ -69,4 +70,8 @@ All JPEGs are 4:4:4, under 2 MB.
 TB_FONTS=<fonts/static/> python3 scripts/compose_xmas_final.py final/photo_generated.jpg final/cutout.png out.png 1   # 2 for 2160x3840
 ```
 From the raw photo: `man_mask.py` (model alpha), `walker_blur.py PHOTO CUTOUT OUT 0.06 MAN_MASK 360,685,425,830`, then
-put the model alpha on the blurred photo as `cutout.png`.
+put the model alpha on the blurred photo, then `feet_matte.py` on that cutout, as `cutout.png`.
+
+v6 fix: the watershed mask had cut the toes of the tiptoe foot, so the "4" covered that foot. The mask
+now takes the rembg alpha in the feet zone, and `feet_matte.py` replaces the soft toe edges with a
+clean matte. Both feet now stand in front of the numerals. No extra generation credits.
