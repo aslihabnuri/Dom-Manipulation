@@ -7,13 +7,14 @@ Banner 9:16. Photo style after the "Christmas Banner" reference (Drive); the mod
 
 | File | Use |
 |---|---|
-| `final/toni-black-seasons-finest-1080x1920.jpg` | Main banner, 0.78 MB |
-| `final/toni-black-seasons-finest-2160x3840.jpg` | 2x version, 1.87 MB (upscaled from a 1536 px wide photo, so slightly soft at 100%) |
+| `final/toni-black-seasons-finest-1080x1920.jpg` | Main banner |
+| `final/toni-black-seasons-finest-2160x3840.jpg` | 2x version (upscaled from a 1536 px wide photo, so slightly soft at 100%) |
 | `final/photo_generated.jpg` | The photo without type, walkers blurred |
 | `final/photo_before_blur.jpg` | The photo as generated, before the walker blur |
 | `final/cutout.png` | The model alone (alpha), for the type behind his head and under his feet |
 | `prompts/` | Generation prompts (Nano Banana Pro via kie.ai), in order; `09_..._USED` made the photo in use |
-| `scripts/compose_xmas.py` | Layout |
+| `scripts/compose_xmas_final.py` | Final layout (v4) |
+| `scripts/compose_xmas.py` | Earlier layouts (v1-v3), kept for reference |
 | `scripts/walker_blur.py` | Long-exposure blur of the passers-by |
 | `scripts/man_mask.py` | Separates the model from the walkers where the cutout merges them |
 
@@ -42,13 +43,14 @@ All JPEGs are 4:4:4, under 2 MB.
   his feet stay sharp.
 - **Christmas.** Black and white with selective deep red: the sharp gift box in his hand, and the tree with red baubles
   and the red-ribboned gifts in the walkers' smear.
-- **FINEST behind his head.** Zalando Sans Expanded Black across the full measure; his bowed head sits in front of ES.
-- **One price lockup, no icons.** UP TO (two short lines of Medium caps) at the top left of 45%; FREE ONGKIR / VOUCHER
-  NEW BUYER 5K (Arimo Bold 25, two lines) at the bottom right on the baseline of the numerals. 45% is the only focal
-  point; the two captions balance it on the diagonal, and all offer information sits in one block. His feet stand over
-  the top of the numerals: with his head in front of FINEST, the headline and the price hold him from above and below.
-- **Season's** Light Italic, **kicker** Medium caps with 0.5 em tracking, logo top centre. Fine grain over the whole
-  picture, type included. Charcoal type contrast 10:1 to 12:1. Margins 65 px (6%).
+- **Type, final (v4).** The top is kept from v1, the part never criticised: logo top centre, CHRISTMAS & YEAR-END
+  OFFERS in tracked Medium caps, Season's in Zalando Light Italic flush with FINEST, FINEST in Zalando Black across the
+  measure with his head in front of it. The bottom is one centred stack on his axis, clear of his feet: UP TO in tracked
+  caps, 45 in Zalando Black with a superior % (a bookend to FINEST), and the services row with disc icons, the pattern
+  approved in the 12.12 banner. To give the stack room the photo is lifted 110 px (empty wall cut at the top, empty floor
+  stretched at the bottom). Fine grain over the whole picture. Charcoal type contrast 10:1 to 12.5:1. Margins 65 px.
+- Layout directions tried and rejected on the way: a triptych floor, a price lockup, centred light (A), flush left (B),
+  light FINEST (C), serif lockup (D), giant 45% (E), Z-pattern (F), the 12.12 light system on the wall (G).
 
 ## Credits (kie.ai)
 
@@ -66,7 +68,7 @@ All JPEGs are 4:4:4, under 2 MB.
 ## Rebuild
 
 ```
-TB_FONTS=<fonts/static/> python3 scripts/compose_xmas.py final/photo_generated.jpg final/cutout.png out.png 1   # 2 for 2160x3840
+TB_FONTS=<fonts/static/> python3 scripts/compose_xmas_final.py final/photo_generated.jpg final/cutout.png out.png 1   # 2 for 2160x3840
 ```
 From the raw photo: `man_mask.py` (model alpha), `walker_blur.py PHOTO CUTOUT OUT 0.06 MAN_MASK 360,685,425,830`, then
 put the model alpha on the blurred photo as `cutout.png`.
