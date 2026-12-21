@@ -45,9 +45,7 @@ All JPEGs are 4:4:4, under 2 MB.
   and the red-ribboned gifts in the walkers' smear.
 - **Type, final (v4).** The top is kept from v1, the part never criticised: logo top centre, CHRISTMAS & YEAR-END
   OFFERS in tracked Medium caps, Season's in Zalando Light Italic flush with FINEST, FINEST in Zalando Black across the
-  measure with his head in front of it. The bottom is one centred stack on his axis, clear of his feet: UP TO in tracked
-  caps, 45 in Zalando Black with a superior % (a bookend to FINEST), and the services row with disc icons, the pattern
-  approved in the 12.12 banner. To give the stack room the photo is lifted 110 px (empty wall cut at the top, empty floor
+  measure with his head in front of it. The bottom carries the price as large as the floor allows (v5, after "promo kurang besar"): 45 in Zalando Black (230 px numerals at 1080, larger than FINEST) with a superior %, UP TO as two short lines at its left, his feet standing over its top edge as his head stands in front of FINEST; under it the services row with disc icons, the pattern approved in the 12.12 banner. To give the stack room the photo is lifted 110 px (empty wall cut at the top, empty floor
   stretched at the bottom). Fine grain over the whole picture. Charcoal type contrast 10:1 to 12.5:1. Margins 65 px.
 - Layout directions tried and rejected on the way: a triptych floor, a price lockup, centred light (A), flush left (B),
   light FINEST (C), serif lockup (D), giant 45% (E), Z-pattern (F), the 12.12 light system on the wall (G).
