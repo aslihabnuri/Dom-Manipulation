@@ -1,6 +1,6 @@
 # Toni Black: Season's Finest (Christmas & Year-End Offers)
 
-Banner 9:16. Photo style after the "Christmas Banner" reference (Drive); the model's pose after the user's pose reference
+Banner 9:16 and 1:1. Photo style after the "Christmas Banner" reference (Drive); the model's pose after the user's pose reference
 "_ (5).jpeg" (Drive).
 
 ## Files
@@ -11,10 +11,16 @@ Banner 9:16. Photo style after the "Christmas Banner" reference (Drive); the mod
 | `final/toni-black-seasons-finest-2160x3840.jpg` | 2x version (upscaled from a 1536 px wide photo, so slightly soft at 100%) |
 | `final/photo_generated.jpg` | The photo without type, walkers blurred |
 | `final/photo_before_blur.jpg` | The photo as generated, before the walker blur |
+| `final/toni-black-seasons-finest-1080x1080.jpg` | Square banner (feed) |
+| `final/toni-black-seasons-finest-2160x2160.jpg` | Square 2x version |
+| `final/photo_square_outpaint.jpg` | The 9:16 photo outpainted to a square (prompt 10); the middle is replaced by the original pixels |
+| `caption.md` | Captions for the post |
 | `final/cutout.png` | The model alone (alpha), for the type behind his head and under his feet |
 | `prompts/` | Generation prompts (Nano Banana Pro via kie.ai), in order; `09_..._USED` made the photo in use |
 | `scripts/compose_xmas_final.py` | Final layout (v4) |
 | `scripts/compose_xmas.py` | Earlier layouts (v1-v3), kept for reference |
+| `scripts/compose_xmas_square.py` | 1:1 layout, same system as the 9:16 |
+| `scripts/square_master.py` | Builds the square photo + model alpha from the outpaint |
 | `scripts/walker_blur.py` | Long-exposure blur of the passers-by |
 | `scripts/man_mask.py` | Separates the model from the walkers where the cutout merges them |
 | `scripts/feet_matte.py` | Re-mattes the feet (closed-form matting) so both feet stand cleanly in front of the numerals |
@@ -62,7 +68,8 @@ All JPEGs are 4:4:4, under 2 MB.
 | v3: re-pose by text (legs fixed, but on the wrong walkers) | 18 |
 | v3: that pose moved onto the v2 photo (wide stance, rejected) | 18 |
 | v3: re-pose from the user's pose reference onto the v2 photo (used) | 18 |
-| **Total** | **162** |
+| 1:1: square outpaint of the final photo (used) | 18 |
+| **Total** | **180** |
 
 ## Rebuild
 
@@ -75,3 +82,12 @@ put the model alpha on the blurred photo, then `feet_matte.py` on that cutout, a
 v6 fix: the watershed mask had cut the toes of the tiptoe foot, so the "4" covered that foot. The mask
 now takes the rembg alpha in the feet zone, and `feet_matte.py` replaces the soft toe edges with a
 clean matte. Both feet now stand in front of the numerals. No extra generation credits.
+
+## 1:1
+
+```
+python3 scripts/square_master.py final/photo_square_outpaint.jpg final/photo_generated.jpg final/cutout.png master.png
+TB_FONTS=<fonts/static/> python3 scripts/compose_xmas_square.py master.png out.png 1   # 2 for 2160x2160
+```
+The square holds the same stack as the 9:16, so the model is smaller (477 px of 1080). Wall above, floor below and the
+outer wall columns are stretched where the layout needs more than the outpaint holds.
