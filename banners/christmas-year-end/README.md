@@ -1,4 +1,4 @@
-# Christmas & Year End Sale: "Jingle Bells, Year End Sale"
+# Christmas & Year End Sale: "Merry Sips, Year End Dips"
 
 | Size | File |
 |---|---|
@@ -6,7 +6,7 @@
 | 2:3 feed / marketplace, 1080x1620 | `nomukita-xmas-yearend-2x3-1080x1620.jpg` |
 | 1:1 feed / Shopee, 1080x1080 | `nomukita-xmas-yearend-1x1-1080x1080.jpg` |
 
-**Brief:** headline "Jingle Bells, Year End Sale" (singular *Sale* = one promo event; *Sales* reads as sales figures). Visual mood from the reference `Christmas Banner.jpeg`
+**Brief:** the headline is **"Merry Sips, Year End Dips"**, picked by the client from the copy options. *Sips* is the drink and *Dips* is the price drop. It replaced the original "Jingle Bells, Year End Sales". Visual mood from the reference `Christmas Banner.jpeg`
 (snowy night, red gifts). The drink is Matcha Ube Latte with ice cream, served in the reference glass. The products
 are the Uji Matcha Tin 30 g and the Ube 250 g pouch. Copy: Disc up to 45%, Free Ongkir, Voucher 15rb.
 
@@ -33,8 +33,8 @@ are the Uji Matcha Tin 30 g and the Ube 250 g pouch. Copy: Disc up to 45%, Free 
   over its base (pasted back from the plate with a soft, irregular edge), so it sits *in* the snow
   instead of floating.
 - Type: Nomukita fonts.
-  - "Jingle Bells," uses the Great Vibes script in champagne gold, the same script as "Sale" on 12.12.
-  - "YEAR END SALE" is All Round Gothic Bold in white.
+  - "Merry Sips," uses the Great Vibes script in champagne gold, the same script as "Sale" on 12.12.
+  - "YEAR END DIPS" is All Round Gothic Bold in white.
   - The offer and pills use Comfortaa Bold.
   - In "45%", the 4 and % are drawn as vectors because both glyphs are locked in the DEMO font.
   - Truck and ticket icons are vectors, not emoji.

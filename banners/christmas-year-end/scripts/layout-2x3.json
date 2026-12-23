@@ -27,7 +27,11 @@
   "script_y": 132,
   "head": 96,
   "head_y": 312,
-  "tr": 3
+  "tr": 3,
+  "script_text": "Merry Sips,",
+  "lines": [
+   "YEAR END DIPS"
+  ]
  },
  "offer": {
   "y": 1290,
