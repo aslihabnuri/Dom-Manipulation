@@ -20,6 +20,14 @@ are the Uji Matcha Tin 30 g and the Ube 250 g pouch. Copy: Disc up to 45%, Free 
   Ube 250 g pouch 1.15x the glass height, Uji 30 g tin 0.68x. The pouch stands 7% smaller because it is
   further back. The layout is layered like a product shoot: the glass is front-left, the pouch is behind
   on the right with its Ube label clear, and the tin is in front in the centre.
+- Photographic integration (v3, after "tin looks cut off, make it look real, not AI-edited"):
+  - Snow crumbs follow each object's own bottom contour. The tin's elliptical base stays elliptical, with no
+    straight cut, and the snow is sampled from in front of the object, not from the gifts behind it.
+  - Product relight: studio whites are compressed, key light comes from the right, and a cool fill sits on
+    the far side. A warm rim light comes from the bokeh and the plate adds a light wrap.
+  - The glass foot is partly see-through, and the pouch behind is slightly out of focus.
+  - Depth of field on the foreground snow, falling snow in front of everything, a soft vignette, and one
+    shared film grain over the whole frame.
 - Packaging: the **real** Drive mockups. They get a cool grade to match the night light. Each one is
   grounded with a contact shadow, ambient occlusion, a soft cast shadow on the snow, and a fresh-snow lip
   over its base (pasted back from the plate with a soft, irregular edge), so it sits *in* the snow
