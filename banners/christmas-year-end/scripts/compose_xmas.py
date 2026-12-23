@@ -39,7 +39,7 @@ def load(kind):
         p = Image.open(ROOT + "/drink_cutout.png").convert("RGBA"); p = p.crop(p.getbbox())
         # the thick glass foot still carries the lavender studio backdrop: neutralise it to a cool snow tone
         a = np.asarray(p).astype(np.float32); h = a.shape[0]; r = np.arange(h, dtype=np.float32)
-        t = np.clip((r / h - 0.905) / 0.025, 0, 1)[:, None, None]
+        t = np.clip((r / h - L["drink"].get("foot", 0.905)) / 0.025, 0, 1)[:, None, None]
         lum = a[..., :3].mean(axis=2, keepdims=True); cool = lum * np.array((0.93, 0.97, 1.04), np.float32)
         a[..., :3] = a[..., :3] * (1 - 0.85 * t) + cool * 0.85 * t
         return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), "RGBA"), h - 1
@@ -166,7 +166,7 @@ cvs.alpha_composite(lg, (int(lx * K), int(LG["y"] * K))); boxes["logo"] = (lx, L
 
 T = L["type"]; pos = (lambda dx=0: dict(left=T["x"] + dx)) if "x" in T else (lambda dx=0: dict(cx=T.get("cx", W / 2) + dx))
 draw("Jingle Bells,", F(SCRIPT, T["script"]), T["script_y"], fill=GOLD, key="jingle", **pos(T.get("script_dx", 0)))
-lines = T.get("lines", ["YEAR END SALES"])
+lines = T.get("lines", ["YEAR END SALE"])
 for i, s_ in enumerate(lines):
     draw(s_, F(ARG_B, T["head"]), T["head_y"] + i * T.get("lh", T["head"] * 1.05), tr=T.get("tr", 3), key="head%d" % i, **pos())
 

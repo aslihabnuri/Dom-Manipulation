@@ -1,4 +1,4 @@
-# Christmas & Year End Sale: "Jingle Bells, Year End Sales"
+# Christmas & Year End Sale: "Jingle Bells, Year End Sale"
 
 | Size | File |
 |---|---|
@@ -6,7 +6,7 @@
 | 2:3 feed / marketplace, 1080x1620 | `nomukita-xmas-yearend-2x3-1080x1620.jpg` |
 | 1:1 feed / Shopee, 1080x1080 | `nomukita-xmas-yearend-1x1-1080x1080.jpg` |
 
-**Brief:** headline "Jingle Bells, Year End Sales". Visual mood from the reference `Christmas Banner.jpeg`
+**Brief:** headline "Jingle Bells, Year End Sale" (singular *Sale* = one promo event; *Sales* reads as sales figures). Visual mood from the reference `Christmas Banner.jpeg`
 (snowy night, red gifts). The drink is Matcha Ube Latte with ice cream, served in the reference glass. The products
 are the Uji Matcha Tin 30 g and the Ube 250 g pouch. Copy: Disc up to 45%, Free Ongkir, Voucher 15rb.
 
@@ -16,17 +16,21 @@ are the Uji Matcha Tin 30 g and the Ube 250 g pouch. Copy: Disc up to 45%, Free 
   stays free for the products.
 - Drink (AI, two steps): see `source/prompts.md`. The glass foot is neutralised from the studio lavender to a
   cool snow tone in code.
+- Real-world scale (v2, after "glass too tall, packaging too small"): glass 1.0 (glass only, ~11 cm),
+  Ube 250 g pouch 1.15x the glass height, Uji 30 g tin 0.68x. The pouch stands 7% smaller because it is
+  further back. The layout is layered like a product shoot: the glass is front-left, the pouch is behind
+  on the right with its Ube label clear, and the tin is in front in the centre.
 - Packaging: the **real** Drive mockups. They get a cool grade to match the night light. Each one is
   grounded with a contact shadow, ambient occlusion, a soft cast shadow on the snow, and a fresh-snow lip
   over its base (pasted back from the plate with a soft, irregular edge), so it sits *in* the snow
   instead of floating.
 - Type: Nomukita fonts.
   - "Jingle Bells," uses the Great Vibes script in champagne gold, the same script as "Sale" on 12.12.
-  - "YEAR END SALES" is All Round Gothic Bold in white.
+  - "YEAR END SALE" is All Round Gothic Bold in white.
   - The offer and pills use Comfortaa Bold.
   - In "45%", the 4 and % are drawn as vectors because both glyphs are locked in the DEMO font.
   - Truck and ticket icons are vectors, not emoji.
-  - The logo is at the top, with the wordmark in white and the blue drop kept.
+  - The logo is at the top (9:16: y=150, inside the Story safe zone), with the wordmark in white and the blue drop kept.
 - Contrast:
   - White and gold on the darkened navy sky: ≥ 7:1.
   - Navy "Disc up to" on snow: ~14:1.

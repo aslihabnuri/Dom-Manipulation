@@ -1,8 +1,63 @@
-{"size":[1080,1920],"plate":"plate-9x16.jpg","crop_y":2,"snow_y":1250,"out":"OUT/nomukita-xmas-yearend-9x16-1080x1920.jpg",
-"darken":[[540,420,520,330,0.25]],
-"logo":{"cx":540,"y":88,"w":220},
-"type":{"cx":540,"script":150,"script_y":180,"head":104,"head_y":382,"tr":3},
-"drink":{"cx":540,"h":860,"base":1420,"sink":12},
-"ube":{"cx":245,"h":300,"base":1456,"sink":16},
-"can":{"cx":850,"h":240,"base":1456,"sink":16},
-"offer":{"y":1548,"disc":58,"num":150,"gap":24,"pill_size":34,"pill_h":78,"pill_y":1752,"icon_h":28,"pills_row":1,"pill_gap":20}}
+{
+ "size": [
+  1080,
+  1920
+ ],
+ "plate": "plate-9x16.jpg",
+ "crop_y": 2,
+ "snow_y": 1250,
+ "out": "OUT/nomukita-xmas-yearend-9x16-1080x1920.jpg",
+ "darken": [
+  [
+   540,
+   420,
+   520,
+   330,
+   0.25
+  ]
+ ],
+ "logo": {
+  "cx": 540,
+  "y": 150,
+  "w": 220
+ },
+ "type": {
+  "cx": 540,
+  "script": 165,
+  "script_y": 245,
+  "head": 112,
+  "head_y": 458,
+  "tr": 3
+ },
+ "drink": {
+  "cx": 350,
+  "h": 627,
+  "base": 1400,
+  "sink": 10,
+  "foot": 0.925
+ },
+ "ube": {
+  "cx": 770,
+  "h": 492,
+  "base": 1350,
+  "sink": 12
+ },
+ "can": {
+  "cx": 600,
+  "h": 313,
+  "base": 1446,
+  "sink": 14
+ },
+ "offer": {
+  "y": 1515,
+  "disc": 58,
+  "num": 150,
+  "gap": 24,
+  "pill_size": 34,
+  "pill_h": 78,
+  "pill_y": 1716,
+  "icon_h": 28,
+  "pills_row": 1,
+  "pill_gap": 20
+ }
+}

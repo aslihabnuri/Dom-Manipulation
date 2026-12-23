@@ -19,3 +19,9 @@ tumbler, narrower at the bottom and gently flaring toward the rim, thick clear b
 
 ## Cut-out
 recraft/remove-background on drink-ai.jpg -> drink-cutout.png (the lavender left in the glass foot is neutralised in code).
+
+## Drink step 3, v2 (inputs: drink step 2 + ref-christmas-banner.jpg, 1:1) -> drink-ai.jpg (current)
+Realistic cafe proportions: clear ~350 ml tumbler, height about 1.3x the rim width, gently flaring toward the rim,
+thick clear base; same layered matcha ube latte; a modest rounded soft-serve swirl only about one third of the glass
+height above the rim, matcha dusting, thin ube drips, one small ube ice-cream scoop. (v1 tall glass kept as
+drink-ai-v1-tall-glass.jpg.)
