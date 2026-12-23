@@ -1,0 +1,8 @@
+{"size":[1080,1080],"plate":"plate-1x1.jpg","crop_y":0,"snow_y":868,"out":"OUT/nomukita-xmas-yearend-1x1-1080x1080.jpg",
+"darken":[[300,420,420,420,0.3]],
+"logo":{"x":72,"y":72,"w":170},
+"type":{"x":66,"script":104,"script_y":120,"head":80,"head_y":262,"lh":90,"tr":3,"lines":["YEAR END","SALES"]},
+"drink":{"cx":790,"h":700,"base":992,"sink":12},
+"ube":{"cx":585,"h":200,"base":1020,"sink":14},
+"can":{"cx":985,"h":160,"base":1020,"sink":14},
+"offer":{"stack":1,"on_snow":false,"x":72,"y":470,"disc":40,"num":140,"line_gap":16,"pill_size":30,"pill_h":64,"pill_pad":26,"icon_h":24,"pills_stack":1,"pill_x":72,"pill_y":702,"pill_gap":14}}
