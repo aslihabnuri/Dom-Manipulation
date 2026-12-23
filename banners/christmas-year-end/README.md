@@ -48,3 +48,17 @@ are the Uji Matcha Tin 30 g and the Ube 250 g pouch. Copy: Disc up to 45%, Free 
 
 **Re-render:** `XMAS_ROOT=/path/to/assets scripts/render.sh`. See the header of `render.sh` for which
 assets are not in the repo: the mockups, the logo, and the All Round Gothic DEMO font.
+
+## v4: photographic pass (real snow, unified light)
+The client found v3 "too much like an AI edit", and its snow looked like fine salt.
+1. `compose_xmas.py` with `"no_text": true` writes the composite without any type (`source/scene-*.jpg`). It also writes each product layer and its placement.
+2. gpt-image-2 re-photographs that composite (`source/ai-pass-*.jpg`, prompt in the run notes below). The pass gives soft powder-snow drifts, snow settling around the bases, one light, and glass refraction.
+3. `restore_real.py` puts the **real** product pixels back:
+   - It aligns each mockup to the AI frame by gradient template match.
+   - It transfers only the AI's low-frequency light onto the original pixels.
+   - It leaves the bottom 3–5 % of each product to the AI snow.
+
+   The result is `source/photo-*.jpg`, where every packaging detail is the original mockup.
+4. The layouts set `base_image`, so `render.sh` only lays the type over these photographs.
+
+Prompt (abridged): "Turn this rough composite into one authentic high-end commercial product photograph… keep framing, positions, sizes and every packaging detail… replace the ground with soft, fluffy, freshly fallen powder snow with rounded drifts, not salt or granular crystals… products settle into the snow… unified moonlit plus warm bokeh light… no text."

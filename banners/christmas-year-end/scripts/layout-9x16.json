@@ -63,5 +63,6 @@
   "icon_h": 28,
   "pills_row": 1,
   "pill_gap": 20
- }
+ },
+ "base_image": "photo-9x16.jpg"
 }

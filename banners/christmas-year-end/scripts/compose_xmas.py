@@ -143,7 +143,7 @@ order = sorted(objs, key=lambda o: o["base"])          # back to front
 front_base = max(o["base"] for o in objs)
 for o in order:
     im = o["im"] if o["glass"] else self_ao(o["im"], o["base"] - o["oy"])
-    im = relight(im, o["glass"], o["ox"], o["oy"])
+    im = relight(im, o["glass"], o["ox"], o["oy"]); o["final"] = im
     imK = im.resize((im.width * K, im.height * K), Image.LANCZOS)
     if o["base"] < front_base - 40:                    # the back object is slightly out of the focal plane
         imK = Image.fromarray(cv2.GaussianBlur(np.asarray(imK), (0, 0), 1.3))
@@ -203,6 +203,14 @@ xk = np.arange(WK, dtype=np.float32)[None, :]
 vig = 1 - 0.16 * np.clip(((xk / WK - 0.5) ** 2 + (yk / HK - 0.5) ** 2 * 0.8) / 0.32, 0, 1) ** 1.6
 arr[..., :3] *= vig[..., None]
 cvs = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), "RGBA")
+if L.get("no_text"):          # scene only (input for the AI photographic pass); also dump object placements
+    cvs.convert("RGB").resize((W, H), Image.LANCZOS).save(L["out"], quality=95)
+    json.dump({o["kind"]: dict(ox=o["ox"], oy=o["oy"], w=o["im"].width, h=o["im"].height, base=o["base"]) for o in objs},
+              open(L["out"] + ".objs.json", "w"))
+    for o in objs: o["final"].save(L["out"] + ".%s.png" % o["kind"])
+    print("scene saved", L["out"]); sys.exit(0)
+if L.get("base_image"):       # finished photograph (AI pass + real labels restored): only add the type on top
+    cvs = Image.open(ROOT + "/" + L["base_image"]).convert("RGBA").resize((W * K, H * K), Image.LANCZOS)
 
 # ---------- type ----------
 def F(path, size): return ImageFont.truetype(path, int(round(size * K)))

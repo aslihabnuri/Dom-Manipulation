@@ -63,5 +63,6 @@
   "h": 275,
   "base": 1228,
   "sink": 14
- }
+ },
+ "base_image": "photo-2x3.jpg"
 }
