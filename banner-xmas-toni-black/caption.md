@@ -1,30 +1,39 @@
-# Caption: Season's Finest
+# Primary text iklan: Season's Finest
 
-Isi `[periode promo]` dengan tanggal promo yang berlaku sebelum posting.
+Untuk Meta Ads (Facebook/Instagram). Baris pertama adalah hook: Meta memotong teks di sekitar 125 karakter
+("Lihat selengkapnya"), jadi penawaran ada di baris pertama. Tiga variasi untuk diuji bersamaan.
+Ganti `[tanggal]` dengan tanggal akhir promo sebelum iklan tayang.
 
-## Utama (Instagram / Facebook feed)
+## A. Penawaran dulu
 
-Season's Finest.
+🎄 Boxer Brief Toni Black diskon hingga 45%, plus free ongkir.
 
-Akhir tahun adalah waktu untuk memilih yang terbaik, termasuk yang Anda kenakan setiap hari. Boxer Brief Toni Black: potongan rapi, nyaman dipakai dari pagi sampai malam.
+Akhir tahun waktu yang tepat untuk ganti stok pakaian dalam. Pilih yang pas di badan dan nyaman dipakai seharian.
 
-Christmas & Year-End Offers:
-• Diskon hingga 45%
-• Free ongkir
-• Voucher new buyer 5K
+✔️ Diskon hingga 45%
+✔️ Free ongkir
+✔️ Voucher 5K untuk pembeli baru
 
-Berlaku [periode promo], selama persediaan masih ada. S&K berlaku.
-Belanja melalui link di bio.
+Christmas & Year-End Offers berlaku sampai [tanggal]. Klik Belanja Sekarang 🛒
 
-Selamat Natal dan selamat menutup tahun.
+## B. Hadiah Natal
 
-#ToniBlack #SeasonsFinest #BoxerBrief #PakaianDalamPria #PromoAkhirTahun #ChristmasSale
+Hadiah Natal yang pasti terpakai setiap hari 🎁
 
-## Pendek (Story, TikTok, Shopee / Tokopedia feed)
+Boxer Brief Toni Black untuk suami, pasangan, atau untuk diri sendiri. Sekarang diskon hingga 45%, gratis ongkir, dan ada voucher 5K untuk pembeli baru.
 
-Season's Finest dari Toni Black. Boxer Brief diskon hingga 45%, free ongkir, dan voucher new buyer 5K. Berlaku [periode promo]. Link di bio.
+Promo berlaku sampai [tanggal]. Klik Belanja Sekarang 🎄
 
-## Judul produk / headline iklan (maks. 40 karakter)
+## C. Tutup tahun
 
-- Season's Finest: Diskon hingga 45%
-- Boxer Brief Toni Black, hingga 45%
+Tutup tahun dengan stok boxer baru ✨
+
+Season's Finest dari Toni Black: diskon hingga 45% untuk Boxer Brief, free ongkir, dan voucher 5K untuk pembeli baru.
+
+Promo berlaku sampai [tanggal]. Klik Belanja Sekarang 🛒
+
+## Headline iklan (di bawah gambar, maks. 40 karakter)
+
+- Diskon hingga 45% + Free Ongkir
+- Season's Finest: Hemat hingga 45%
+- Hadiah Natal, Diskon hingga 45%
