@@ -234,10 +234,12 @@ lx = LG["x"] if "x" in LG else LG.get("cx", W / 2) - lw / 2
 cvs.alpha_composite(lg, (int(lx * K), int(LG["y"] * K))); boxes["logo"] = (lx, LG["y"], lx + lw, LG["y"] + lg.height / K)
 
 T = L["type"]; pos = (lambda dx=0: dict(left=T["x"] + dx)) if "x" in T else (lambda dx=0: dict(cx=T.get("cx", W / 2) + dx))
-draw("Jingle Bells,", F(SCRIPT, T["script"]), T["script_y"], fill=GOLD, key="jingle", **pos(T.get("script_dx", 0)))
-lines = T.get("lines", ["YEAR END SALE"])
-for i, s_ in enumerate(lines):
-    draw(s_, F(ARG_B, T["head"]), T["head_y"] + i * T.get("lh", T["head"] * 1.05), tr=T.get("tr", 3), key="head%d" % i, **pos())
+draw(T.get("script_text", "Jingle Bells,"), F(SCRIPT, T["script"]), T["script_y"], fill=GOLD, key="jingle", **pos(T.get("script_dx", 0)))
+lines = T.get("lines", ["YEAR END SALE"]); hy_ = T["head_y"]
+for i, s_ in enumerate(lines):                 # a line is "TEXT" or ["TEXT", size, tracking]
+    txt, sz, trk = (s_ + [T.get("tr", 3)])[:3] if isinstance(s_, list) else (s_, T["head"], T.get("tr", 3))
+    fh = F(ARG_B, sz); bx = draw(txt, fh, hy_, tr=trk, key="head%d" % i, **pos())
+    hy_ = bx[3] + T.get("line_gap", sz * 0.22)
 
 O = L["offer"]; on_snow = O.get("on_snow", True)
 ink = NAVY if on_snow else WHITE; num_ink = RED if on_snow else GOLD
